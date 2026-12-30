@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_html_invalid_attribute_error(
@@ -29,7 +31,7 @@ def raise_html_invalid_attribute_error(
             "Pass only the name as the key of `attrs`.",
             "Pass the value as the value of that key.",
         ),
-        exception=ValueError if is_text else TypeError,
+        exception=(SimplibsMarkdownError, ValueError if is_text else TypeError),
     )
 
 

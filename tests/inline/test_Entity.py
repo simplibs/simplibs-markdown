@@ -12,8 +12,6 @@ def _make(arguments: dict) -> Entity:
 
 
 def test_entity_is_an_inline_node() -> None:
-    """Verify the class."""
-
     assert isinstance(Entity("copy"), InlineMarkdown)
 
 
@@ -34,8 +32,6 @@ def test_entity_is_an_inline_node() -> None:
     ],
 )
 def test_entity_by_name(name, expected) -> None:
-    """Verify a name is written between '&' and ';'."""
-
     assert Entity(name).to_inline() == expected
 
 
@@ -49,14 +45,10 @@ def test_entity_by_name(name, expected) -> None:
     ],
 )
 def test_entity_by_codepoint(codepoint, expected) -> None:
-    """Verify a code point is written after '&#', in decimal."""
-
     assert Entity(codepoint=codepoint).to_inline() == expected
 
 
 def test_entity_stores_only_what_was_given() -> None:
-    """Verify the name is stripped and the other attribute is None."""
-
     by_name = Entity("&copy;")
     by_code = Entity(codepoint=169)
 
@@ -67,15 +59,11 @@ def test_entity_stores_only_what_was_given() -> None:
 
 
 def test_entity_is_not_escaped() -> None:
-    """Verify the ampersand stays, so the entity is rendered and not shown as text."""
-
     assert Entity("amp").to_text().startswith("&")
     assert "\\" not in Entity("amp").to_text()
 
 
 def test_entity_to_text_and_str() -> None:
-    """Verify the inline text is the text."""
-
     node = Entity("copy")
 
     assert node.to_text() == "&copy;"
@@ -84,8 +72,6 @@ def test_entity_to_text_and_str() -> None:
 
 
 def test_entity_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(Entity("copy"), "__dict__")
 
 
@@ -98,8 +84,6 @@ def test_entity_has_no_instance_dict() -> None:
     ],
 )
 def test_entity_rejects_both_or_neither(subtests, arguments, name, codepoint) -> None:
-    """Verify exactly one of `name` and `codepoint` is required."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -113,8 +97,6 @@ def test_entity_rejects_both_or_neither(subtests, arguments, name, codepoint) ->
 
 @pytest.mark.parametrize("name", [42, 3.14, True, ["copy"], b"copy"])
 def test_entity_rejects_a_name_that_is_not_a_string(subtests, name) -> None:
-    """Verify the name has to be a string."""
-
     assert_exception_function(
         subtests,
         Entity,
@@ -139,8 +121,6 @@ def test_entity_rejects_a_name_that_is_not_a_string(subtests, name) -> None:
     ],
 )
 def test_entity_rejects_an_unknown_name(subtests, name, shown) -> None:
-    """Verify a typo is an error and not a literal `&copyy;` in the document."""
-
     assert_exception_function(
         subtests,
         Entity,
@@ -154,8 +134,6 @@ def test_entity_rejects_an_unknown_name(subtests, name, shown) -> None:
 
 @pytest.mark.parametrize("codepoint", [-1, 0x110000, 10 ** 10, "169", 169.0, True, False, [169]])
 def test_entity_rejects_a_codepoint_that_is_not_valid(subtests, codepoint) -> None:
-    """Verify the code point must be an integer in the Unicode range (a bool is not an integer here)."""
-
     assert_exception_function(
         subtests,
         _make,

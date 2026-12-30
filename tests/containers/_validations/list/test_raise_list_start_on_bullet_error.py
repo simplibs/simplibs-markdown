@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.containers._validations.list import (
@@ -8,8 +9,6 @@ from simplibs.markdown.containers._validations.list import (
 
 @pytest.mark.parametrize("start", [0, 2, 10])
 def test_raise_list_start_on_bullet_error_contract(subtests, start) -> None:
-    """Verify raise_list_start_on_bullet_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_list_start_on_bullet_error,
@@ -24,6 +23,6 @@ def test_raise_list_start_on_bullet_error_contract(subtests, start) -> None:
             "Remove `start`.",
             "Use `ordered=True` to number the list.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

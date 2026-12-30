@@ -1,11 +1,10 @@
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.containers._validations.list import raise_list_no_items_error
 
 
 def test_raise_list_no_items_error_contract(subtests) -> None:
-    """Verify raise_list_no_items_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_list_no_items_error,
@@ -19,6 +18,6 @@ def test_raise_list_no_items_error_contract(subtests) -> None:
             "Pass the items as arguments.",
             "Do not create the list when there is nothing to list.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

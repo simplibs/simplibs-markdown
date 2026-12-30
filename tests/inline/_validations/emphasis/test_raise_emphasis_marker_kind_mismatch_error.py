@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline.enums import EmphasisKind, EmphasisMarker
@@ -20,8 +21,6 @@ from simplibs.markdown.inline._validations.emphasis import (
     ],
 )
 def test_raise_emphasis_marker_kind_mismatch_error_contract(subtests, kind, marker) -> None:
-    """Verify raise_emphasis_marker_kind_mismatch_error names the marker and the kind."""
-
     assert_exception_function(
         subtests,
         raise_emphasis_marker_kind_mismatch_error,
@@ -39,6 +38,6 @@ def test_raise_emphasis_marker_kind_mismatch_error_contract(subtests, kind, mark
             "Leave `marker` out to get the default for this kind.",
             "Or pick a marker that fits the kind.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

@@ -27,15 +27,11 @@ from simplibs.markdown.inline.Text import Text
         (["a", LineBreak(LineBreakStyle.HTML), "b"], "a<br>b"),
     ],
 )
-def test_cell_text(cell, expected) -> None:
-    """Verify a cell becomes one line of inline text with its pipes escaped."""
-
+def test_verify_a_cell_becomes_one_line_of_inline_text_with_its_pipes_escaped(cell, expected) -> None:
     assert cell_text(cell) == expected
 
 
 def test_cell_text_returns_a_string() -> None:
-    """Verify the result is a plain string."""
-
     assert isinstance(cell_text(["a", "b"]), str)
 
 
@@ -49,8 +45,6 @@ def test_cell_text_returns_a_string() -> None:
     ],
 )
 def test_cell_text_rejects_a_line_break(subtests, cell, rendered) -> None:
-    """Verify a cell that renders to more than one line raises the multiline card."""
-
     assert_exception_function(
         subtests,
         cell_text,
@@ -63,8 +57,6 @@ def test_cell_text_rejects_a_line_break(subtests, cell, rendered) -> None:
 
 
 def test_cell_text_rejects_a_block(subtests) -> None:
-    """Verify a block node raises the block-in-inline card."""
-
     block = Paragraph("a")
 
     assert_exception_function(
@@ -80,8 +72,6 @@ def test_cell_text_rejects_a_block(subtests) -> None:
 
 @pytest.mark.parametrize("value", [42, 3.14, None, True, {"a": 1}])
 def test_cell_text_rejects_what_is_not_content(subtests, value) -> None:
-    """Verify a value that is no content raises the not-markdown card."""
-
     assert_exception_function(
         subtests,
         cell_text,

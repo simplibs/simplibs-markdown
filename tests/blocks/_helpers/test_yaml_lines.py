@@ -17,14 +17,10 @@ from simplibs.markdown.blocks._helpers import yaml_lines
     ],
 )
 def test_yaml_lines_scalar_or_empty_collection_is_one_line(value, expected) -> None:
-    """Verify a value that fits on a line gives exactly that line."""
-
     assert yaml_lines(value) == expected
 
 
 def test_yaml_lines_returns_a_list() -> None:
-    """Verify the result is a list of strings."""
-
     result = yaml_lines({"a": 1})
 
     assert isinstance(result, list)
@@ -33,8 +29,6 @@ def test_yaml_lines_returns_a_list() -> None:
 
 @pytest.mark.parametrize("depth, pad", [(0, ""), (1, "  "), (2, "    "), (3, "      ")])
 def test_yaml_lines_indents_two_spaces_per_level(depth, pad) -> None:
-    """Verify `depth` sets the indentation of every line."""
-
     assert yaml_lines({"a": 1, "b": 2}, depth) == [f"{pad}a: 1", f"{pad}b: 2"]
     assert yaml_lines([1, 2], depth) == [f"{pad}- 1", f"{pad}- 2"]
     assert yaml_lines("a", depth) == [f'{pad}"a"']
@@ -59,8 +53,6 @@ def test_yaml_lines_indents_two_spaces_per_level(depth, pad) -> None:
     ],
 )
 def test_yaml_lines_dictionary(value, expected) -> None:
-    """Verify the lines of a dictionary and of what it holds."""
-
     assert yaml_lines(value) == expected
 
 
@@ -82,14 +74,10 @@ def test_yaml_lines_dictionary(value, expected) -> None:
     ],
 )
 def test_yaml_lines_list(value, expected) -> None:
-    """Verify the lines of a list and of what it holds."""
-
     assert yaml_lines(value) == expected
 
 
 def test_yaml_lines_a_typical_front_matter() -> None:
-    """Verify a realistic front matter, with every kind of value in it."""
-
     value = {
         "title": "Hello, world",
         "draft": False,
@@ -114,8 +102,6 @@ def test_yaml_lines_a_typical_front_matter() -> None:
 
 
 def test_yaml_lines_rejects_a_key_that_is_not_a_string(subtests) -> None:
-    """Verify a dictionary key must be a string."""
-
     assert_exception_function(
         subtests,
         yaml_lines,
@@ -128,8 +114,6 @@ def test_yaml_lines_rejects_a_key_that_is_not_a_string(subtests) -> None:
 
 
 def test_yaml_lines_rejects_a_key_deep_inside(subtests) -> None:
-    """Verify the check reaches the nested levels."""
-
     assert_exception_function(
         subtests,
         yaml_lines,
@@ -152,8 +136,6 @@ def test_yaml_lines_rejects_a_key_deep_inside(subtests) -> None:
     ],
 )
 def test_yaml_lines_rejects_a_value_it_cannot_write(subtests, value, bad) -> None:
-    """Verify an unsupported value, however deep, is an error and not a guess."""
-
     assert_exception_function(
         subtests,
         yaml_lines,

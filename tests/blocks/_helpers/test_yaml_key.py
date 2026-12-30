@@ -9,8 +9,6 @@ from simplibs.markdown.blocks._helpers import yaml_key
     ["title", "last-updated", "_id", "a1", "A", "x_y", "Title", "once", "nope", "none", "k9"],
 )
 def test_yaml_key_plain_word_is_written_bare(key) -> None:
-    """Verify a plain word stays readable."""
-
     assert yaml_key(key) == key
 
 
@@ -20,8 +18,6 @@ def test_yaml_key_plain_word_is_written_bare(key) -> None:
      "True", "NO", "Yes", "NULL", "On", "OFF", "Y", "N"],
 )
 def test_yaml_key_reserved_word_is_quoted_in_any_case(key) -> None:
-    """Verify a key that YAML 1.1 would read as a value is quoted, whatever its case."""
-
     assert yaml_key(key) == f'"{key}"'
 
 
@@ -44,15 +40,11 @@ def test_yaml_key_reserved_word_is_quoted_in_any_case(key) -> None:
     ],
 )
 def test_yaml_key_other_key_is_quoted(key, expected) -> None:
-    """Verify every key that is no plain word is a double-quoted string."""
-
     assert yaml_key(key) == expected
 
 
 @pytest.mark.parametrize("key", [1, 1.5, None, True, ("a",), b"a", object])
 def test_yaml_key_rejects_a_key_that_is_not_a_string(subtests, key) -> None:
-    """Verify only strings are keys."""
-
     assert_exception_function(
         subtests,
         yaml_key,
@@ -75,6 +67,4 @@ def test_yaml_key_rejects_a_key_that_is_not_a_string(subtests, key) -> None:
     ],
 )
 def test_yaml_key_a_key_with_a_non_ascii_letter_is_always_quoted(key, expected) -> None:
-    """Verify the rule does not depend on where the letter stands in the key."""
-
     assert yaml_key(key) == expected

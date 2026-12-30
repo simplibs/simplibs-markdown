@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_paragraph_empty_error() -> NoReturn:
@@ -18,7 +20,7 @@ def raise_paragraph_empty_error() -> NoReturn:
             "Pass the text as one or more lines.",
             "Use BlankLine when you need an empty line.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

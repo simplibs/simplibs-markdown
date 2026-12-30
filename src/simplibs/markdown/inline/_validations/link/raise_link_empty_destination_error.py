@@ -1,5 +1,7 @@
 from typing import Any, NoReturn, TYPE_CHECKING
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 # Annotations
 if TYPE_CHECKING:
     from ...enums import LinkKind
@@ -27,7 +29,7 @@ def raise_link_empty_destination_error(
             "Pass the target as `dest`.",
             "Leave the link out when there is nowhere to point.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

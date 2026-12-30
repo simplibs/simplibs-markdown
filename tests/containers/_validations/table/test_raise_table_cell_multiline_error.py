@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.containers._validations.table import (
@@ -8,8 +9,6 @@ from simplibs.markdown.containers._validations.table import (
 
 @pytest.mark.parametrize("text", ["first\nsecond", "a\r\nb", "\nleading"])
 def test_raise_table_cell_multiline_error_contract(subtests, text) -> None:
-    """Verify raise_table_cell_multiline_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_table_cell_multiline_error,
@@ -27,6 +26,6 @@ def test_raise_table_cell_multiline_error_contract(subtests, text) -> None:
             "Keep the cell on a single line.",
             "Use `LineBreak(LineBreakStyle.HTML)` for a break inside the cell.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

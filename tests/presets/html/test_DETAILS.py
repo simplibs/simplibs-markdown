@@ -5,14 +5,12 @@ from simplibs.markdown.base_class.enums import NodeLevel
 from simplibs.markdown.blocks.Html import Html
 from simplibs.markdown.blocks.Paragraph import Paragraph
 from simplibs.markdown.blocks.enums import HtmlMode
-from simplibs.markdown.presets.emphasis import ITALIC
+from simplibs.markdown import KBD
 from simplibs.markdown.presets.html import DETAILS
 from simplibs.markdown.presets.lists import BULLET_LIST
 
 
 def test_details_builds_a_block_details_tag() -> None:
-    """Verify the kind of node, the tag, the mode and the level."""
-
     node = DETAILS("Show more", "Hidden text.")
 
     assert isinstance(node, Html)
@@ -22,16 +20,12 @@ def test_details_builds_a_block_details_tag() -> None:
 
 
 def test_details_is_collapsed_by_default() -> None:
-    """Verify no `open` attribute is written unless asked for."""
-
     assert DETAILS("s", "b").attrs == {}
     assert DETAILS("s", "b", expanded=False).attrs == {}
     assert DETAILS("s", "b", expanded=True).attrs == {"open": True}
 
 
 def test_details_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert DETAILS("Show more", "Hidden text.").to_lines() == (
         "<details>",
         "",
@@ -44,8 +38,6 @@ def test_details_example_from_the_docstring() -> None:
 
 
 def test_details_expanded_example_from_the_docstring() -> None:
-    """Verify the same with `expanded=True`."""
-
     assert DETAILS("Show more", "Hidden text.", expanded=True).to_lines() == (
         "<details open>",
         "",
@@ -70,9 +62,7 @@ def test_details_expanded_example_from_the_docstring() -> None:
         ((BULLET_LIST("x", "y"),), ("<details>", "", "<summary>s</summary>", "", "- x", "- y", "", "</details>")),
     ],
 )
-def test_details_body(body, expected) -> None:
-    """Verify the lines, with a blank line around every block."""
-
+def test_verify_the_lines_with_a_blank_line_around_every_block(body, expected) -> None:
     assert DETAILS("s", *body).to_lines() == expected
 
 
@@ -80,19 +70,15 @@ def test_details_body(body, expected) -> None:
     "summary, expected",
     [
         ("Title", "<summary>Title</summary>"),
-        ("a*b", r"<summary>a\*b</summary>"),     # a string is content: escaped
-        (ITALIC("b"), "<summary>*b*</summary>"),  # a node is written as it is
+        ("a<b*c", "<summary>a&lt;b*c</summary>"),  # a string is content: escaped as HTML
+        (KBD("b"), "<summary><kbd>b</kbd></summary>"),  # inline HTML is allowed
     ],
 )
-def test_details_summary(summary, expected) -> None:
-    """Verify the summary line."""
-
+def test_verify_the_summary_line(summary, expected) -> None:
     assert DETAILS(summary, "body").to_lines()[2] == expected
 
 
 def test_details_expanded_is_keyword_only() -> None:
-    """Verify a value given by position is a block of the body, not the flag."""
-
     with pytest.raises(ParamError) as caught:
         DETAILS("s", "body", True)
 
@@ -101,8 +87,6 @@ def test_details_expanded_is_keyword_only() -> None:
 
 @pytest.mark.parametrize("value", [42, 3.14, {"a": 1}])
 def test_details_rejects_a_body_that_is_not_content(subtests, value) -> None:
-    """Verify a value that is no content raises the not-markdown card."""
-
     assert_exception_function(
         subtests,
         DETAILS,
@@ -116,8 +100,6 @@ def test_details_rejects_a_body_that_is_not_content(subtests, value) -> None:
 
 @pytest.mark.parametrize("value", [42, 3.14, True, {"a": 1}])
 def test_details_rejects_a_summary_that_is_not_content(subtests, value) -> None:
-    """Verify the summary has to be content as well."""
-
     assert_exception_function(
         subtests,
         DETAILS,

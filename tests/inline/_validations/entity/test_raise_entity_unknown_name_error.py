@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline._validations.entity import (
@@ -8,8 +9,6 @@ from simplibs.markdown.inline._validations.entity import (
 
 @pytest.mark.parametrize("name", ["copyy", "notanentity", ""])
 def test_raise_entity_unknown_name_error_contract(subtests, name) -> None:
-    """Verify raise_entity_unknown_name_error names the entity in a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_entity_unknown_name_error,
@@ -24,6 +23,6 @@ def test_raise_entity_unknown_name_error_contract(subtests, name) -> None:
             "Check the spelling of the name.",
             "Use `codepoint=` for a character that has no name.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

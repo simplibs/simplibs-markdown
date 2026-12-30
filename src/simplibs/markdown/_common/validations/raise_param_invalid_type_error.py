@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ...exceptions import SimplibsMarkdownError
 
 
 def raise_param_invalid_type_error(
@@ -27,7 +29,7 @@ def raise_param_invalid_type_error(
         problem=f"Parameter '{param_name}' received a value of the wrong type.",
         expected=expected_text,
         how_to_fix=f"Pass {expected_text} as '{param_name}'.",
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
     )
 
 

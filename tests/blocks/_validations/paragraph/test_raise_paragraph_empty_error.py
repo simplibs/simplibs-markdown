@@ -1,11 +1,10 @@
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.paragraph import raise_paragraph_empty_error
 
 
 def test_raise_paragraph_empty_error_contract(subtests) -> None:
-    """Verify raise_paragraph_empty_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_paragraph_empty_error,
@@ -22,6 +21,6 @@ def test_raise_paragraph_empty_error_contract(subtests) -> None:
             "Pass the text as one or more lines.",
             "Use BlankLine when you need an empty line.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

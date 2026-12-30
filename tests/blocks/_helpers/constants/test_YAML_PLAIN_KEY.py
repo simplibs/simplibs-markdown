@@ -5,8 +5,6 @@ from simplibs.markdown.blocks._helpers import YAML_PLAIN_KEY
 
 
 def test_yaml_plain_key_is_a_compiled_pattern() -> None:
-    """Verify the constant is a compiled regular expression."""
-
     assert isinstance(YAML_PLAIN_KEY, re.Pattern)
 
 
@@ -15,8 +13,6 @@ def test_yaml_plain_key_is_a_compiled_pattern() -> None:
     ["title", "last-updated", "_id", "a1", "A", "x_y", "Title", "a-b-c", "_", "k9"],
 )
 def test_yaml_plain_key_accepts(key) -> None:
-    """Verify words that need no quotes."""
-
     assert YAML_PLAIN_KEY.fullmatch(key) is not None
 
 
@@ -43,6 +39,4 @@ def test_yaml_plain_key_accepts(key) -> None:
     ],
 )
 def test_yaml_plain_key_refuses(key) -> None:
-    """Verify keys that must be quoted."""
-
     assert YAML_PLAIN_KEY.fullmatch(key) is None

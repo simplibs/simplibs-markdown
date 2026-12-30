@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.containers._validations.list import (
@@ -22,8 +23,6 @@ from simplibs.markdown.containers._validations.list import (
 def test_raise_list_start_negative_error_contract(
     subtests, start, problem, exception
 ) -> None:
-    """Verify raise_list_start_negative_error chooses the right problem and exception."""
-
     assert_exception_function(
         subtests,
         raise_list_start_negative_error,
@@ -35,6 +34,6 @@ def test_raise_list_start_negative_error_contract(
         value=start,
         problem=problem,
         how_to_fix="Pass the number of the first item, e.g. 1.",
-        exception=exception,
+        exception=(SimplibsMarkdownError, exception),
         verbose=False,
     )

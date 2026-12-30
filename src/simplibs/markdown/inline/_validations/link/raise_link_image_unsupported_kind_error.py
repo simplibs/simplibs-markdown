@@ -1,5 +1,7 @@
 from typing import NoReturn, TYPE_CHECKING
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 # Annotations
 if TYPE_CHECKING:
     from ...enums import LinkKind
@@ -28,7 +30,7 @@ def raise_link_image_unsupported_kind_error(
             "Use INLINE, REFERENCE, COLLAPSED or SHORTCUT for an image.",
             "Set `image=False` to keep this kind.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

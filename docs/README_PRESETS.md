@@ -70,7 +70,7 @@ general mechanisms.
 
 ### `alerts`
 
-Factory functions over [`Quote`](README_MARKDOWN_CONTAINERS.md#quote) with an `alert` kind —
+Factory functions over [`Quote`](README_CONTAINERS.md#quote) with an `alert` kind —
 block nodes. Every one takes `*blocks` (strings, nodes or lists of them; several blocks are
 separated by a quoted blank line) and may be called with no content at all (only the marker).
 
@@ -104,7 +104,7 @@ NOTE("First paragraph.", "Second paragraph.")
 
 ### `code`
 
-Factory functions over [`CodeBlock`](README_MARKDOWN_BLOCKS.md#codeblock) with the info string
+Factory functions over [`CodeBlock`](README_BLOCKS.md#codeblock) with the info string
 filled in — block nodes. Each takes the content as **one string**. These are the fenced blocks
 that GitHub draws as something other than source.
 
@@ -132,7 +132,7 @@ MATH_BLOCK("E = mc^2")
 The text itself is **not** checked — a broken diagram or a wrong GeoJSON is only discovered by
 the renderer. A fence of backticks **inside** the code is handled by `CodeBlock` (the fence
 becomes longer automatically). For a formula inside a line, use
-[`Math`](README_MARKDOWN_INLINE.md#math).
+[`Math`](README_INLINE.md#math).
 
 [▲ Back to top](#-table-of-contents)
 
@@ -140,7 +140,7 @@ becomes longer automatically). For a formula inside a line, use
 
 ### `emphasis`
 
-Factory functions over [`Emphasis`](README_MARKDOWN_INLINE.md#emphasis) with the kind filled in —
+Factory functions over [`Emphasis`](README_INLINE.md#emphasis) with the kind filled in —
 inline nodes, so they join with `+`.
 
 | Preset          | Signature            | Renders        |
@@ -171,7 +171,7 @@ BOLD("this", EmphasisMarker.UNDERSCORE)     # -> "__this__"
 
 ### `headings`
 
-Factory functions over [`Heading`](README_MARKDOWN_BLOCKS.md#heading) with the level filled in —
+Factory functions over [`Heading`](README_BLOCKS.md#heading) with the level filled in —
 block nodes. All six share one signature.
 
 | Preset | Signature                              | Renders        |
@@ -203,7 +203,7 @@ H6("x", HeadingStyle.SETEXT)             # -> raises: setext supports levels 1 a
 
 ### `html`
 
-Factory functions over [`Html`](README_MARKDOWN_BLOCKS.md#html). The group is **mixed** — some
+Factory functions over [`Html`](README_BLOCKS.md#html). The group is **mixed** — some
 presets are blocks, some stay inside a line:
 
 | Preset     | Signature                                    | Renders                            | Level  |
@@ -247,7 +247,7 @@ or `->`, and it is also the way to keep two lists with the same marker apart.
 
 ### `links`
 
-Factory functions over [`Link`](README_MARKDOWN_INLINE.md#link) — inline nodes. For an ordinary
+Factory functions over [`Link`](README_INLINE.md#link) — inline nodes. For an ordinary
 link, use `Link(text, dest)` directly.
 
 | Preset     | Signature                    | Renders                         |
@@ -265,6 +265,9 @@ AUTOLINK("https://example.com")               # -> "<https://example.com>"
 BARE_URL("https://example.com")               # -> "https://example.com"
 ```
 
+An autolink (`<url>`) needs a scheme (`https:`, `mailto:`) or an e-mail address; anything else raises
+`MARKDOWN_LINK_AUTOLINK_NOT_ADDRESS`.
+
 `AUTOLINK` works in every renderer, because the angle brackets say that it is a link. `BARE_URL`
 is the shorter form: GitHub turns it into a link, strict CommonMark renderers leave it as text.
 An address with spaces or unbalanced parentheses is wrapped in `<...>` automatically.
@@ -275,8 +278,8 @@ An address with spaces or unbalanced parentheses is wrapped in `<...>` automatic
 
 ### `lists`
 
-Factory functions over [`List`](README_MARKDOWN_CONTAINERS.md#list) and
-[`ListItem`](README_MARKDOWN_CONTAINERS.md#listitem) — block nodes (the two item presets give an
+Factory functions over [`List`](README_CONTAINERS.md#list) and
+[`ListItem`](README_CONTAINERS.md#listitem) — block nodes (the two item presets give an
 item that lives **inside** a list).
 
 | Preset          | Signature                                              | Renders                     |
@@ -320,8 +323,8 @@ is refused (`MARKDOWN_LIST_ITEM_CHECKED_WITHOUT_CONTENT`).
 
 ### `references`
 
-Factory functions over [`Reference`](README_MARKDOWN_INLINE.md#reference) (and, for `COLOR_CHIP`,
-[`InlineCode`](README_MARKDOWN_INLINE.md#inlinecode)) — inline nodes. The shape of the value is
+Factory functions over [`Reference`](README_INLINE.md#reference) (and, for `COLOR_CHIP`,
+[`InlineCode`](README_INLINE.md#inlinecode)) — inline nodes. The shape of the value is
 checked, not whether the user, issue or commit exists.
 
 | Preset       | Signature  | Value                                              | Renders     |
@@ -355,9 +358,9 @@ or code.
 
 ### `spacing`
 
-Mixed presets over [`BlankLine`](README_MARKDOWN_BLOCKS.md#blankline),
-[`ThematicBreak`](README_MARKDOWN_BLOCKS.md#thematicbreak) and
-[`LineBreak`](README_MARKDOWN_INLINE.md#linebreak).
+Mixed presets over [`BlankLine`](README_BLOCKS.md#blankline),
+[`ThematicBreak`](README_BLOCKS.md#thematicbreak) and
+[`LineBreak`](README_INLINE.md#linebreak).
 
 | Preset       | Kind                       | Signature  | Renders                          | Level  |
 |--------------|----------------------------|------------|----------------------------------|--------|

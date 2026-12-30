@@ -1,5 +1,7 @@
 from typing import NoReturn, TYPE_CHECKING
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 # Annotations
 if TYPE_CHECKING:
     from ...enums import LinkKind
@@ -27,7 +29,7 @@ def raise_link_autolink_with_text_error(
             "Remove `text`.",
             "Use LinkKind.INLINE when the link needs its own text.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

@@ -21,7 +21,7 @@ class Document(Markdown):
 ## A note on the two mechanisms every container is built from
 
 Both live in `_common/helpers` and are shared with `Footnote` and `Html` from
-[`blocks`](README_MARKDOWN_BLOCKS.md):
+[`blocks`](README_BLOCKS.md):
 
 * **`separate_blocks(blocks, gap)`** writes blocks one after another with `gap` blank lines
   between them. It writes **no** separator next to an explicit `BlankLine` (which already is
@@ -33,7 +33,7 @@ Both live in `_common/helpers` and are shared with `Footnote` and `Html` from
 The whole nesting of Markdown is these two functions applied from the inside out.
 
 Every container takes its content through the same
-[block-slot gate](README_MARKDOWN_BLOCKS.md#a-note-on-block-slots--what-blocks-accepts):
+[block-slot gate](README_BLOCKS.md#a-note-on-block-slots--what-blocks-accepts):
 a string becomes a `Paragraph`, `""` a `BlankLine`, an inline node gets a `Paragraph`
 around it, a `Document` is unpacked (documents never nest), lists are flattened and `None`
 is skipped.
@@ -302,8 +302,8 @@ ListItem(CodeBlock("x"), checked=True)    # -> raises: a checkbox needs text in 
 
 **Members used by `List`:**
 
-* `needs_loose` (*property*, `bool`): `True` when two paragraphs follow each other inside the
-  item — which a tight list cannot write. `List` reads it and writes the **whole** list loose.
+* `needs_loose` (*property*, `bool`): `True` when two blocks of the item would merge or change
+  their meaning without a blank line. `List` reads it and writes the **whole** list loose.
 * `content_lines(loose)` (*method*): the lines of the content without the marker. `loose=True`
   puts a blank line between the item's blocks; the checkbox goes in front of the first line.
 
@@ -350,7 +350,7 @@ A GFM table: a header, a separator row that carries the alignment, and rows.
   column. Defaults to no alignment.
 
 A **cell** is a string, an inline node or a list of them — it goes through the same
-[inline gate](README_MARKDOWN_INLINE.md#a-note-on-strings--what-an-inline-slot-accepts) as every
+[inline gate](README_INLINE.md#a-note-on-strings--what-an-inline-slot-accepts) as every
 other inline slot, so a string is escaped. A number is not a cell: write `str(30)`.
 
 **`TableAlign` values:** `NONE`, `LEFT`, `CENTER`, `RIGHT`. The values are identifiers only; the

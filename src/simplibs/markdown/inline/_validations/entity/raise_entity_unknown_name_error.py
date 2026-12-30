@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_entity_unknown_name_error(
@@ -22,7 +24,7 @@ def raise_entity_unknown_name_error(
             "Check the spelling of the name.",
             "Use `codepoint=` for a character that has no name.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

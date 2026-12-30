@@ -33,7 +33,7 @@ class Heading(Markdown):
 
     def __init__(
         self,
-        inner,
+        inner: "str | Markdown | list | tuple",
         level: int = 1,
         style: HeadingStyle = HeadingStyle.ATX,
     ) -> None:

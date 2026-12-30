@@ -8,8 +8,6 @@ from simplibs.markdown.presets.code import MATH_BLOCK
 
 
 def test_math_block_builds_a_fenced_code_block_with_this_info() -> None:
-    """Verify the kind of node, the info string and the level."""
-
     node = MATH_BLOCK("x")
 
     assert isinstance(node, CodeBlock)
@@ -20,8 +18,6 @@ def test_math_block_builds_a_fenced_code_block_with_this_info() -> None:
 
 
 def test_math_block_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert MATH_BLOCK("E = mc^2").to_lines() == ("```math", "E = mc^2", "```")
 
 
@@ -42,22 +38,16 @@ def test_math_block_example_from_the_docstring() -> None:
     ],
 )
 def test_math_block_lines(code, expected) -> None:
-    """Verify the fence, the info string and the code lines."""
-
     assert MATH_BLOCK(code).to_lines() == expected
 
 
 def test_math_block_has_no_parameter_for_the_info_string() -> None:
-    """Verify the info string is fixed by the preset."""
-
     with pytest.raises(TypeError):
         MATH_BLOCK("x", "other")
 
 
 @pytest.mark.parametrize("code", [42, 3.14, None, True, ["a"], b"bytes"])
 def test_math_block_rejects_code_that_is_not_a_string(subtests, code) -> None:
-    """Verify the code block below refuses it."""
-
     assert_exception_function(
         subtests,
         MATH_BLOCK,

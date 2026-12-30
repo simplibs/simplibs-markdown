@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_heading_setext_level_error(
@@ -25,7 +27,7 @@ def raise_heading_setext_level_error(
             "Use HeadingStyle.ATX for levels 3 to 6.",
             "Lower the level to 1 or 2.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

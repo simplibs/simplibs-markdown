@@ -51,29 +51,21 @@ UNCHANGED = [
 
 @pytest.mark.parametrize("line, expected", ESCAPED)
 def test_escape_block_start_escapes_a_block_start(line, expected) -> None:
-    """Verify a line that would start a block is escaped so that it stays text."""
-
     assert escape_block_start(line) == expected
 
 
 @pytest.mark.parametrize("line", UNCHANGED)
 def test_escape_block_start_keeps_other_lines(line) -> None:
-    """Verify a line that starts no block, or is escaped already, comes back as it was."""
-
     assert escape_block_start(line) == line
 
 
 @pytest.mark.parametrize("line", [line for line, _ in ESCAPED])
 def test_escape_block_start_result_starts_no_block(line) -> None:
-    """Verify the escaped line is no longer read as the start of a block."""
-
     assert BLOCK_START.match(escape_block_start(line)) is None
 
 
 @pytest.mark.parametrize("line", [line for line, _ in ESCAPED] + UNCHANGED)
 def test_escape_block_start_is_idempotent(line) -> None:
-    """Verify escaping twice gives the same result as escaping once."""
-
     once = escape_block_start(line)
 
     assert escape_block_start(once) == once

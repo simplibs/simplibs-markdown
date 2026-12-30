@@ -7,15 +7,11 @@ from simplibs.markdown.inline._helpers import ALWAYS_ESCAPED, LINE_START_ESCAPED
 
 @pytest.mark.parametrize("text", ["", "hello world", "plain text, with: punctuation! (and) more?", "   ", "a\n\nb"])
 def test_escape_text_keeps_plain_text(text) -> None:
-    """Verify text without special characters comes back unchanged."""
-
     assert escape_text(text) == text
 
 
 @pytest.mark.parametrize("char", sorted(ALWAYS_ESCAPED))
 def test_escape_text_escapes_always_escaped_characters_anywhere(char) -> None:
-    """Verify each of these characters gets a backslash at any position."""
-
     assert escape_text(f"a{char}b") == f"a\\{char}b"
     assert escape_text(f"{char}ab") == f"\\{char}ab"
     assert escape_text(f"ab{char}") == f"ab\\{char}"
@@ -35,8 +31,6 @@ def test_escape_text_escapes_always_escaped_characters_anywhere(char) -> None:
     ],
 )
 def test_escape_text_mixed_characters(text, expected) -> None:
-    """Verify some typical texts, including the cautious extra backslashes."""
-
     assert escape_text(text) == expected
 
 
@@ -54,15 +48,11 @@ def test_escape_text_mixed_characters(text, expected) -> None:
     ],
 )
 def test_escape_text_escapes_a_line_start_mark(text, expected) -> None:
-    """Verify a heading, list or underline mark at the line start is escaped."""
-
     assert escape_text(text) == expected
 
 
 @pytest.mark.parametrize("text", ["a # b", "a + b", "a - b", "a = b", "well-known", "C#", "1+1=2"])
 def test_escape_text_keeps_a_line_start_mark_in_the_middle(text) -> None:
-    """Verify the same characters inside a line stay as they are."""
-
     assert escape_text(text) == text
 
 
@@ -75,8 +65,6 @@ def test_escape_text_keeps_a_line_start_mark_in_the_middle(text) -> None:
     ],
 )
 def test_escape_text_judges_the_line_start_after_the_indentation(text, expected) -> None:
-    """Verify the indentation is kept and the mark behind it is escaped."""
-
     assert escape_text(text) == expected
 
 
@@ -95,20 +83,14 @@ def test_escape_text_judges_the_line_start_after_the_indentation(text, expected)
     ],
 )
 def test_escape_text_escapes_an_ordered_list_marker(text, expected) -> None:
-    """Verify a number followed by '.' or ')' at the line start cannot start a list."""
-
     assert escape_text(text) == expected
 
 
 def test_escape_text_works_line_by_line() -> None:
-    """Verify every line is judged on its own."""
-
     assert escape_text("a\n# b\n1. c\n- d") == "a\n" + r"\# b" + "\n" + r"1\. c" + "\n" + r"\- d"
 
 
 def test_escape_text_keeps_blank_lines_and_line_count() -> None:
-    """Verify the number of lines never changes."""
-
     text = "a\n\n# b\n   \nc"
 
     assert escape_text(text).count("\n") == text.count("\n")
@@ -131,15 +113,11 @@ def _samples(count: int = 600) -> list[str]:
 
 @pytest.mark.parametrize("text", _samples())
 def test_escape_text_reads_back_as_the_original(text) -> None:
-    """Verify removing the backslash escapes gives the original text again."""
-
     assert _ESCAPABLE.sub(r"\1", escape_text(text)) == text
 
 
 @pytest.mark.parametrize("text", _samples(200))
 def test_escape_text_leaves_nothing_unescaped(text) -> None:
-    """Verify no special character and no line-start mark is left bare."""
-
     escaped = escape_text(text)
 
     without_pairs = re.sub(r"\\.", "", escaped, flags=re.DOTALL)

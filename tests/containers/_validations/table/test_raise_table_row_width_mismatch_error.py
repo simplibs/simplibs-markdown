@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.containers._validations.table import (
@@ -17,8 +18,6 @@ from simplibs.markdown.containers._validations.table import (
 def test_raise_table_row_width_mismatch_error_contract(
     subtests, cells, expected_width
 ) -> None:
-    """Verify raise_table_row_width_mismatch_error reports both counts."""
-
     assert_exception_function(
         subtests,
         raise_table_row_width_mismatch_error,
@@ -36,6 +35,6 @@ def test_raise_table_row_width_mismatch_error_contract(
             "Add the missing cells, or remove the extra ones.",
             "Use an empty string for a cell with no content.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

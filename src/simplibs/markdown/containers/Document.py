@@ -2,7 +2,10 @@
 from ..base_class import Markdown
 from ..base_class.enums import NodeLevel
 from .._common.helpers import flatten_blocks, separate_blocks
-from .._common.validations import raise_no_blocks_error, raise_param_invalid_type_error
+from .._common.validations import (
+    raise_no_blocks_error,
+    raise_param_invalid_type_error,
+)
 
 
 class Document(Markdown):
@@ -21,11 +24,13 @@ class Document(Markdown):
 
     node_level = NodeLevel.BLOCK
 
-    def __init__(self, *blocks, gap: int = 1, final_newline: bool = True) -> None:
+    def __init__(self, *blocks: "str | Markdown | list | tuple | None", gap: int = 1, final_newline: bool = True) -> None:
 
         # 1. Validation
         if isinstance(gap, bool) or not isinstance(gap, int) or gap < 0:
             raise_param_invalid_type_error("gap", gap, "non-negative int")
+        if not isinstance(final_newline, bool):
+            raise_param_invalid_type_error("final_newline", final_newline, bool)
         flat = flatten_blocks(*blocks)
         if not flat:
             raise_no_blocks_error("Document")

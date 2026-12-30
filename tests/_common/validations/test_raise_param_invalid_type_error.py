@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown._common.validations import raise_param_invalid_type_error
@@ -18,8 +19,6 @@ from simplibs.markdown._common.validations import raise_param_invalid_type_error
 def test_raise_param_invalid_type_error_contract(
     subtests, param_name, value, expected, expected_text
 ) -> None:
-    """Verify raise_param_invalid_type_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_param_invalid_type_error,
@@ -31,6 +30,6 @@ def test_raise_param_invalid_type_error_contract(
         value=value,
         problem=f"Parameter '{param_name}' received a value of the wrong type.",
         how_to_fix=f"Pass {expected_text} as '{param_name}'.",
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
         verbose=False,
     )

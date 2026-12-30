@@ -6,14 +6,10 @@ from simplibs.markdown.inline.Math import Math
 
 
 def test_math_is_an_inline_node() -> None:
-    """Verify the class."""
-
     assert isinstance(Math("x"), InlineMarkdown)
 
 
 def test_math_stores_its_parameters() -> None:
-    """Verify the attributes and the default of `display`."""
-
     node = Math("x^2")
 
     assert node.expr == "x^2"
@@ -35,8 +31,6 @@ def test_math_stores_its_parameters() -> None:
     ],
 )
 def test_math_writes_the_dollars(expr, display, expected) -> None:
-    """Verify one dollar for inline math, two for display math."""
-
     assert Math(expr, display).to_inline() == expected
 
 
@@ -50,8 +44,6 @@ def test_math_writes_the_dollars(expr, display, expected) -> None:
     ],
 )
 def test_math_strips_the_expression(expr, stored) -> None:
-    """Verify the edge whitespace is dropped, so it cannot spoil the dollars."""
-
     node = Math(expr)
 
     assert node.expr == stored
@@ -59,8 +51,6 @@ def test_math_strips_the_expression(expr, stored) -> None:
 
 
 def test_math_to_text_and_str() -> None:
-    """Verify the inline text is the text."""
-
     node = Math("x")
 
     assert node.to_text() == "$x$"
@@ -69,15 +59,11 @@ def test_math_to_text_and_str() -> None:
 
 
 def test_math_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(Math("x"), "__dict__")
 
 
 @pytest.mark.parametrize("expr", [42, 3.14, None, True, ["x"], b"x"])
 def test_math_rejects_an_expression_that_is_not_a_string(subtests, expr) -> None:
-    """Verify only a string can be an expression."""
-
     assert_exception_function(
         subtests,
         Math,
@@ -93,8 +79,6 @@ def test_math_rejects_an_expression_that_is_not_a_string(subtests, expr) -> None
 
 @pytest.mark.parametrize("expr", ["", " ", "   ", "\t", "\n", " \n\t "])
 def test_math_rejects_an_expression_with_nothing_visible(subtests, expr) -> None:
-    """Verify empty or blank text raises the empty card, with the text as it was given."""
-
     assert_exception_function(
         subtests,
         Math,

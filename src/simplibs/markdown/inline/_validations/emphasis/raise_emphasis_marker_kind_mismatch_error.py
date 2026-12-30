@@ -1,5 +1,7 @@
 from typing import NoReturn, TYPE_CHECKING
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 # Annotations
 if TYPE_CHECKING:
     from ...enums import EmphasisKind, EmphasisMarker
@@ -30,7 +32,7 @@ def raise_emphasis_marker_kind_mismatch_error(
             "Leave `marker` out to get the default for this kind.",
             "Or pick a marker that fits the kind.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

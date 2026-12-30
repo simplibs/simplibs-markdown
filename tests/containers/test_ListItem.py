@@ -18,8 +18,6 @@ def _make(blocks, options: dict) -> ListItem:
 
 
 def test_list_item_is_a_block_node() -> None:
-    """Verify the class and the level."""
-
     node = ListItem("a")
 
     assert isinstance(node, Markdown)
@@ -27,8 +25,6 @@ def test_list_item_is_a_block_node() -> None:
 
 
 def test_list_item_stores_its_parameters() -> None:
-    """Verify the attributes and the default of `checked`."""
-
     node = ListItem("a", "b", checked=True)
 
     assert isinstance(node.blocks, tuple)
@@ -64,8 +60,6 @@ def test_list_item_stores_its_parameters() -> None:
     ],
 )
 def test_list_item_alone(arguments, expected) -> None:
-    """Verify the lines of an item written on its own."""
-
     blocks, options = arguments
 
     node = ListItem(*blocks, **options)
@@ -90,14 +84,12 @@ def test_list_item_alone(arguments, expected) -> None:
         (("a", CodeBlock("x"), "b"), False),             # something stands between them
         (("a", BlankLine(), "b"), False),
         ((CodeBlock("x"), "a"), False),
-        ((Paragraph("a"), List("b"), Paragraph("c")), False),
+        ((Paragraph("a"), List("b"), Paragraph("c")), True),   # "c" would join "b"
         # One pair is enough
         (("a", CodeBlock("x"), "b", "c"), True),
     ],
 )
 def test_list_item_needs_loose(blocks, expected) -> None:
-    """Verify only two neighbouring paragraphs force a loose list."""
-
     assert ListItem(*blocks).needs_loose is expected
 
 
@@ -113,8 +105,6 @@ def test_list_item_needs_loose(blocks, expected) -> None:
     ],
 )
 def test_list_item_content_lines_loose_or_tight(loose, expected) -> None:
-    """Verify `loose` puts a blank line between the blocks."""
-
     assert ListItem("a", "b").content_lines(loose) == expected
 
 
@@ -127,21 +117,15 @@ def test_list_item_content_lines_loose_or_tight(loose, expected) -> None:
     ],
 )
 def test_list_item_content_lines_has_the_checkbox_on_the_first_line(checked, first_line) -> None:
-    """Verify the checkbox is part of the content, in front of the first line."""
-
     assert ListItem("a", "b", checked=checked).content_lines(True) == (first_line, "", "b")
 
 
 def test_list_item_content_lines_of_an_empty_item() -> None:
-    """Verify no content gives no lines."""
-
     assert ListItem().content_lines(False) == ()
     assert ListItem().content_lines(True) == ()
 
 
 def test_list_item_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(ListItem("a"), "__dict__")
 
 
@@ -162,8 +146,6 @@ def test_list_item_has_no_instance_dict() -> None:
     ],
 )
 def test_list_item_rejects_a_checkbox_without_a_paragraph_first(subtests, checked, blocks) -> None:
-    """Verify the checkbox needs text to stand in front of."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -176,8 +158,6 @@ def test_list_item_rejects_a_checkbox_without_a_paragraph_first(subtests, checke
 
 @pytest.mark.parametrize("value", [42, 3.14, True, {"a": 1}])
 def test_list_item_rejects_content_that_is_not_content(subtests, value) -> None:
-    """Verify a value that is no content raises the not-markdown card."""
-
     assert_exception_function(
         subtests,
         ListItem,

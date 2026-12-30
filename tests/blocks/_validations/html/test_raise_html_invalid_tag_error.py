@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.html import raise_html_invalid_tag_error
@@ -20,8 +21,6 @@ _TYPE_PROBLEM = "The tag name is not a string."
     ],
 )
 def test_raise_html_invalid_tag_error_contract(subtests, tag, problem, exception) -> None:
-    """Verify raise_html_invalid_tag_error chooses the right problem and exception."""
-
     assert_exception_function(
         subtests,
         raise_html_invalid_tag_error,
@@ -36,6 +35,6 @@ def test_raise_html_invalid_tag_error_contract(subtests, tag, problem, exception
             "Pass only the name, without '<' and '>'.",
             "Pass attributes through `attrs`.",
         ),
-        exception=exception,
+        exception=(SimplibsMarkdownError, exception),
         verbose=False,
     )

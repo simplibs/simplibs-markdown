@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_math_empty_expression_error(
@@ -22,7 +24,7 @@ def raise_math_empty_expression_error(
             "Pass the expression, e.g. 'E = mc^2'.",
             "Leave the element out when there is no expression.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

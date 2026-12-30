@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_html_invalid_tag_error(
@@ -29,7 +31,7 @@ def raise_html_invalid_tag_error(
             "Pass only the name, without '<' and '>'.",
             "Pass attributes through `attrs`.",
         ),
-        exception=ValueError if is_text else TypeError,
+        exception=(SimplibsMarkdownError, ValueError if is_text else TypeError),
     )
 
 

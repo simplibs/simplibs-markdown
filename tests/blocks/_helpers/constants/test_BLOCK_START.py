@@ -5,8 +5,6 @@ from simplibs.markdown.blocks._helpers import BLOCK_START
 
 
 def test_block_start_is_a_compiled_pattern() -> None:
-    """Verify the constant is a compiled regular expression."""
-
     assert isinstance(BLOCK_START, re.Pattern)
 
 
@@ -34,8 +32,6 @@ def test_block_start_is_a_compiled_pattern() -> None:
     ],
 )
 def test_block_start_matches(line) -> None:
-    """Verify a line that Markdown reads as the start of a block is found."""
-
     assert BLOCK_START.match(line) is not None
 
 
@@ -62,8 +58,6 @@ def test_block_start_matches(line) -> None:
     ],
 )
 def test_block_start_does_not_match(line) -> None:
-    """Verify an ordinary line, or one that is escaped already, is left alone."""
-
     assert BLOCK_START.match(line) is None
 
 
@@ -79,8 +73,6 @@ def test_block_start_does_not_match(line) -> None:
     ],
 )
 def test_block_start_a_backtick_run_followed_by_more_backticks_is_no_fence(line) -> None:
-    """Verify the line stays text (an inline code span that happens to start the line)."""
-
     assert BLOCK_START.match(line) is None
 
 
@@ -100,6 +92,4 @@ def test_block_start_a_backtick_run_followed_by_more_backticks_is_no_fence(line)
     ],
 )
 def test_block_start_real_fences_are_still_found(line) -> None:
-    """Verify the narrower rule for backticks does not hide a real fence."""
-
     assert BLOCK_START.match(line) is not None

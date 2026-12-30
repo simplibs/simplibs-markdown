@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.code_block import (
@@ -8,8 +9,6 @@ from simplibs.markdown.blocks._validations.code_block import (
 
 @pytest.mark.parametrize("info", ["python", "js", "text with spaces"])
 def test_raise_code_block_indented_with_info_error_contract(subtests, info) -> None:
-    """Verify raise_code_block_indented_with_info_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_code_block_indented_with_info_error,
@@ -27,6 +26,6 @@ def test_raise_code_block_indented_with_info_error_contract(subtests, info) -> N
             "Remove `info`.",
             "Use a fenced block (`indented=False`) to name the language.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

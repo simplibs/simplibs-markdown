@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.containers.enums import TableAlign
@@ -18,8 +19,6 @@ from simplibs.markdown.containers._validations.table import (
 def test_raise_table_align_width_mismatch_error_contract(
     subtests, align, expected_width
 ) -> None:
-    """Verify raise_table_align_width_mismatch_error reports both counts."""
-
     assert_exception_function(
         subtests,
         raise_table_align_width_mismatch_error,
@@ -37,6 +36,6 @@ def test_raise_table_align_width_mismatch_error_contract(
             "Pass one `TableAlign` for each column.",
             "Leave `align` out to keep every column unaligned.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

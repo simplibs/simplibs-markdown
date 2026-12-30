@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_table_no_columns_error() -> NoReturn:
@@ -12,7 +14,7 @@ def raise_table_no_columns_error() -> NoReturn:
         problem="A table needs at least one column.",
         expected="A header with at least one cell.",
         how_to_fix="Pass the column titles as the header.",
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

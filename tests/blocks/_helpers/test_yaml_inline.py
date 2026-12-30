@@ -21,7 +21,7 @@ from simplibs.markdown.blocks._helpers import yaml_inline
         (-0.5, "-0.5"),
         (0.1, "0.1"),
         (2.0, "2.0"),
-        (1e20, "1e+20"),
+        (1e20, "1.0e+20"),
         # Empty collections
         ({}, "{}"),
         ([], "[]"),
@@ -29,8 +29,6 @@ from simplibs.markdown.blocks._helpers import yaml_inline
     ],
 )
 def test_yaml_inline_scalars_and_empty_collections(value, expected) -> None:
-    """Verify the YAML text of a value that fits on one line."""
-
     assert yaml_inline(value) == expected
 
 
@@ -55,14 +53,10 @@ def test_yaml_inline_scalars_and_empty_collections(value, expected) -> None:
     ],
 )
 def test_yaml_inline_strings_are_always_quoted(text, expected) -> None:
-    """Verify a string is a double-quoted token, so it can never be read as another type."""
-
     assert yaml_inline(text) == expected
 
 
 def test_yaml_inline_true_is_not_the_number_one() -> None:
-    """Verify a bool is not written as an integer."""
-
     assert yaml_inline(True) == "true"
     assert yaml_inline(1) == "1"
     assert yaml_inline(False) == "false"
@@ -71,8 +65,6 @@ def test_yaml_inline_true_is_not_the_number_one() -> None:
 
 @pytest.mark.parametrize("value", [float("inf"), float("-inf")])
 def test_yaml_inline_rejects_infinity(subtests, value) -> None:
-    """Verify infinity has no YAML form here."""
-
     assert_exception_function(
         subtests,
         yaml_inline,
@@ -85,8 +77,6 @@ def test_yaml_inline_rejects_infinity(subtests, value) -> None:
 
 
 def test_yaml_inline_rejects_nan(subtests) -> None:
-    """Verify NaN has no YAML form here (its value is not compared: nan != nan)."""
-
     assert_exception_function(
         subtests,
         yaml_inline,
@@ -102,8 +92,6 @@ def test_yaml_inline_rejects_nan(subtests) -> None:
     [{1, 2}, b"bytes", 1 + 2j, object, {"a": 1}, [1], (1,), [[]], [{}]],
 )
 def test_yaml_inline_rejects_everything_else(subtests, value) -> None:
-    """Verify a non-empty collection or an unsupported type is an error, not a guess."""
-
     assert_exception_function(
         subtests,
         yaml_inline,

@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.html import raise_html_void_tag_with_content_error
@@ -6,8 +7,6 @@ from simplibs.markdown.blocks._validations.html import raise_html_void_tag_with_
 
 @pytest.mark.parametrize("tag", ["br", "img", "hr"])
 def test_raise_html_void_tag_with_content_error_contract(subtests, tag) -> None:
-    """Verify raise_html_void_tag_with_content_error names the tag in a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_html_void_tag_with_content_error,
@@ -24,6 +23,6 @@ def test_raise_html_void_tag_with_content_error_contract(subtests, tag) -> None:
             "Remove the content.",
             "Use a tag that can hold content, e.g. 'span' or 'div'.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

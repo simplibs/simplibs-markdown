@@ -1,6 +1,9 @@
 from typing import Any, TYPE_CHECKING
 # Outers
-from ..validations import raise_block_in_inline_error, raise_node_not_markdown_error
+from ..validations import (
+    raise_block_in_inline_error,
+    raise_node_not_markdown_error,
+)
 # Annotations
 if TYPE_CHECKING:
     from ...base_class import Markdown

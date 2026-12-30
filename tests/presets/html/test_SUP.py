@@ -11,8 +11,6 @@ from simplibs.markdown.presets.html import SUP
 
 
 def test_sup_builds_an_inline_html_tag() -> None:
-    """Verify the kind of node, the tag, the mode and the level."""
-
     node = SUP("x")
 
     assert isinstance(node, Html)
@@ -22,8 +20,6 @@ def test_sup_builds_an_inline_html_tag() -> None:
 
 
 def test_sup_example_from_the_docstring() -> None:
-    """Verify the sentence the docstring promises."""
-
     result = "x" + SUP("2")
 
     assert isinstance(result, InlineJoin)
@@ -40,9 +36,7 @@ def test_sup_example_from_the_docstring() -> None:
         (["a", InlineCode("b")], "<sup>a`b`</sup>"), # a list is one line
     ],
 )
-def test_sup_content(inner, expected) -> None:
-    """Verify how the content is written between the tags."""
-
+def test_verify_how_the_content_is_written_between_the_tags(inner, expected) -> None:
     node = SUP(inner)
 
     assert node.to_lines() == (expected,)
@@ -50,8 +44,6 @@ def test_sup_content(inner, expected) -> None:
 
 
 def test_sup_rejects_a_block_as_content(subtests) -> None:
-    """Verify an inline tag cannot hold blocks."""
-
     block = Paragraph("a")
 
     assert_exception_function(
@@ -67,8 +59,6 @@ def test_sup_rejects_a_block_as_content(subtests) -> None:
 
 @pytest.mark.parametrize("value", [42, 3.14, True, {"a": 1}])
 def test_sup_rejects_content_that_is_not_content(subtests, value) -> None:
-    """Verify a value that is no content raises the not-markdown card."""
-
     assert_exception_function(
         subtests,
         SUP,

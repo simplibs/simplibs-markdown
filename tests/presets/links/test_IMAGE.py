@@ -11,8 +11,6 @@ from simplibs.markdown.presets.links import IMAGE
 
 
 def test_image_builds_an_inline_link_that_is_an_image() -> None:
-    """Verify the kind of node, the kind, the image flag, the parts and the level."""
-
     node = IMAGE("Logo", "img/logo.png", "Our logo")
 
     assert isinstance(node, Link)
@@ -24,8 +22,6 @@ def test_image_builds_an_inline_link_that_is_an_image() -> None:
 
 
 def test_image_title_is_optional() -> None:
-    """Verify the default."""
-
     assert IMAGE("Logo", "img/logo.png").title is None
 
 
@@ -48,15 +44,11 @@ def test_image_title_is_optional() -> None:
         ((["a ", ITALIC("b")], "u"), "![a *b*](u)"),
     ],
 )
-def test_image_text(arguments, expected) -> None:
-    """Verify how the image is written."""
-
+def test_verify_how_the_image_is_written(arguments, expected) -> None:
     assert IMAGE(*arguments).to_text() == expected
 
 
 def test_image_stands_inside_a_line() -> None:
-    """Verify it can be added to text, like any inline node."""
-
     result = "Our " + IMAGE("logo", "l.png") + " here"
 
     assert isinstance(result, InlineJoin)
@@ -65,8 +57,6 @@ def test_image_stands_inside_a_line() -> None:
 
 @pytest.mark.parametrize("src", ["", None])
 def test_image_rejects_an_empty_source(subtests, src) -> None:
-    """Verify there has to be an address."""
-
     assert_exception_function(
         subtests,
         IMAGE,
@@ -79,8 +69,6 @@ def test_image_rejects_an_empty_source(subtests, src) -> None:
 
 
 def test_image_rejects_a_missing_alt_text(subtests) -> None:
-    """Verify the alt text is required (an empty string is fine, `None` is not)."""
-
     assert_exception_function(
         subtests,
         IMAGE,
@@ -95,8 +83,6 @@ def test_image_rejects_a_missing_alt_text(subtests) -> None:
 
 
 def test_image_rejects_a_block_as_alt_text(subtests) -> None:
-    """Verify the alt text is inline content."""
-
     block = Paragraph("a")
 
     assert_exception_function(
@@ -112,8 +98,6 @@ def test_image_rejects_a_block_as_alt_text(subtests) -> None:
 
 @pytest.mark.parametrize("name, value", [("src", 42), ("title", 42)])
 def test_image_rejects_a_text_parameter_of_the_wrong_type(subtests, name, value) -> None:
-    """Verify the address and the title have to be strings."""
-
     arguments = ("alt", value) if name == "src" else ("alt", "u", value)
     label = "dest" if name == "src" else "title"
 

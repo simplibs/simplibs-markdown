@@ -27,4 +27,5 @@ lives in `_common/helpers`.
 | `LINE_BREAKS`           | Constant | The text of each line break style.                            |
 | `LINE_START_ESCAPED`    | Constant | Characters escaped only at the start of a line.               |
 | `REFERENCE_FORMS`       | Constant | Pattern, template and description of each reference kind.     |
+| `constants` | Sub-package | Constants used by the helpers of this folder. |
 """

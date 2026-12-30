@@ -9,8 +9,6 @@ from simplibs.markdown.presets.references import MENTION
 
 
 def test_mention_builds_a_mention_reference() -> None:
-    """Verify the kind of node, the kind and the level."""
-
     node = MENTION("octocat")
 
     assert isinstance(node, Reference)
@@ -19,8 +17,6 @@ def test_mention_builds_a_mention_reference() -> None:
 
 
 def test_mention_example_from_the_docstring() -> None:
-    """Verify the sentence the docstring promises."""
-
     result = "Thanks, " + MENTION("octocat") + "!"
 
     assert isinstance(result, InlineJoin)
@@ -36,9 +32,7 @@ def test_mention_example_from_the_docstring() -> None:
         ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
     ],
 )
-def test_mention_text(value, expected) -> None:
-    """Verify the mark of this kind of reference, and that nothing is escaped."""
-
+def test_verify_the_mark_of_this_kind_of_reference_and_that_nothing_is_escaped(value, expected) -> None:
     node = MENTION(value)
 
     assert node.to_text() == expected
@@ -58,8 +52,6 @@ def test_mention_text(value, expected) -> None:
     ],
 )
 def test_mention_rejects_a_value_of_the_wrong_shape(subtests, value) -> None:
-    """Verify the shape is checked."""
-
     assert_exception_function(
         subtests,
         MENTION,
@@ -73,8 +65,6 @@ def test_mention_rejects_a_value_of_the_wrong_shape(subtests, value) -> None:
 
 @pytest.mark.parametrize("value", [None, True, False, 1.5, [], {"a": 1}])
 def test_mention_rejects_a_value_that_is_neither_a_string_nor_an_integer(subtests, value) -> None:
-    """Verify the type is checked before the shape."""
-
     assert_exception_function(
         subtests,
         MENTION,

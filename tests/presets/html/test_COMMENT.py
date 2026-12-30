@@ -9,8 +9,6 @@ from simplibs.markdown.presets.html import COMMENT
 
 
 def test_comment_builds_an_html_comment() -> None:
-    """Verify the kind of node, the mode, that there is no tag, and the level."""
-
     node = COMMENT("note")
 
     assert isinstance(node, Html)
@@ -20,8 +18,6 @@ def test_comment_builds_an_html_comment() -> None:
 
 
 def test_comment_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert COMMENT("TODO: add an example").to_text() == "<!-- TODO: add an example -->"
 
 
@@ -36,15 +32,11 @@ def test_comment_example_from_the_docstring() -> None:
         ("a\nb", ("<!--", "a", "b", "-->")),
     ],
 )
-def test_comment_lines(text, expected) -> None:
-    """Verify a comment on one line or on several."""
-
+def test_verify_a_comment_on_one_line_or_on_several(text, expected) -> None:
     assert COMMENT(text).to_lines() == expected
 
 
 def test_comment_is_a_block_between_other_blocks() -> None:
-    """Verify it is written as a block of its own (the use for keeping two lists apart)."""
-
     result = "a" + COMMENT("x") + "b"
 
     assert isinstance(result, Document)
@@ -52,15 +44,11 @@ def test_comment_is_a_block_between_other_blocks() -> None:
 
 
 def test_comment_without_a_text_is_an_empty_comment() -> None:
-    """Verify `None` means no content, as it does for the node below."""
-
     assert COMMENT(None).to_lines() == ("<!-- -->",)
 
 
 @pytest.mark.parametrize("text", [42, ["a"], True, 3.14])
 def test_comment_rejects_a_text_that_is_not_a_string(subtests, text) -> None:
-    """Verify the text has to be a string."""
-
     assert_exception_function(
         subtests,
         COMMENT,
@@ -76,8 +64,6 @@ def test_comment_rejects_a_text_that_is_not_a_string(subtests, text) -> None:
 
 @pytest.mark.parametrize("text", ["a --> b", ">x", "->x"])
 def test_comment_rejects_a_text_that_would_end_the_comment(subtests, text) -> None:
-    """Verify the text cannot close the comment early."""
-
     assert_exception_function(
         subtests,
         COMMENT,

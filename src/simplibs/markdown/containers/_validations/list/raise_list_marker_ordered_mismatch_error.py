@@ -1,5 +1,7 @@
 from typing import NoReturn, TYPE_CHECKING
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 # Annotations
 if TYPE_CHECKING:
     from ...enums import ListMarker
@@ -30,7 +32,7 @@ def raise_list_marker_ordered_mismatch_error(
             "Leave `marker` out to get the default for this list.",
             "Or pick a marker that fits the kind of list.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

@@ -1,3 +1,7 @@
+from collections.abc import Iterator
+from os import PathLike
+from pathlib import Path
+from typing import Any
 from simplibs.file import write_text
 # Outers
 from ..base_class import Markdown
@@ -39,13 +43,13 @@ class MarkdownText:
     def __str__(self) -> str:
         return self.text
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[str]:
         return iter(self.lines)
 
     def __len__(self) -> int:
         return len(self.lines)
 
-    def to_file(self, path, *, overwrite: bool = True, **write_options):
+    def to_file(self, path: "str | PathLike[str]", *, overwrite: bool = True, **write_options: Any) -> Path:
         """Write the text to a file.
 
         Args:

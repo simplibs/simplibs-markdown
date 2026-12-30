@@ -1,6 +1,7 @@
 # Outers
 from ..base_class import InlineMarkdown
 from .._common.validations import raise_param_invalid_type_error
+from .._common.helpers import normalize_newlines
 # Inners
 from ._helpers import choose_code_delimiter
 from ._validations.inline_code import raise_inline_code_empty_error
@@ -27,7 +28,7 @@ class InlineCode(InlineMarkdown):
             raise_inline_code_empty_error(text)
 
         # 2. Assignment; a code span lives on one line
-        self.text = text.replace("\n", " ")
+        self.text = normalize_newlines(text).replace("\n", " ")
 
     def to_inline(self) -> str:
 

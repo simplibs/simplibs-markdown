@@ -6,7 +6,7 @@ break — and the `InlineJoin` that `+` builds when several of them follow one a
 They are the leaves of the Markdown tree: a heading, a paragraph, a table cell or a list
 item is made of them.
 
-All of them extend [`InlineMarkdown`](README_MARKDOWN_CLASS.md#inlinemarkdown), so each one
+All of them extend [`InlineMarkdown`](README_BASE_CLASS.md#inlinemarkdown), so each one
 writes a single method, `to_inline()`, and gets `to_text()` and `to_lines()` for free.
 Several unify a whole syntax family the same way `Repeat` or `Group` do in
 `simplibs-regex`: `Emphasis` covers four spellings (emphasis, strong, both,
@@ -234,7 +234,7 @@ instead of twelve classes.
 * `kind` (*LinkKind*, default `LinkKind.INLINE`): The syntax form.
 * `image` (*bool*, default `False`): `True` writes an image (`!`) instead of a link.
 * `label` (*str | None*, default `None`): The label of a
-  [`LinkDefinition`](README_MARKDOWN_BLOCKS.md); required for `REFERENCE`.
+  [`LinkDefinition`](README_BLOCKS.md); required for `REFERENCE`.
 
 **`LinkKind` values — and what each one needs:**
 
@@ -272,6 +272,9 @@ Link(dest="https://example.com", kind=LinkKind.AUTOLINK).to_text() # -> "<https:
 Link(["see ", Emphasis("docs")], "x").to_text()          # -> "[see *docs*](x)"
 ```
 
+An autolink (`<url>`) needs a scheme (`https:`, `mailto:`) or an e-mail address; anything else raises
+`MARKDOWN_LINK_AUTOLINK_NOT_ADDRESS`.
+
 **A destination that does not end early.** A plain destination is kept as it is, so
 ordinary URLs stay readable. One with a space, a control character or unbalanced
 parentheses is written between angle brackets; balanced parentheses stay plain.
@@ -303,7 +306,7 @@ def to_inline(self) -> str:
         title = f" {escape_link_title(self.title)}" if self.title else ""
         return f"{bang}[{text}]({escape_link_destination(self.dest)}{title})"
     if self.kind is LinkKind.REFERENCE:
-        return f"{bang}[{text}][{normalize_label(self.label)}]"
+        return f"{bang}[{text}][{escape_label(normalize_label(self.label))}]"
     if self.kind is LinkKind.COLLAPSED:
         return f"{bang}[{text}][]"
     return f"{bang}[{text}]"
@@ -509,7 +512,7 @@ def to_inline(self) -> str:
 ### `InlineJoin`
 
 Several inline nodes written one after another — what `+` gives for two inline operands
-(see [`__add__`](README_MARKDOWN_CLASS.md#__add__--__radd__)). It can also be built
+(see [`__add__`](README_BASE_CLASS.md#__add__--__radd__)). It can also be built
 directly.
 
 **Parameters:**
@@ -545,10 +548,27 @@ def __init__(self, *parts) -> None:
     self.parts = tuple(flat)
 
 def to_inline(self) -> str:
-    return "".join(part.to_text() for part in self.parts)
+    written = ""
+    previous = None
+    for part in self.parts:
+        text = part.to_text()
+        if not text:
+            continue
+        # a "!" of plain text before a link would turn the link into an image
+        if (
+            written.endswith("!")
+            and text.startswith("[")
+            and isinstance(previous, Text) and previous.escape
+            and not isinstance(part, Text)
+        ):
+            written = written[:-1] + "\\!"
+        written += text
+        previous = part
+    return written
 ```
 
-The parts are written without any separator — spacing is the author's business, which is
+The parts are written without any separator, and only a `!` that would make an image of the
+following link is escaped — spacing is the author's business, which is
 why `"Viz "` carries its own space.
 
 [▲ Back to top](#-table-of-contents)
@@ -556,3 +576,15 @@ why `"Viz "` carries its own space.
 ---
 
 [⬅️ Back to main README](../README.md#-inline--nodes-inside-a-line)
+
+---
+
+## Input checks added in 1.0.0
+
+* `MARKDOWN_LINK_DESTINATION_WHITESPACE`: spaces, control characters or `<` `>` in an autolink
+  or a bare URL.
+* `MARKDOWN_LINK_DESTINATION_MULTILINE`: a line break in a link destination.
+* `MARKDOWN_LINK_TITLE_BLANK_LINE`: a blank line in a link title.
+* `MARKDOWN_MATH_DELIMITER_IN_EXPRESSION`: an unescaped `$` or a blank line in `Math`.
+* The switches `escape`, `image` and `display` accept only `bool`.
+* A `!` at the end of plain text is escaped when a link follows, so the link does not become an image.

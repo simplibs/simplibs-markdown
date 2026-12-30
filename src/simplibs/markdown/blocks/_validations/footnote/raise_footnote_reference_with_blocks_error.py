@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_footnote_reference_with_blocks_error(
@@ -25,7 +27,7 @@ def raise_footnote_reference_with_blocks_error(
             "Remove the blocks from the reference.",
             "Create a second Footnote with FootnoteRole.DEFINITION for the content.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

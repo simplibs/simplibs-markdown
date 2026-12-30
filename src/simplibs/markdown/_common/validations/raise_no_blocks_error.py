@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ...exceptions import SimplibsMarkdownError
 
 
 def raise_no_blocks_error(
@@ -21,7 +23,7 @@ def raise_no_blocks_error(
             f"Pass the content of the {owner} as arguments.",
             "Do not create the container when there is nothing to put in it.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

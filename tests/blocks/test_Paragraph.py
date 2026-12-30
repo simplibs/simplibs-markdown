@@ -23,8 +23,6 @@ def _make(lines, options: dict) -> Paragraph:
 
 
 def test_paragraph_is_a_block_node() -> None:
-    """Verify the class and the level."""
-
     node = Paragraph("a")
 
     assert isinstance(node, Markdown)
@@ -32,8 +30,6 @@ def test_paragraph_is_a_block_node() -> None:
 
 
 def test_paragraph_stores_one_inline_node_per_line() -> None:
-    """Verify the arguments become inline nodes, a node is kept as it is."""
-
     node_given = Text("b")
 
     node = Paragraph("a", node_given)
@@ -62,15 +58,11 @@ def test_paragraph_stores_one_inline_node_per_line() -> None:
         (("a\n\nb",), ("a", "b")),
     ],
 )
-def test_paragraph_lines(lines, expected) -> None:
-    """Verify the lines, without indentation and without empty lines."""
-
+def test_verify_the_lines_without_indentation_and_without_empty_lines(lines, expected) -> None:
     assert Paragraph(*lines).to_lines() == expected
 
 
 def test_paragraph_text_is_escaped() -> None:
-    """Verify a string is content: nothing in it is read as formatting."""
-
     assert Paragraph("a*b").to_lines() == (r"a\*b",)
     assert Paragraph("2024. was a year").to_lines() == (r"2024\. was a year",)
     assert Paragraph("# not a heading").to_lines() == (r"\# not a heading",)
@@ -89,26 +81,18 @@ def test_paragraph_text_is_escaped() -> None:
     ],
 )
 def test_paragraph_escapes_a_raw_line_that_would_start_a_block(raw, expected) -> None:
-    """Verify the second line of defence: raw text cannot turn a paragraph into something else."""
-
     assert Paragraph(Text(raw, escape=False)).to_lines() == (expected,)
 
 
 def test_paragraph_keeps_raw_text_that_starts_no_block() -> None:
-    """Verify raw Markdown that is safe is left alone."""
-
     assert Paragraph(Text("some *emphasis*", escape=False)).to_lines() == ("some *emphasis*",)
 
 
 def test_paragraph_a_line_may_be_built_with_plus() -> None:
-    """Verify inline nodes joined with `+` are one line."""
-
     assert Paragraph("See " + Emphasis("this") + ".").to_lines() == ("See *this*.",)
 
 
 def test_paragraph_a_list_is_one_line() -> None:
-    """Verify a list of inline items is one line."""
-
     assert Paragraph(["a ", Emphasis("b")]).to_lines() == ("a *b*",)
 
 
@@ -131,8 +115,6 @@ def test_paragraph_a_list_is_one_line() -> None:
     ],
 )
 def test_paragraph_break_style(style, lines, expected) -> None:
-    """Verify a hard break at the end of every line but the last."""
-
     node = Paragraph(*lines, break_style=style)
 
     assert node.break_style is style
@@ -140,8 +122,6 @@ def test_paragraph_break_style(style, lines, expected) -> None:
 
 
 def test_paragraph_to_text_and_str() -> None:
-    """Verify the rendered text."""
-
     node = Paragraph("a", "b")
 
     assert node.to_text() == "a\nb"
@@ -150,15 +130,11 @@ def test_paragraph_to_text_and_str() -> None:
 
 
 def test_paragraph_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(Paragraph("a"), "__dict__")
 
 
 @pytest.mark.parametrize("lines", [(), ("",), ("  ", "\t"), ("", Text("")), ("\n",), ([],)])
 def test_paragraph_rejects_no_visible_text(subtests, lines) -> None:
-    """Verify a paragraph needs at least one line with text."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -171,8 +147,6 @@ def test_paragraph_rejects_no_visible_text(subtests, lines) -> None:
 
 @pytest.mark.parametrize("style", ["spaces", "html", 1, True, "  "])
 def test_paragraph_rejects_a_break_style_of_the_wrong_type(subtests, style) -> None:
-    """Verify `break_style` has to be a LineBreakStyle."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -188,8 +162,6 @@ def test_paragraph_rejects_a_break_style_of_the_wrong_type(subtests, style) -> N
 
 @pytest.mark.parametrize("block", [BlankLine(), Paragraph("x")])
 def test_paragraph_rejects_a_block_as_a_line(subtests, block) -> None:
-    """Verify a block node cannot be a line of a paragraph."""
-
     assert_exception_function(
         subtests,
         Paragraph,
@@ -203,8 +175,6 @@ def test_paragraph_rejects_a_block_as_a_line(subtests, block) -> None:
 
 @pytest.mark.parametrize("value", [42, None, 3.14, {"a": 1}])
 def test_paragraph_rejects_a_line_that_is_not_content(subtests, value) -> None:
-    """Verify a value that is no content raises the not-markdown card."""
-
     assert_exception_function(
         subtests,
         Paragraph,
@@ -227,14 +197,10 @@ def test_paragraph_rejects_a_line_that_is_not_content(subtests, value) -> None:
     ],
 )
 def test_paragraph_a_code_span_with_three_backticks_at_the_line_start_is_not_escaped(code, expected) -> None:
-    """Verify a code span is not broken by the fence rule (a fence has no backtick in its info)."""
-
     assert Paragraph(InlineCode(code)).to_lines() == (expected,)
 
 
 def test_paragraph_a_code_span_with_three_backticks_on_a_later_line() -> None:
-    """Verify the same for the second line of a paragraph."""
-
     assert Paragraph("a", InlineCode("a``b")).to_lines() == ("a", "```a``b```")
 
 
@@ -247,6 +213,4 @@ def test_paragraph_a_code_span_with_three_backticks_on_a_later_line() -> None:
     ],
 )
 def test_paragraph_a_raw_fence_at_the_line_start_is_still_escaped(raw, expected) -> None:
-    """Verify the narrower rule does not let a real fence through."""
-
     assert Paragraph(Text(raw, escape=False)).to_lines() == (expected,)

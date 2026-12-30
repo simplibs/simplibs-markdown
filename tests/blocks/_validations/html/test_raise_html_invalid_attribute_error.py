@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.html import raise_html_invalid_attribute_error
@@ -22,8 +23,6 @@ _TYPE_PROBLEM = "The attribute name is not a string."
 def test_raise_html_invalid_attribute_error_contract(
     subtests, name, problem, exception
 ) -> None:
-    """Verify raise_html_invalid_attribute_error chooses the right problem and exception."""
-
     assert_exception_function(
         subtests,
         raise_html_invalid_attribute_error,
@@ -38,6 +37,6 @@ def test_raise_html_invalid_attribute_error_contract(
             "Pass only the name as the key of `attrs`.",
             "Pass the value as the value of that key.",
         ),
-        exception=exception,
+        exception=(SimplibsMarkdownError, exception),
         verbose=False,
     )

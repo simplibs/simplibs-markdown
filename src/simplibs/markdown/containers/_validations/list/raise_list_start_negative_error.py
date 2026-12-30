@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_list_start_negative_error(
@@ -27,7 +29,7 @@ def raise_list_start_negative_error(
         problem=problem,
         expected="An integer of 0 or more.",
         how_to_fix="Pass the number of the first item, e.g. 1.",
-        exception=ValueError if is_number else TypeError,
+        exception=(SimplibsMarkdownError, ValueError if is_number else TypeError),
     )
 
 

@@ -36,7 +36,7 @@ class List(Markdown):
 
     def __init__(
         self,
-        *items,
+        *items: "str | Markdown | list | tuple | None",
         ordered: bool = False,
         marker: ListMarker | None = None,
         start: int = 1,
@@ -44,7 +44,10 @@ class List(Markdown):
     ) -> None:
 
         # 1. Validation
-        # 1.1 The marker: the default depends on the kind of list
+        # 1.1 The switches, then the marker: its default depends on the kind of list
+        for name, value in (("ordered", ordered), ("tight", tight)):
+            if not isinstance(value, bool):
+                raise_param_invalid_type_error(name, value, bool)
         if marker is None:
             marker = ListMarker.DOT if ordered else ListMarker.DASH
         if not isinstance(marker, ListMarker):
@@ -116,7 +119,7 @@ must agree, which is checked when the list is built.
 ## Tight and Loose
 Tight items stand on consecutive lines; loose items have a blank line between
 them and their paragraphs are wrapped in `<p>` by renderers. A list is loose
-when asked to be or when one of its items holds two paragraphs.
+when asked to be or when the blocks of one of its items would merge without a blank line.
 
 ## Indentation
 Every line after the first is indented by the width of its own marker

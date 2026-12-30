@@ -7,8 +7,6 @@ from simplibs.markdown.presets.html import ANCHOR
 
 
 def test_anchor_builds_an_inline_a_tag_with_an_id() -> None:
-    """Verify the kind of node, the tag, the attribute, the mode and the level."""
-
     node = ANCHOR("top")
 
     assert isinstance(node, Html)
@@ -19,8 +17,6 @@ def test_anchor_builds_an_inline_a_tag_with_an_id() -> None:
 
 
 def test_anchor_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert ANCHOR("top").to_text() == '<a id="top"></a>'
 
 
@@ -36,14 +32,10 @@ def test_anchor_example_from_the_docstring() -> None:
     ],
 )
 def test_anchor_name_is_written_as_an_escaped_attribute(name, expected) -> None:
-    """Verify the name is the value of `id`."""
-
     assert ANCHOR(name).to_text() == expected
 
 
 def test_anchor_stands_inside_a_line() -> None:
-    """Verify it can be added to text, like any inline node."""
-
     result = "Intro " + ANCHOR("top") + " text"
 
     assert isinstance(result, InlineJoin)

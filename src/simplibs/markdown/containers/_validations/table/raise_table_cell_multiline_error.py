@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_table_cell_multiline_error(
@@ -25,7 +27,7 @@ def raise_table_cell_multiline_error(
             "Keep the cell on a single line.",
             "Use `LineBreak(LineBreakStyle.HTML)` for a break inside the cell.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

@@ -10,8 +10,6 @@ from simplibs.markdown.presets.alerts import IMPORTANT
 
 
 def test_important_builds_a_quote_with_this_alert() -> None:
-    """Verify the kind of node, the alert and the level."""
-
     node = IMPORTANT("text")
 
     assert isinstance(node, Quote)
@@ -20,8 +18,6 @@ def test_important_builds_a_quote_with_this_alert() -> None:
 
 
 def test_important_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert IMPORTANT("The token is shown only once.").to_text() == "> [!IMPORTANT]\n> The token is shown only once."
 
 
@@ -39,16 +35,12 @@ def test_important_example_from_the_docstring() -> None:
         ((), ("> [!IMPORTANT]",)),
     ],
 )
-def test_important_lines(blocks, expected) -> None:
-    """Verify the marker line, then the quoted content."""
-
+def test_verify_the_marker_line_then_the_quoted_content(blocks, expected) -> None:
     assert IMPORTANT(*blocks).to_lines() == expected
 
 
 @pytest.mark.parametrize("value", [42, 3.14, True, {"a": 1}])
 def test_important_rejects_content_that_is_not_content(subtests, value) -> None:
-    """Verify an invalid block is refused by the quote below."""
-
     assert_exception_function(
         subtests,
         IMPORTANT,

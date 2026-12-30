@@ -16,24 +16,18 @@ from simplibs.markdown.containers.enums import TableAlign
         (5, TableAlign.CENTER, ":---:"),
     ],
 )
-def test_separator_cell(width, align, expected) -> None:
-    """Verify the dashes and the colons that carry the alignment."""
-
+def test_verify_the_dashes_and_the_colons_that_carry_the_alignment(width, align, expected) -> None:
     assert separator_cell(width, align) == expected
 
 
 @pytest.mark.parametrize("align", list(TableAlign))
 @pytest.mark.parametrize("width", [3, 4, 5, 10, 40])
 def test_separator_cell_has_the_column_width(width, align) -> None:
-    """Verify the separator is as wide as the column, so the source lines up."""
-
     assert len(separator_cell(width, align)) == width
 
 
 @pytest.mark.parametrize("align", list(TableAlign))
 def test_separator_cell_has_only_dashes_and_colons(align) -> None:
-    """Verify nothing else can get into the separator row."""
-
     assert set(separator_cell(6, align)) <= {"-", ":"}
 
 
@@ -47,8 +41,6 @@ def test_separator_cell_has_only_dashes_and_colons(align) -> None:
     ],
 )
 def test_separator_cell_colons_say_the_alignment(align, left_colon, right_colon) -> None:
-    """Verify a colon on the left means left, on the right means right, on both means center."""
-
     result = separator_cell(6, align)
 
     assert result.startswith(":") is left_colon

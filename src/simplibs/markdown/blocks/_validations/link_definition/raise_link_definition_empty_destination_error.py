@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_link_definition_empty_destination_error(
@@ -22,7 +24,7 @@ def raise_link_definition_empty_destination_error(
             "Pass the target as `dest`.",
             "Leave the definition out when there is no target.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

@@ -1,4 +1,5 @@
 # Outers
+from ..base_class import Markdown
 from .._common.helpers import as_inline
 from .._common.validations import raise_param_invalid_type_error
 from ..base_class import InlineMarkdown
@@ -29,7 +30,7 @@ class Emphasis(InlineMarkdown):
 
     def __init__(
         self,
-        inner,
+        inner: "str | Markdown | list | tuple",
         kind: EmphasisKind = EmphasisKind.EM,
         marker: EmphasisMarker | None = None,
     ) -> None:

@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_list_item_not_list_item_error(
@@ -23,7 +25,7 @@ def raise_list_item_not_list_item_error(
             "Wrap several blocks into `ListItem(...)`.",
             "Convert other values with str() first.",
         ),
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
     )
 
 

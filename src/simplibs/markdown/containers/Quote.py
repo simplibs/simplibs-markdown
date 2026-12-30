@@ -23,7 +23,7 @@ class Quote(Markdown):
 
     node_level = NodeLevel.BLOCK
 
-    def __init__(self, *blocks, alert: AlertKind | None = None) -> None:
+    def __init__(self, *blocks: "str | Markdown | list | tuple | None", alert: AlertKind | None = None) -> None:
 
         # 1. Validation
         if alert is not None and not isinstance(alert, AlertKind):

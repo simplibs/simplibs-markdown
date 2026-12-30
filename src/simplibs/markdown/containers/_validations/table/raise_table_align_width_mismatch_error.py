@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_table_align_width_mismatch_error(
@@ -27,7 +29,7 @@ def raise_table_align_width_mismatch_error(
             "Pass one `TableAlign` for each column.",
             "Leave `align` out to keep every column unaligned.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

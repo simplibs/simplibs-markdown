@@ -1,8 +1,8 @@
-import json
 from typing import Any
 # Outers
 from .._validations.frontmatter import raise_frontmatter_not_serializable_error
 # Inners
+from .yaml_string import yaml_string
 from simplibs.markdown.blocks._helpers.constants.YAML_PLAIN_KEY import YAML_PLAIN_KEY
 from simplibs.markdown.blocks._helpers.constants.YAML_RESERVED import YAML_RESERVED
 
@@ -30,7 +30,7 @@ def yaml_key(key: Any) -> str:
         return key
 
     # 3. Everything else is a quoted string
-    return json.dumps(key, ensure_ascii=False)
+    return yaml_string(key)
 
 
 _DESIGN_NOTES = """

@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_thematic_break_invalid_char_error(
@@ -22,7 +24,7 @@ def raise_thematic_break_invalid_char_error(
             "Pass one of the `BreakChar` members.",
             "Leave `char` out to get the dash.",
         ),
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
     )
 
 

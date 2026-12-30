@@ -73,7 +73,7 @@ str(MarkdownText(Document("a", "b", gap=2)))          # -> "a\n\n\nb\n"
 ```
 
 A `Document` brings its **own** `gap` and `final_newline` into the result — this is the one place
-where they take effect (see [`Document`](README_MARKDOWN_CONTAINERS.md#document)). A node that is
+where they take effect (see [`Document`](README_CONTAINERS.md#document)). A node that is
 not a document is wrapped in a document with the defaults (`gap=1`, `final_newline=True`).
 
 **Methods:**
@@ -123,7 +123,7 @@ def __init__(self, node: Markdown) -> None:
     self.text = document.to_text()
     self.lines = document.to_lines()
 
-def to_file(self, path, *, overwrite: bool = True, **write_options):
+def to_file(self, path: "str | PathLike[str]", *, overwrite: bool = True, **write_options: Any) -> Path:
     return write_text(path, self.text, overwrite=overwrite, **write_options)
 ```
 
@@ -180,7 +180,7 @@ its `Document`) gets the final newline for free.
 
 **Under the hood:**
 ```python
-def to_file(source, path, *, overwrite: bool = True, **write_options):
+def to_file(source: "str | Markdown | MarkdownText", path: "str | PathLike[str]", *, overwrite: bool = True, **write_options: Any) -> Path:
     # A string is already the text
     if isinstance(source, str):
         return write_text(path, source, overwrite=overwrite, **write_options)

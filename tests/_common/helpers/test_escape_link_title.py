@@ -26,15 +26,11 @@ BS = "\\"
     ],
 )
 def test_escape_link_title(title, expected) -> None:
-    """Verify the title gets the quotes that fit it, with escapes only when needed."""
-
     assert escape_link_title(title) == expected
 
 
 @pytest.mark.parametrize("title", ["Title", f"it{SQ}s", f"say {DQ}hi{DQ}", f"a{BS}b"])
 def test_escape_link_title_never_uses_parentheses(title) -> None:
-    """Verify the parenthesis form is never written."""
-
     result = escape_link_title(title)
     assert result[0] in (DQ, SQ)
     assert result[-1] == result[0]

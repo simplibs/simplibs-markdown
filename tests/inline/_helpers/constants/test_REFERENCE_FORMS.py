@@ -44,8 +44,6 @@ EXAMPLES = {
 
 
 def test_reference_forms_is_read_only() -> None:
-    """Verify the table is a read-only mapping."""
-
     assert isinstance(REFERENCE_FORMS, MappingProxyType)
 
     with pytest.raises(TypeError):
@@ -53,15 +51,11 @@ def test_reference_forms_is_read_only() -> None:
 
 
 def test_reference_forms_covers_every_kind() -> None:
-    """Verify no ReferenceKind is missing (a new kind must get an entry)."""
-
     assert set(REFERENCE_FORMS) == set(ReferenceKind)
 
 
 @pytest.mark.parametrize("kind", list(ReferenceKind))
 def test_reference_forms_entry_shape(kind) -> None:
-    """Verify every entry is (pattern, template, description) of the right types."""
-
     pattern, template, description = REFERENCE_FORMS[kind]
 
     assert isinstance(pattern, re.Pattern)
@@ -73,8 +67,6 @@ def test_reference_forms_entry_shape(kind) -> None:
 
 @pytest.mark.parametrize("kind", list(ReferenceKind))
 def test_reference_forms_template(kind) -> None:
-    """Verify the exact template each kind is written with."""
-
     assert REFERENCE_FORMS[kind][1] == TEMPLATES[kind]
 
 
@@ -83,8 +75,6 @@ def test_reference_forms_template(kind) -> None:
     [(kind, value) for kind, (valid, _) in EXAMPLES.items() for value in valid],
 )
 def test_reference_forms_pattern_accepts(kind, value) -> None:
-    """Verify the pattern accepts a valid value in full."""
-
     assert REFERENCE_FORMS[kind][0].fullmatch(value) is not None
 
 
@@ -93,8 +83,6 @@ def test_reference_forms_pattern_accepts(kind, value) -> None:
     [(kind, value) for kind, (_, invalid) in EXAMPLES.items() for value in invalid],
 )
 def test_reference_forms_pattern_refuses(kind, value) -> None:
-    """Verify the pattern refuses a value of the wrong shape."""
-
     assert REFERENCE_FORMS[kind][0].fullmatch(value) is None
 
 
@@ -110,6 +98,4 @@ def test_reference_forms_pattern_refuses(kind, value) -> None:
     ],
 )
 def test_reference_forms_template_writes_the_reference(kind, value, expected) -> None:
-    """Verify filling the template gives the text GitHub recognizes."""
-
     assert REFERENCE_FORMS[kind][1].format(value) == expected

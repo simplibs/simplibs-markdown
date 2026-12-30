@@ -1,5 +1,7 @@
 from typing import Any, NoReturn, TYPE_CHECKING
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 # Annotations
 if TYPE_CHECKING:
     from ...enums import ReferenceKind
@@ -32,7 +34,7 @@ def raise_reference_invalid_value_error(
             "Check the value against the expected form.",
             "Use another ReferenceKind when it is a different kind of reference.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

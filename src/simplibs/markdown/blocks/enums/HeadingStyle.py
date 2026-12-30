@@ -12,6 +12,10 @@ class HeadingStyle(Enum):
 _DESIGN_NOTES = """
 # HeadingStyle — Three Ways to Write a Heading
 
+## Purpose
+The allowed values of one switch of a node, so that a wrong value is refused
+by its type instead of being written out.
+
 ## Members
 * `ATX` — `# text`, levels 1 to 6.
 * `ATX_CLOSED` — `# text #`, the same with closing hashes.

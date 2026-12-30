@@ -1,3 +1,4 @@
+from .exceptions import SimplibsMarkdownError
 from ._common.enums import LineBreakStyle
 from .base_class import InlineMarkdown, Markdown
 from .base_class.enums import NodeLevel
@@ -12,7 +13,13 @@ from .blocks import (
     Paragraph,
     ThematicBreak,
 )
-from .blocks.enums import BreakChar, FenceChar, FootnoteRole, HeadingStyle, HtmlMode
+from .blocks.enums import (
+    BreakChar,
+    FenceChar,
+    FootnoteRole,
+    HeadingStyle,
+    HtmlMode,
+)
 from .containers import Document, List, ListItem, Quote, Table
 from .containers.enums import AlertKind, ListMarker, TableAlign
 from .inline import (
@@ -34,6 +41,8 @@ from .presets import __all__ as _presets_all
 
 
 __all__ = [
+    # the mark of the library
+    "SimplibsMarkdownError",
     # base classes
     "InlineMarkdown", "Markdown", "NodeLevel",
     # inline nodes
@@ -78,13 +87,14 @@ directly for convenience.
 paragraph next to a block.
 
 ## Layers
-`_common` <- `base_class` <- `inline` <- `blocks` <- `containers` <- `output`
+`exceptions` <- `_common` <- `base_class` <- `inline` <- `blocks` <- `containers` <- `output`
 <- `presets`. Each layer imports only from those on its left.
 
 ## Internal Components Registry
 
 | Component      | Type        | Description                                                        |
 | :------------- | :---------- | :----------------------------------------------------------------- |
+| `exceptions`   | Sub-package | `SimplibsMarkdownError`, the mark of every error card.              |
 | `_common`      | Sub-package | Helpers, enums and diagnostic raisers used by more than one layer. |
 | `base_class`   | Sub-package | `Markdown`, `InlineMarkdown`, `NodeLevel`.                         |
 | `blocks`       | Sub-package | Leaf blocks: headings, paragraphs, code, rules, HTML, footnotes.   |

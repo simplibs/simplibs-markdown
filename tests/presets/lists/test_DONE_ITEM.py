@@ -9,8 +9,6 @@ from simplibs.markdown.presets.lists import BULLET_LIST, DONE_ITEM, NUMBERED_LIS
 
 
 def test_done_item_builds_a_list_item_with_the_checked_flag_True() -> None:
-    """Verify the kind of node, the checkbox state (checked) and the level."""
-
     node = DONE_ITEM("text")
 
     assert isinstance(node, ListItem)
@@ -19,8 +17,6 @@ def test_done_item_builds_a_list_item_with_the_checked_flag_True() -> None:
 
 
 def test_done_item_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert BULLET_LIST(DONE_ITEM("write code"), TASK_ITEM("write tests")).to_lines() == ("- [x] write code", "- [ ] write tests")
 
 
@@ -37,21 +33,15 @@ def test_done_item_example_from_the_docstring() -> None:
     ],
 )
 def test_done_item_alone(blocks, expected) -> None:
-    """Verify an item written on its own."""
-
     assert DONE_ITEM(*blocks).to_lines() == expected
 
 
 def test_done_item_in_a_numbered_list() -> None:
-    """Verify it takes the marker of the list around it."""
-
     assert NUMBERED_LIST(DONE_ITEM("a"), "b").to_lines() == ("1. [x] a", "2. b")
 
 
 @pytest.mark.parametrize("blocks", [(), (CodeBlock("x"),), (BULLET_LIST("a"),)])
 def test_done_item_rejects_an_item_that_does_not_start_with_text(subtests, blocks) -> None:
-    """Verify the checkbox needs a paragraph to stand in front of."""
-
     assert_exception_function(
         subtests,
         DONE_ITEM,
@@ -64,8 +54,6 @@ def test_done_item_rejects_an_item_that_does_not_start_with_text(subtests, block
 
 @pytest.mark.parametrize("value", [42, 3.14, True, {"a": 1}])
 def test_done_item_rejects_content_that_is_not_content(subtests, value) -> None:
-    """Verify a value that is no content raises the not-markdown card."""
-
     assert_exception_function(
         subtests,
         DONE_ITEM,

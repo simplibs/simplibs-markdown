@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.heading import raise_heading_multiline_error
@@ -6,8 +7,6 @@ from simplibs.markdown.blocks._validations.heading import raise_heading_multilin
 
 @pytest.mark.parametrize("text", ["first\nsecond", "a\r\nb", "\nleading"])
 def test_raise_heading_multiline_error_contract(subtests, text) -> None:
-    """Verify raise_heading_multiline_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_heading_multiline_error,
@@ -25,6 +24,6 @@ def test_raise_heading_multiline_error_contract(subtests, text) -> None:
             "Shorten the heading to a single line.",
             "Put the rest into a Paragraph below the heading.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

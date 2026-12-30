@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_heading_level_out_of_range_error(
@@ -30,7 +32,7 @@ def raise_heading_level_out_of_range_error(
             "Pass a level from 1 (the biggest) to 6 (the smallest).",
             "Use the presets H1 to H6 to avoid the number.",
         ),
-        exception=ValueError if is_number else TypeError,
+        exception=(SimplibsMarkdownError, ValueError if is_number else TypeError),
     )
 
 

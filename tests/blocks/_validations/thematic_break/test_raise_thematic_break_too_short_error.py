@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.thematic_break import (
@@ -23,8 +24,6 @@ from simplibs.markdown.blocks._validations.thematic_break import (
 def test_raise_thematic_break_too_short_error_contract(
     subtests, length, problem, exception
 ) -> None:
-    """Verify raise_thematic_break_too_short_error chooses the right problem and exception."""
-
     assert_exception_function(
         subtests,
         raise_thematic_break_too_short_error,
@@ -36,6 +35,6 @@ def test_raise_thematic_break_too_short_error_contract(
         value=length,
         problem=problem,
         how_to_fix="Pass 3 or more, or leave `length` out for the default.",
-        exception=exception,
+        exception=(SimplibsMarkdownError, exception),
         verbose=False,
     )

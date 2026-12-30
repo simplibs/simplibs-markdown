@@ -22,23 +22,17 @@ def _make(arguments: dict) -> Html:
 
 
 def test_html_is_a_markdown_node() -> None:
-    """Verify the class."""
-
     assert isinstance(Html("div"), Markdown)
 
 
 def test_html_level_depends_on_the_mode() -> None:
-    """Verify an inline tag is inline, everything else is a block."""
-
     assert Html("div").node_level is NodeLevel.BLOCK
     assert Html("div", mode=BLOCK).node_level is NodeLevel.BLOCK
     assert Html("kbd", "C", mode=INLINE).node_level is NodeLevel.INLINE
     assert Html(mode=COMMENT, content="x").node_level is NodeLevel.BLOCK
 
 
-def test_html_defaults() -> None:
-    """Verify the defaults."""
-
+def test_verify_the_defaults() -> None:
     node = Html("div")
 
     assert node.mode is BLOCK
@@ -60,7 +54,7 @@ def test_html_defaults() -> None:
         ({"tag": "DIV"}, ("<div></div>",)),
         # A string stays on the line of the tag, and is escaped
         ({"tag": "summary", "content": "Title"}, ("<summary>Title</summary>",)),
-        ({"tag": "p", "content": "a*b"}, (r"<p>a\*b</p>",)),
+        ({"tag": "p", "content": "a*b"}, (r"<p>a*b</p>",)),
         ({"tag": "p", "content": ""}, ("<p></p>",)),
         # So does an inline node
         ({"tag": "summary", "content": Text("*x*", escape=False)}, ("<summary>*x*</summary>",)),
@@ -76,8 +70,6 @@ def test_html_defaults() -> None:
     ],
 )
 def test_html_block_tag_on_one_line(arguments, expected) -> None:
-    """Verify a tag with inline content, or none, is one line."""
-
     node = Html(**arguments)
 
     assert node.to_lines() == expected
@@ -97,16 +89,12 @@ def test_html_block_tag_on_one_line(arguments, expected) -> None:
     ],
 )
 def test_html_block_content_gets_a_blank_line_on_each_side(content, body) -> None:
-    """Verify blocks go between the tags, so the Markdown inside is read."""
-
     node = Html("details", content)
 
     assert node.to_lines() == ("<details>", "", *body, "", "</details>")
 
 
 def test_html_stores_the_tag_in_lower_case_and_copies_the_attributes() -> None:
-    """Verify the stored tag and that the attribute dictionary is a copy."""
-
     attrs = {"id": "x"}
 
     node = Html("DIV", attrs=attrs)
@@ -132,20 +120,14 @@ def test_html_stores_the_tag_in_lower_case_and_copies_the_attributes() -> None:
     ],
 )
 def test_html_inline_tag(content, expected) -> None:
-    """Verify an inline tag is one line, whatever the content was given as."""
-
     assert Html("kbd", content, mode=INLINE).to_lines() == (expected,)
 
 
 def test_html_inline_void_tag() -> None:
-    """Verify a void tag is the opening tag in inline mode as well."""
-
     assert Html("br", mode=INLINE).to_lines() == ("<br>",)
 
 
 def test_html_inline_tag_stands_inside_a_line() -> None:
-    """Verify an inline tag can be added to text, like any inline node."""
-
     result = Text("Press ") + Html("kbd", "C", mode=INLINE)
 
     assert isinstance(result, InlineJoin)
@@ -168,23 +150,17 @@ def test_html_inline_tag_stands_inside_a_line() -> None:
         ("*x* # y", ("<!-- *x* # y -->",)),
     ],
 )
-def test_html_comment(content, expected) -> None:
-    """Verify a comment on one line or on several."""
-
+def test_verify_a_comment_on_one_line_or_on_several(content, expected) -> None:
     assert Html(mode=COMMENT, content=content).to_lines() == expected
 
 
 def test_html_comment_has_no_tag() -> None:
-    """Verify the tag is None for a comment, whatever was passed."""
-
     assert Html(mode=COMMENT, content="x").tag is None
     assert Html("div", "x", mode=COMMENT).tag is None
     assert Html("div", "x", mode=COMMENT).to_lines() == ("<!-- x -->",)
 
 
 def test_html_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(Html("div"), "__dict__")
 
 
@@ -194,8 +170,6 @@ def test_html_has_no_instance_dict() -> None:
 
 @pytest.mark.parametrize("mode", ["block", "inline", None, 1, True])
 def test_html_rejects_a_mode_of_the_wrong_type(subtests, mode) -> None:
-    """Verify `mode` has to be an HtmlMode."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -211,8 +185,6 @@ def test_html_rejects_a_mode_of_the_wrong_type(subtests, mode) -> None:
 
 @pytest.mark.parametrize("attrs", [["a"], "x", 1, True, ("a", 1)])
 def test_html_rejects_attrs_that_are_not_a_dictionary(subtests, attrs) -> None:
-    """Verify `attrs` has to be a dictionary (or None)."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -229,8 +201,6 @@ def test_html_rejects_attrs_that_are_not_a_dictionary(subtests, attrs) -> None:
 @pytest.mark.parametrize("tag", [None, 1, "", "1a", "a b", "<a>", "a_b", "é", ["div"]])
 @pytest.mark.parametrize("mode", [BLOCK, INLINE])
 def test_html_rejects_an_invalid_tag(subtests, tag, mode) -> None:
-    """Verify the tag name is checked, and a missing tag is invalid for a tag."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -243,8 +213,6 @@ def test_html_rejects_an_invalid_tag(subtests, tag, mode) -> None:
 
 
 def test_html_rejects_a_missing_tag(subtests) -> None:
-    """Verify `Html()` without a tag is an error in block mode."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -259,8 +227,6 @@ def test_html_rejects_a_missing_tag(subtests) -> None:
 @pytest.mark.parametrize("tag", ["br", "img", "hr", "BR"])
 @pytest.mark.parametrize("content", ["x", "", Text("x"), ["a"]])
 def test_html_rejects_content_for_a_void_tag(subtests, tag, content) -> None:
-    """Verify a void tag cannot hold content, not even an empty string."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -273,8 +239,6 @@ def test_html_rejects_content_for_a_void_tag(subtests, tag, content) -> None:
 
 @pytest.mark.parametrize("name", ["bad name", 'a"b', "a=b", "a>b", "1a", "", 1, None])
 def test_html_rejects_an_invalid_attribute_name(subtests, name) -> None:
-    """Verify an attribute name cannot break the tag."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -288,8 +252,6 @@ def test_html_rejects_an_invalid_attribute_name(subtests, name) -> None:
 
 @pytest.mark.parametrize("content", [42, 3.14, True, {"a": 1}])
 def test_html_rejects_content_that_is_not_content(subtests, content) -> None:
-    """Verify a value that is no content raises the not-markdown card."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -302,8 +264,6 @@ def test_html_rejects_content_that_is_not_content(subtests, content) -> None:
 
 
 def test_html_rejects_a_block_in_an_inline_tag(subtests) -> None:
-    """Verify an inline tag cannot hold blocks."""
-
     block = Paragraph("a")
 
     assert_exception_function(
@@ -319,8 +279,6 @@ def test_html_rejects_a_block_in_an_inline_tag(subtests) -> None:
 
 @pytest.mark.parametrize("content", [42, ["a"], Text("x"), True])
 def test_html_rejects_a_comment_that_is_not_a_string(subtests, content) -> None:
-    """Verify the content of a comment is a string."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -336,8 +294,6 @@ def test_html_rejects_a_comment_that_is_not_a_string(subtests, content) -> None:
 
 @pytest.mark.parametrize("text", ["a --> b", ">x", "->x", "-->"])
 def test_html_rejects_a_comment_that_would_end_early(subtests, text) -> None:
-    """Verify the text cannot close the comment."""
-
     assert_exception_function(
         subtests,
         _make,

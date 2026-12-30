@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline.enums import LinkKind
@@ -11,8 +12,6 @@ from simplibs.markdown.inline._validations.link import (
     "kind", [LinkKind.REFERENCE, LinkKind.COLLAPSED, LinkKind.SHORTCUT]
 )
 def test_raise_link_kind_requires_label_error_contract(subtests, kind) -> None:
-    """Verify raise_link_kind_requires_label_error names the link kind."""
-
     assert_exception_function(
         subtests,
         raise_link_kind_requires_label_error,
@@ -26,6 +25,6 @@ def test_raise_link_kind_requires_label_error_contract(subtests, kind) -> None:
             "Pass `label=...`.",
             "Add a `LinkDefinition` with the same label to the document.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

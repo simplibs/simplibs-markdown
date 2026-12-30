@@ -49,8 +49,6 @@ def _fake_write_text(monkeypatch, result="written.md") -> list:
 # ----------------------------------------------------------------------
 
 def test_markdown_text_wraps_a_node_in_a_document() -> None:
-    """Verify a node that is not a document is put into one."""
-
     node = Paragraph("a")
 
     result = MarkdownText(node)
@@ -60,8 +58,6 @@ def test_markdown_text_wraps_a_node_in_a_document() -> None:
 
 
 def test_markdown_text_uses_a_document_as_it_is() -> None:
-    """Verify a document is not wrapped again."""
-
     document = Document("a", "b")
 
     assert MarkdownText(document).document is document
@@ -72,8 +68,6 @@ def test_markdown_text_uses_a_document_as_it_is() -> None:
     [Text("a"), Paragraph("a"), Heading("a", 2), List("a")],
 )
 def test_markdown_text_accepts_any_kind_of_node(node) -> None:
-    """Verify inline nodes, blocks and containers all work."""
-
     result = MarkdownText(node)
 
     assert isinstance(result.document, Document)
@@ -90,8 +84,6 @@ def test_markdown_text_accepts_any_kind_of_node(node) -> None:
     ],
 )
 def test_markdown_text_text_and_lines(node, text, lines) -> None:
-    """Verify the text ends with a newline and the lines do not."""
-
     result = MarkdownText(node)
 
     assert result.text == text
@@ -99,8 +91,6 @@ def test_markdown_text_text_and_lines(node, text, lines) -> None:
 
 
 def test_markdown_text_follows_the_settings_of_a_document() -> None:
-    """Verify a document keeps its own `gap` and `final_newline`."""
-
     document = Document("a", "b", gap=2, final_newline=False)
 
     result = MarkdownText(document)
@@ -110,8 +100,6 @@ def test_markdown_text_follows_the_settings_of_a_document() -> None:
 
 
 def test_markdown_text_attribute_types() -> None:
-    """Verify the types of the attributes."""
-
     result = MarkdownText(Paragraph("a"))
 
     assert isinstance(result.text, str)
@@ -123,16 +111,12 @@ def test_markdown_text_attribute_types() -> None:
 # ----------------------------------------------------------------------
 
 def test_markdown_text_str_is_the_text() -> None:
-    """Verify `str(...)` gives the whole text."""
-
     result = MarkdownText(Document("a", "b"))
 
     assert str(result) == result.text == "a\n\nb\n"
 
 
 def test_markdown_text_iterates_over_the_lines() -> None:
-    """Verify iteration gives the lines, in order."""
-
     result = MarkdownText(Document("a", "b"))
 
     assert list(result) == ["a", "", "b"]
@@ -140,16 +124,12 @@ def test_markdown_text_iterates_over_the_lines() -> None:
 
 
 def test_markdown_text_can_be_iterated_more_than_once() -> None:
-    """Verify it is not a one-shot iterator."""
-
     result = MarkdownText(Document("a", "b"))
 
     assert list(result) == list(result)
 
 
 def test_markdown_text_len_is_the_number_of_lines() -> None:
-    """Verify `len(...)` counts lines, not characters."""
-
     result = MarkdownText(Document("a", "b"))
 
     assert len(result) == 3
@@ -157,8 +137,6 @@ def test_markdown_text_len_is_the_number_of_lines() -> None:
 
 
 def test_markdown_text_is_rendered_once() -> None:
-    """Verify `str`, iteration and `len` do not render the node again."""
-
     node = _Counting()
     result = MarkdownText(node)
     calls = node.calls
@@ -174,8 +152,6 @@ def test_markdown_text_is_rendered_once() -> None:
 
 
 def test_markdown_text_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(MarkdownText(Paragraph("a")), "__dict__")
 
 
@@ -185,8 +161,6 @@ def test_markdown_text_has_no_instance_dict() -> None:
 
 @pytest.mark.parametrize("node", ["text", 42, 3.14, None, True, ["a"], {"a": 1}, b"bytes"])
 def test_markdown_text_rejects_what_is_not_a_node(subtests, node) -> None:
-    """Verify only a Markdown node is accepted (a plain string is not one)."""
-
     assert_exception_function(
         subtests,
         MarkdownText,
@@ -205,8 +179,6 @@ def test_markdown_text_rejects_what_is_not_a_node(subtests, node) -> None:
 # ----------------------------------------------------------------------
 
 def test_markdown_text_to_file_writes_its_text(monkeypatch) -> None:
-    """Verify the finished text is handed to `write_text`, and replacing is the default."""
-
     calls = _fake_write_text(monkeypatch)
     result = MarkdownText(Document("a", "b"))
 
@@ -216,8 +188,6 @@ def test_markdown_text_to_file_writes_its_text(monkeypatch) -> None:
 
 
 def test_markdown_text_to_file_returns_what_write_text_returns(monkeypatch) -> None:
-    """Verify the normalized path comes back as it is."""
-
     sentinel = object()
     _fake_write_text(monkeypatch, result=sentinel)
 
@@ -225,8 +195,6 @@ def test_markdown_text_to_file_returns_what_write_text_returns(monkeypatch) -> N
 
 
 def test_markdown_text_to_file_passes_overwrite_and_options_on(monkeypatch) -> None:
-    """Verify `overwrite` and any extra option reach `write_text`."""
-
     calls = _fake_write_text(monkeypatch)
 
     MarkdownText(Paragraph("a")).to_file("x.md", overwrite=False, encoding="utf-8", newline="\n")
@@ -235,8 +203,6 @@ def test_markdown_text_to_file_passes_overwrite_and_options_on(monkeypatch) -> N
 
 
 def test_markdown_text_to_file_passes_a_path_object_unchanged(monkeypatch) -> None:
-    """Verify the path is not converted before `write_text` gets it."""
-
     calls = _fake_write_text(monkeypatch)
     path = Path("out") / "notes.md"
 
@@ -246,8 +212,6 @@ def test_markdown_text_to_file_passes_a_path_object_unchanged(monkeypatch) -> No
 
 
 def test_markdown_text_to_file_options_are_keyword_only() -> None:
-    """Verify `overwrite` cannot be given by position."""
-
     with pytest.raises(TypeError):
         MarkdownText(Paragraph("a")).to_file("x.md", False)
 
@@ -257,8 +221,6 @@ def test_markdown_text_to_file_options_are_keyword_only() -> None:
 # ----------------------------------------------------------------------
 
 def test_markdown_text_to_file_writes_a_real_file(tmp_path) -> None:
-    """Verify the file holds the text."""
-
     target = tmp_path / "notes.md"
 
     written = MarkdownText(Document("a", "b")).to_file(target)
@@ -268,8 +230,6 @@ def test_markdown_text_to_file_writes_a_real_file(tmp_path) -> None:
 
 
 def test_markdown_text_to_file_replaces_an_existing_file_by_default(tmp_path) -> None:
-    """Verify `overwrite=True` is the default."""
-
     target = tmp_path / "notes.md"
     target.write_text("old", encoding="utf-8")
 
@@ -279,8 +239,6 @@ def test_markdown_text_to_file_replaces_an_existing_file_by_default(tmp_path) ->
 
 
 def test_markdown_text_to_file_can_refuse_to_replace(tmp_path) -> None:
-    """Verify `overwrite=False` fails and leaves the old file alone."""
-
     target = tmp_path / "notes.md"
     target.write_text("old", encoding="utf-8")
 

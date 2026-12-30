@@ -1,5 +1,7 @@
 from typing import NoReturn, TYPE_CHECKING
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 # Annotations
 if TYPE_CHECKING:
     from ...enums import LinkKind
@@ -24,7 +26,7 @@ def raise_link_kind_requires_label_error(
             "Pass `label=...`.",
             "Add a `LinkDefinition` with the same label to the document.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

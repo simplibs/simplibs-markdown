@@ -1,9 +1,14 @@
+from os import PathLike
+from pathlib import Path
+from typing import Any
 from simplibs.file import write_text
+# Outers
+from ..base_class import Markdown
 # Inners
 from .MarkdownText import MarkdownText
 
 
-def to_file(source, path, *, overwrite: bool = True, **write_options):
+def to_file(source: "str | Markdown | MarkdownText", path: "str | PathLike[str]", *, overwrite: bool = True, **write_options: Any) -> Path:
     """Write Markdown to a file.
 
     Args:

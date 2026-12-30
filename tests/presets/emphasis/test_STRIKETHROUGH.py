@@ -10,8 +10,6 @@ from simplibs.markdown.presets.emphasis import STRIKETHROUGH
 
 
 def test_strikethrough_builds_an_emphasis_of_this_kind() -> None:
-    """Verify the kind of node, the kind, the default marker and the level."""
-
     node = STRIKETHROUGH("x")
 
     assert isinstance(node, Emphasis)
@@ -21,14 +19,10 @@ def test_strikethrough_builds_an_emphasis_of_this_kind() -> None:
 
 
 def test_strikethrough_writes_the_marker_around_the_text() -> None:
-    """Verify the default form."""
-
     assert STRIKETHROUGH("x").to_text() == "~~x~~"
 
 
 def test_strikethrough_example_from_the_docstring() -> None:
-    """Verify the sentence the docstring promises."""
-
     result = "Price " + STRIKETHROUGH("10 EUR") + " 8 EUR"
 
     assert isinstance(result, InlineJoin)
@@ -36,8 +30,6 @@ def test_strikethrough_example_from_the_docstring() -> None:
 
 
 def test_strikethrough_has_no_marker_parameter() -> None:
-    """Verify only the tilde writes strike-through, so a marker cannot be given."""
-
     with pytest.raises(TypeError):
         STRIKETHROUGH("x", EmphasisMarker.TILDE)
 
@@ -54,16 +46,12 @@ def test_strikethrough_has_no_marker_parameter() -> None:
         (" x ", " ~~x~~ "),                # edge whitespace moves outside the marks
     ],
 )
-def test_strikethrough_content(inner, expected) -> None:
-    """Verify strings, nodes, lists and the whitespace rule."""
-
+def test_verify_strings_nodes_lists_and_the_whitespace_rule(inner, expected) -> None:
     assert STRIKETHROUGH(inner).to_text() == expected
 
 
 @pytest.mark.parametrize("inner", ["", "   ", "\t"])
 def test_strikethrough_rejects_an_empty_content(subtests, inner) -> None:
-    """Verify there has to be something to emphasize."""
-
     assert_exception_function(
         subtests,
         STRIKETHROUGH,

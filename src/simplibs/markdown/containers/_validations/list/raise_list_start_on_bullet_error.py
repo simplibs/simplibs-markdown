@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_list_start_on_bullet_error(
@@ -22,7 +24,7 @@ def raise_list_start_on_bullet_error(
             "Remove `start`.",
             "Use `ordered=True` to number the list.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

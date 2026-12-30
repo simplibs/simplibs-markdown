@@ -7,6 +7,7 @@ from .escape_link_title import escape_link_title
 from .escape_link_destination import escape_link_destination
 from .escape_label import escape_label
 from .normalize_label import normalize_label
+from .normalize_newlines import normalize_newlines
 
 
 _DESIGN_NOTES = """
@@ -29,4 +30,5 @@ module at import time — see the import rule in `_common`.
 | `escape_link_destination` | Function | Writes a link destination so that it survives parsing.               |
 | `escape_label`            | Function | Writes a link label so that its brackets and backslashes do not end it. |
 | `normalize_label`         | Function | Collapses whitespace in a link or footnote label.                    |
+| `normalize_newlines` | Function | Turns every line ending into a line feed. |
 """

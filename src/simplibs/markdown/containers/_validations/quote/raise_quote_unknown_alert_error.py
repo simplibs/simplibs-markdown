@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_quote_unknown_alert_error(
@@ -22,7 +24,7 @@ def raise_quote_unknown_alert_error(
             "Pass one of the `AlertKind` members.",
             "Leave `alert` out for a plain quote.",
         ),
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
     )
 
 

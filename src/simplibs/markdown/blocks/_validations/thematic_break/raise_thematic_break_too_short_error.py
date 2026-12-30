@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_thematic_break_too_short_error(
@@ -27,7 +29,7 @@ def raise_thematic_break_too_short_error(
         problem=problem,
         expected="An integer of 3 or more.",
         how_to_fix="Pass 3 or more, or leave `length` out for the default.",
-        exception=ValueError if is_number else TypeError,
+        exception=(SimplibsMarkdownError, ValueError if is_number else TypeError),
     )
 
 

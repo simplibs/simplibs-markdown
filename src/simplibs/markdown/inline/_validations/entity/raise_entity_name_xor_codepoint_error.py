@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_entity_name_xor_codepoint_error(
@@ -28,7 +30,7 @@ def raise_entity_name_xor_codepoint_error(
         ),
         expected="`name` (e.g. 'copy') or `codepoint` (e.g. 169), not both.",
         how_to_fix="Pass only one of them.",
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

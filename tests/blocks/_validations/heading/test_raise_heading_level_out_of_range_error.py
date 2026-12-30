@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.heading import (
@@ -23,8 +24,6 @@ from simplibs.markdown.blocks._validations.heading import (
 def test_raise_heading_level_out_of_range_error_contract(
     subtests, level, problem, exception
 ) -> None:
-    """Verify raise_heading_level_out_of_range_error chooses the right problem and exception."""
-
     assert_exception_function(
         subtests,
         raise_heading_level_out_of_range_error,
@@ -39,6 +38,6 @@ def test_raise_heading_level_out_of_range_error_contract(
             "Pass a level from 1 (the biggest) to 6 (the smallest).",
             "Use the presets H1 to H6 to avoid the number.",
         ),
-        exception=exception,
+        exception=(SimplibsMarkdownError, exception),
         verbose=False,
     )

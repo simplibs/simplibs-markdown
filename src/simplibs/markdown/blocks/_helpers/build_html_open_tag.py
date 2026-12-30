@@ -30,7 +30,8 @@ def build_html_open_tag(tag: str, attrs: dict[str, Any]) -> str:
 
         # 2.3 A value is escaped and quoted
         else:
-            parts.append(f'{name}="{html_escape(str(value), quote=True)}"')
+            escaped = html_escape(str(value), quote=True).replace("\r", "&#13;").replace("\n", "&#10;")
+            parts.append(f'{name}="{escaped}"')
 
     return "<" + " ".join(parts) + ">"
 

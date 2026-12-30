@@ -57,6 +57,7 @@ Markdown()
 * [`InlineMarkdown`](#inlinemarkdown)
 * [`to_inline`](#to_inline)
 * [The `NodeLevel` enum](#the-nodelevel-enum)
+* [`SimplibsMarkdownError`](#simplibsmarkdownerror)
 
 [⬅️ Back to main README](../README.md#-the-markdown-classes)
 
@@ -110,7 +111,7 @@ returns and what `MarkdownText` writes into a file.
 
 **Returns:**
 * `str`: The node's lines joined by `\n`. No trailing newline — a `Document` adds the
-  final one itself (see [`README_MARKDOWN_CONTAINERS`](README_MARKDOWN_CONTAINERS.md)).
+  final one itself (see [`README_CONTAINERS`](README_CONTAINERS.md)).
 
 **Example usage:**
 ```python
@@ -332,7 +333,23 @@ into lines only to join them again, so an inline node returns the string it alre
 **Under the hood** *(as implemented by a concrete node, e.g. `InlineJoin`)*:
 ```python
 def to_inline(self) -> str:
-    return "".join(part.to_text() for part in self.parts)
+    written = ""
+    previous = None
+    for part in self.parts:
+        text = part.to_text()
+        if not text:
+            continue
+        # a "!" of plain text before a link would turn the link into an image
+        if (
+            written.endswith("!")
+            and text.startswith("[")
+            and isinstance(previous, Text) and previous.escape
+            and not isinstance(part, Text)
+        ):
+            written = written[:-1] + "\\!"
+        written += text
+        previous = part
+    return written
 ```
 
 Block nodes do not have this method — they implement `to_lines` directly, because a block
@@ -367,3 +384,25 @@ output.
 ---
 
 [⬅️ Back to main README](../README.md#-the-markdown-classes)
+
+---
+
+### `SimplibsMarkdownError`
+
+The mark of the library: every error card that a node raises also inherits it, so one `except`
+catches what this library refuses. It holds nothing and inherits only from `Exception`; the card
+itself stays a `ParamError` or a `ConversionError`.
+
+```python
+from simplibs.markdown import Heading, SimplibsMarkdownError
+
+try:
+    Heading("Title", level=7)
+except SimplibsMarkdownError:
+    print("refused")
+# refused
+```
+
+Errors of writing a file come from `simplibs-file` and do not carry the mark.
+
+[▲ Back to top](#-table-of-contents)

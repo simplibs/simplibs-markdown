@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline.enums import LinkKind
@@ -17,8 +18,6 @@ from simplibs.markdown.inline._validations.link import (
     ],
 )
 def test_raise_link_empty_destination_error_contract(subtests, kind, dest) -> None:
-    """Verify raise_link_empty_destination_error names the link kind."""
-
     assert_exception_function(
         subtests,
         raise_link_empty_destination_error,
@@ -33,6 +32,6 @@ def test_raise_link_empty_destination_error_contract(subtests, kind, dest) -> No
             "Pass the target as `dest`.",
             "Leave the link out when there is nowhere to point.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

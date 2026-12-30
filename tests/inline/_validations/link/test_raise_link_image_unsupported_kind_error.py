@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline.enums import LinkKind
@@ -9,8 +10,6 @@ from simplibs.markdown.inline._validations.link import (
 
 @pytest.mark.parametrize("kind", [LinkKind.AUTOLINK, LinkKind.BARE])
 def test_raise_link_image_unsupported_kind_error_contract(subtests, kind) -> None:
-    """Verify raise_link_image_unsupported_kind_error names the link kind and reports image=True."""
-
     assert_exception_function(
         subtests,
         raise_link_image_unsupported_kind_error,
@@ -28,6 +27,6 @@ def test_raise_link_image_unsupported_kind_error_contract(subtests, kind) -> Non
             "Use INLINE, REFERENCE, COLLAPSED or SHORTCUT for an image.",
             "Set `image=False` to keep this kind.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

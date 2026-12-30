@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown._common.validations import raise_node_not_markdown_error
@@ -6,8 +7,6 @@ from simplibs.markdown._common.validations import raise_node_not_markdown_error
 
 @pytest.mark.parametrize("value", [42, 3.14, None, True, ["a"], {"a": 1}])
 def test_raise_node_not_markdown_error_contract(subtests, value) -> None:
-    """Verify raise_node_not_markdown_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_node_not_markdown_error,
@@ -22,6 +21,6 @@ def test_raise_node_not_markdown_error_contract(subtests, value) -> None:
             "Pass a string, or build the node with the matching class.",
             "Convert other values with str() first.",
         ),
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
         verbose=False,
     )

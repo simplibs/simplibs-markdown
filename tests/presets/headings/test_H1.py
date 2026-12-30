@@ -11,8 +11,6 @@ HASHES = "#" * 1
 
 
 def test_h1_builds_a_heading_of_level_1() -> None:
-    """Verify the kind of node, the level, the default style and the node level."""
-
     node = H1("Title")
 
     assert isinstance(node, Heading)
@@ -22,26 +20,18 @@ def test_h1_builds_a_heading_of_level_1() -> None:
 
 
 def test_h1_writes_as_many_hashes_as_its_level() -> None:
-    """Verify the default form."""
-
     assert H1("Title").to_lines() == (f"{HASHES} Title",)
 
 
 def test_h1_closed_style() -> None:
-    """Verify the hashes are repeated at the end."""
-
     assert H1("Title", HeadingStyle.ATX_CLOSED).to_lines() == (f"{HASHES} Title {HASHES}",)
 
 
 def test_h1_style_may_be_given_by_name() -> None:
-    """Verify the second parameter can be a keyword."""
-
     assert H1("Title", style=HeadingStyle.ATX_CLOSED).to_lines() == (f"{HASHES} Title {HASHES}",)
 
 
 def test_h1_setext_style() -> None:
-    """Verify the text with an underline."""
-
     assert H1("Title", HeadingStyle.SETEXT).to_lines() == ("Title", "=====")
 
 
@@ -54,23 +44,17 @@ def test_h1_setext_style() -> None:
         ("  Title  ", HASHES + " Title"),       # edge whitespace is dropped
     ],
 )
-def test_h1_text(inner, expected) -> None:
-    """Verify how the content of the heading is written."""
-
+def test_verify_how_the_content_of_the_heading_is_written(inner, expected) -> None:
     assert H1(inner).to_lines() == (expected,)
 
 
 def test_h1_level_is_fixed_by_the_preset() -> None:
-    """Verify the level cannot be given."""
-
     with pytest.raises(TypeError):
         H1("Title", level=2)
 
 
-@pytest.mark.parametrize("text", ["first\nsecond", "a\r\nb"])
+@pytest.mark.parametrize("text", ["first\nsecond", "a \nb"])
 def test_h1_rejects_text_on_more_lines(subtests, text) -> None:
-    """Verify a heading stays on one line."""
-
     assert_exception_function(
         subtests,
         H1,
@@ -84,8 +68,6 @@ def test_h1_rejects_text_on_more_lines(subtests, text) -> None:
 
 @pytest.mark.parametrize("style", ["atx", None, 1, True])
 def test_h1_rejects_a_style_of_the_wrong_type(subtests, style) -> None:
-    """Verify the style has to be a HeadingStyle."""
-
     assert_exception_function(
         subtests,
         H1,

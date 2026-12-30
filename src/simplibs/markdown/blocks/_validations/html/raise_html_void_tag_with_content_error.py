@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_html_void_tag_with_content_error(
@@ -24,7 +26,7 @@ def raise_html_void_tag_with_content_error(
             "Remove the content.",
             "Use a tag that can hold content, e.g. 'span' or 'div'.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ConversionError
 from simplibs.markdown.blocks._validations.frontmatter import (
@@ -26,8 +27,6 @@ _TYPE_PROBLEM = "Its type is not supported."
 def test_raise_frontmatter_not_serializable_error_contract(
     subtests, value, second_problem, exception
 ) -> None:
-    """Verify raise_frontmatter_not_serializable_error chooses the right problem and exception."""
-
     assert_exception_function(
         subtests,
         raise_frontmatter_not_serializable_error,
@@ -48,6 +47,6 @@ def test_raise_frontmatter_not_serializable_error_contract(
             "Convert the value to one of these types first.",
             "Replace NaN and infinity with None or a string.",
         ),
-        exception=exception,
+        exception=(SimplibsMarkdownError, exception),
         verbose=False,
     )

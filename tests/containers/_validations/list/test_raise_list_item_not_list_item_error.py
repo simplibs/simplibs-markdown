@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.containers._validations.list import (
@@ -8,8 +9,6 @@ from simplibs.markdown.containers._validations.list import (
 
 @pytest.mark.parametrize("item", [42, 3.14, None, True, {"a": 1}])
 def test_raise_list_item_not_list_item_error_contract(subtests, item) -> None:
-    """Verify raise_list_item_not_list_item_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_list_item_not_list_item_error,
@@ -25,6 +24,6 @@ def test_raise_list_item_not_list_item_error_contract(subtests, item) -> None:
             "Wrap several blocks into `ListItem(...)`.",
             "Convert other values with str() first.",
         ),
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
         verbose=False,
     )

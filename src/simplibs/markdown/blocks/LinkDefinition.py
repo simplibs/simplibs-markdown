@@ -1,8 +1,19 @@
+import re
 # Outers
 from ..base_class import Markdown
 from ..base_class.enums import NodeLevel
-from .._common.helpers import escape_label, escape_link_destination, escape_link_title, normalize_label
-from .._common.validations import raise_param_invalid_type_error
+from .._common.helpers import (
+    escape_label,
+    escape_link_destination,
+    escape_link_title,
+    normalize_label,
+    normalize_newlines,
+)
+from .._common.validations import (
+    raise_link_destination_multiline_error,
+    raise_link_title_blank_line_error,
+    raise_param_invalid_type_error,
+)
 # Inners
 from ._validations.link_definition import (
     raise_link_definition_empty_destination_error,
@@ -47,6 +58,13 @@ class LinkDefinition(Markdown):
         if not dest:
             raise_link_definition_empty_destination_error(dest)
 
+        # 1.4 Neither the destination nor the title may end the definition early
+        if "\n" in dest or "\r" in dest:
+            raise_link_destination_multiline_error(dest)
+        title = None if title is None else normalize_newlines(title)
+        if title and re.search(r"\n[ \t]*\n", title):
+            raise_link_title_blank_line_error(title)
+
         # 2. Assignment
         self.label = label
         self.dest = dest
@@ -61,7 +79,7 @@ class LinkDefinition(Markdown):
         title = f" {escape_link_title(self.title)}" if self.title else ""
 
         # 3. One line
-        return (f"[{label}]: {escape_link_destination(self.dest)}{title}",)
+        return tuple(f"[{label}]: {escape_link_destination(self.dest)}{title}".split("\n"))
 
 
 _DESIGN_NOTES = """

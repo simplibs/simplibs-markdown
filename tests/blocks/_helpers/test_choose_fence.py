@@ -28,15 +28,11 @@ from simplibs.markdown.blocks._helpers import choose_fence
         ("~~~~~~", "`", "```"),
     ],
 )
-def test_choose_fence(code, char, expected) -> None:
-    """Verify the fence is longer than any run of its character inside the code."""
-
+def test_verify_the_fence_is_longer_than_any_run_of_its_character_inside_the_code(code, char, expected) -> None:
     assert choose_fence(code, char) == expected
 
 
 def test_choose_fence_default_character_is_a_backtick() -> None:
-    """Verify the fence is made of backticks when no character is given."""
-
     assert choose_fence("code") == "```"
     assert choose_fence("```") == "````"
 
@@ -47,8 +43,6 @@ def test_choose_fence_default_character_is_a_backtick() -> None:
     ["", "x", "`", "``", "```", "````", "~", "~~~", "~~~~", "a```b````c", "```\n~~~\n```", "`~`~```~~~~"],
 )
 def test_choose_fence_cannot_be_closed_by_the_code(code, char) -> None:
-    """Verify the fence is at least three characters and no run inside the code can close it."""
-
     fence = choose_fence(code, char)
 
     assert len(fence) >= 3

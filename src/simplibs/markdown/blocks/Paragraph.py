@@ -28,7 +28,7 @@ class Paragraph(Markdown):
 
     node_level = NodeLevel.BLOCK
 
-    def __init__(self, *lines, break_style: LineBreakStyle | None = None) -> None:
+    def __init__(self, *lines: "str | Markdown | list | tuple", break_style: LineBreakStyle | None = None) -> None:
 
         # 1. Validation
         nodes = tuple(as_inline(line) for line in lines)

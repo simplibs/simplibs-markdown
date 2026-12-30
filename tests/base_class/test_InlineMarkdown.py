@@ -17,29 +17,21 @@ class _Fixed(InlineMarkdown):
 
 
 def test_inline_markdown_is_a_markdown() -> None:
-    """Verify an inline node is a Markdown node."""
-
     assert issubclass(InlineMarkdown, Markdown)
     assert isinstance(_Fixed("a"), Markdown)
 
 
 def test_inline_markdown_node_level_is_inline() -> None:
-    """Verify the level is set once, for every inline node."""
-
     assert InlineMarkdown.node_level is NodeLevel.INLINE
     assert _Fixed("a").node_level is NodeLevel.INLINE
 
 
 def test_inline_markdown_cannot_be_instantiated() -> None:
-    """Verify the base class is abstract."""
-
     with pytest.raises(TypeError):
         InlineMarkdown()
 
 
 def test_inline_markdown_subclass_must_implement_to_inline() -> None:
-    """Verify `to_inline` is the only thing an inline node has to write."""
-
     class _Incomplete(InlineMarkdown):
         __slots__ = ()
 
@@ -49,14 +41,10 @@ def test_inline_markdown_subclass_must_implement_to_inline() -> None:
 
 @pytest.mark.parametrize("text", ["", "a", "a b", "*x*", "a\nb", "a\n"])
 def test_inline_markdown_to_text_is_to_inline(text) -> None:
-    """Verify an inline node is already one string."""
-
     assert _Fixed(text).to_text() == text
 
 
 def test_inline_markdown_to_text_does_not_use_the_lines() -> None:
-    """Verify `to_text` does not go through `to_lines`."""
-
     class _NoLines(_Fixed):
         __slots__ = ()
 
@@ -79,23 +67,17 @@ def test_inline_markdown_to_text_does_not_use_the_lines() -> None:
     ],
 )
 def test_inline_markdown_to_lines_splits_at_line_breaks(text, expected) -> None:
-    """Verify only a line break inside the text gives more than one line."""
-
     assert _Fixed(text).to_lines() == expected
 
 
 @pytest.mark.parametrize("text", ["", "a", "a\nb", "x\n\ny"])
 def test_inline_markdown_lines_and_text_agree(text) -> None:
-    """Verify joining the lines gives the text back."""
-
     node = _Fixed(text)
 
     assert "\n".join(node.to_lines()) == node.to_text()
 
 
 def test_inline_markdown_str_and_repr() -> None:
-    """Verify the shared dunder methods work on the inline text."""
-
     node = _Fixed("a*b")
 
     assert str(node) == "a*b"
@@ -103,8 +85,6 @@ def test_inline_markdown_str_and_repr() -> None:
 
 
 def test_inline_markdown_add_gives_an_inline_join() -> None:
-    """Verify two inline nodes added together stay one line."""
-
     result = _Fixed("a") + _Fixed("b")
 
     assert isinstance(result, InlineJoin)

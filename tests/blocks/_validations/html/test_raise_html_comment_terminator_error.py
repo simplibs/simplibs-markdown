@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.html import raise_html_comment_terminator_error
@@ -6,8 +7,6 @@ from simplibs.markdown.blocks._validations.html import raise_html_comment_termin
 
 @pytest.mark.parametrize("text", ["ends --> early", ">starts with gt", "->starts with arrow"])
 def test_raise_html_comment_terminator_error_contract(subtests, text) -> None:
-    """Verify raise_html_comment_terminator_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_html_comment_terminator_error,
@@ -25,6 +24,6 @@ def test_raise_html_comment_terminator_error_contract(subtests, text) -> None:
             "Remove or rephrase the closing sequence.",
             "Put a space before a leading '>'.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

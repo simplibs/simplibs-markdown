@@ -1,10 +1,26 @@
+import re
 # Outers
-from .._common.helpers import as_inline, escape_label, escape_link_destination, escape_link_title, normalize_label
-from .._common.validations import raise_param_invalid_type_error
+from ..base_class import Markdown
+from .._common.helpers import (
+    as_inline,
+    escape_label,
+    escape_link_destination,
+    escape_link_title,
+    normalize_label,
+    normalize_newlines,
+)
+from .._common.validations import (
+    raise_link_destination_multiline_error,
+    raise_link_title_blank_line_error,
+    raise_param_invalid_type_error,
+)
 from ..base_class import InlineMarkdown
 # Inners
+from ._helpers.constants import AUTOLINK_ADDRESS
 from ._validations.link import (
+    raise_link_autolink_not_address_error,
     raise_link_autolink_with_text_error,
+    raise_link_destination_whitespace_error,
     raise_link_empty_destination_error,
     raise_link_image_unsupported_kind_error,
     raise_link_kind_requires_label_error,
@@ -35,7 +51,7 @@ class Link(InlineMarkdown):
 
     def __init__(
         self,
-        text=None,
+        text: "str | Markdown | list | tuple | None" = None,
         dest: str | None = None,
         title: str | None = None,
         kind: LinkKind = LinkKind.INLINE,
@@ -51,6 +67,12 @@ class Link(InlineMarkdown):
             if value is not None and not isinstance(value, str):
                 raise_param_invalid_type_error(name, value, str)
 
+        if not isinstance(image, bool):
+            raise_param_invalid_type_error("image", image, bool)
+        title = None if title is None else normalize_newlines(title)
+        if title and re.search(r"\n[ \t]*\n", title):
+            raise_link_title_blank_line_error(title)
+
         # 1.2 An autolink and a bare URL are the destination and nothing else
         if kind in (LinkKind.AUTOLINK, LinkKind.BARE):
             if text is not None:
@@ -59,6 +81,10 @@ class Link(InlineMarkdown):
                 raise_link_image_unsupported_kind_error(kind)
             if not dest:
                 raise_link_empty_destination_error(kind, dest)
+            if any(char.isspace() or ord(char) < 32 or char in "<>" for char in dest):
+                raise_link_destination_whitespace_error(dest)
+            if kind is LinkKind.AUTOLINK and not AUTOLINK_ADDRESS.fullmatch(dest):
+                raise_link_autolink_not_address_error(dest)
 
         # 1.3 The other kinds need a text, and each needs its own second part
         else:
@@ -68,6 +94,9 @@ class Link(InlineMarkdown):
                 raise_link_empty_destination_error(kind, dest)
             if kind is LinkKind.REFERENCE and not label:
                 raise_link_kind_requires_label_error(kind)
+
+        if dest and ("\n" in dest or "\r" in dest):
+            raise_link_destination_multiline_error(dest)
 
         # 1.4 The text becomes an inline node
         text_node = None if text is None else as_inline(text)

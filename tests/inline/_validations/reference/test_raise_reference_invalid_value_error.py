@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline.enums import ReferenceKind
@@ -20,8 +21,6 @@ from simplibs.markdown.inline._validations.reference import (
 def test_raise_reference_invalid_value_error_contract(
     subtests, kind, value, expected, kind_name
 ) -> None:
-    """Verify raise_reference_invalid_value_error words the kind and passes `expected` through."""
-
     assert_exception_function(
         subtests,
         raise_reference_invalid_value_error,
@@ -36,6 +35,6 @@ def test_raise_reference_invalid_value_error_contract(
             "Check the value against the expected form.",
             "Use another ReferenceKind when it is a different kind of reference.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

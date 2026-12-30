@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_entity_codepoint_out_of_range_error(
@@ -30,7 +32,7 @@ def raise_entity_codepoint_out_of_range_error(
             "Pass the code point as an integer, e.g. 169 or 0xA9.",
             "Use `name=` when the character has an HTML name.",
         ),
-        exception=ValueError if is_number else TypeError,
+        exception=(SimplibsMarkdownError, ValueError if is_number else TypeError),
     )
 
 

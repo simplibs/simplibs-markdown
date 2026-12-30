@@ -22,8 +22,6 @@ from simplibs.markdown._common.helpers import escape_link_destination
     ],
 )
 def test_escape_link_destination_keeps_a_safe_destination(dest) -> None:
-    """Verify an ordinary destination stays readable, without angle brackets."""
-
     assert escape_link_destination(dest) == dest
 
 
@@ -48,8 +46,6 @@ def test_escape_link_destination_keeps_a_safe_destination(dest) -> None:
     ],
 )
 def test_escape_link_destination_wraps_an_unsafe_destination(dest, expected) -> None:
-    """Verify a destination that would end early goes between angle brackets."""
-
     assert escape_link_destination(dest) == expected
 
 
@@ -65,8 +61,6 @@ def test_escape_link_destination_wraps_an_unsafe_destination(dest, expected) -> 
     ],
 )
 def test_escape_link_destination_escapes_inside_the_wrapper(dest, expected) -> None:
-    """Verify the wrapped form escapes backslashes and angle brackets."""
-
     assert escape_link_destination(dest) == expected
 
 
@@ -114,15 +108,11 @@ DESTINATIONS = [
 
 @pytest.mark.parametrize("dest", DESTINATIONS)
 def test_escape_link_destination_reads_back_as_the_original(dest) -> None:
-    """Verify a parser gets the destination that was given (a backslash must survive)."""
-
     assert _read_back(escape_link_destination(dest)) == dest
 
 
 @pytest.mark.parametrize("dest", DESTINATIONS)
 def test_escape_link_destination_never_ends_with_a_lone_backslash(dest) -> None:
-    """Verify the last backslash cannot escape the closing parenthesis or angle bracket."""
-
     written = escape_link_destination(dest)
     trailing = len(written) - len(written.rstrip("\\"))
 
@@ -139,6 +129,4 @@ def _samples(count: int = 600) -> list[str]:
 
 @pytest.mark.parametrize("dest", _samples())
 def test_escape_link_destination_reads_back_for_generated_destinations(dest) -> None:
-    """Verify the round trip on many destinations made of the risky characters."""
-
     assert _read_back(escape_link_destination(dest)) == dest

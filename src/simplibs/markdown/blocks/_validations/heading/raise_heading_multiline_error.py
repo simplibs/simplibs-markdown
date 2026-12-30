@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_heading_multiline_error(
@@ -25,7 +27,7 @@ def raise_heading_multiline_error(
             "Shorten the heading to a single line.",
             "Put the rest into a Paragraph below the heading.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

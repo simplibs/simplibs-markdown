@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ConversionError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_frontmatter_not_serializable_error(
@@ -33,7 +35,7 @@ def raise_frontmatter_not_serializable_error(
             "Convert the value to one of these types first.",
             "Replace NaN and infinity with None or a string.",
         ),
-        exception=ValueError if is_non_finite else TypeError,
+        exception=(SimplibsMarkdownError, ValueError if is_non_finite else TypeError),
     )
 
 

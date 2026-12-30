@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline._validations.math import (
@@ -8,8 +9,6 @@ from simplibs.markdown.inline._validations.math import (
 
 @pytest.mark.parametrize("expr", ["", "   ", "\t"])
 def test_raise_math_empty_expression_error_contract(subtests, expr) -> None:
-    """Verify raise_math_empty_expression_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_math_empty_expression_error,
@@ -24,6 +23,6 @@ def test_raise_math_empty_expression_error_contract(subtests, expr) -> None:
             "Pass the expression, e.g. 'E = mc^2'.",
             "Leave the element out when there is no expression.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

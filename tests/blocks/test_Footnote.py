@@ -22,14 +22,10 @@ def _make(label, blocks, options: dict) -> Footnote:
 
 
 def test_footnote_is_a_markdown_node() -> None:
-    """Verify the class."""
-
     assert isinstance(Footnote("1", "a"), Markdown)
 
 
-def test_footnote_defaults() -> None:
-    """Verify the default role is the definition."""
-
+def test_verify_the_default_role_is_the_definition() -> None:
     node = Footnote("1", "a")
 
     assert node.role is DEFINITION
@@ -37,8 +33,6 @@ def test_footnote_defaults() -> None:
 
 
 def test_footnote_level_depends_on_the_role() -> None:
-    """Verify a definition is a block and a reference is inline."""
-
     assert Footnote("1", "a").node_level is NodeLevel.BLOCK
     assert Footnote("1", "a", role=DEFINITION).node_level is NodeLevel.BLOCK
     assert Footnote("1", role=REFERENCE).node_level is NodeLevel.INLINE
@@ -67,9 +61,7 @@ def test_footnote_level_depends_on_the_role() -> None:
         ((None, "a"), ("[^1]: a",)),
     ],
 )
-def test_footnote_definition(blocks, expected) -> None:
-    """Verify the lines of a note."""
-
+def test_verify_the_lines_of_a_note(blocks, expected) -> None:
     node = Footnote("1", *blocks)
 
     assert node.to_lines() == expected
@@ -77,8 +69,6 @@ def test_footnote_definition(blocks, expected) -> None:
 
 
 def test_footnote_definition_stores_blocks_as_a_tuple() -> None:
-    """Verify the content is flattened into a tuple of block nodes."""
-
     node = Footnote("1", "a", Paragraph("b"))
 
     assert isinstance(node.blocks, tuple)
@@ -86,8 +76,6 @@ def test_footnote_definition_stores_blocks_as_a_tuple() -> None:
 
 
 def test_footnote_label_is_written_as_given() -> None:
-    """Verify the label is not changed."""
-
     assert Footnote("note-2", "a").to_lines() == ("[^note-2]: a",)
 
 
@@ -95,9 +83,7 @@ def test_footnote_label_is_written_as_given() -> None:
 # Reference
 # ----------------------------------------------------------------------
 
-def test_footnote_reference() -> None:
-    """Verify the marker is only the label."""
-
+def test_verify_the_marker_is_only_the_label() -> None:
     node = Footnote("1", role=REFERENCE)
 
     assert node.to_lines() == ("[^1]",)
@@ -107,8 +93,6 @@ def test_footnote_reference() -> None:
 
 
 def test_footnote_reference_stands_inside_a_line() -> None:
-    """Verify a reference can be added to text, like any inline node."""
-
     result = Text("a") + Footnote("1", role=REFERENCE)
 
     assert isinstance(result, InlineJoin)
@@ -116,8 +100,6 @@ def test_footnote_reference_stands_inside_a_line() -> None:
 
 
 def test_footnote_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(Footnote("1", "a"), "__dict__")
 
 
@@ -127,8 +109,6 @@ def test_footnote_has_no_instance_dict() -> None:
 
 @pytest.mark.parametrize("label", ["", "a b", "a\tb", " a", "a\n", 1, None, ["a"]])
 def test_footnote_rejects_a_label_that_is_not_usable(subtests, label) -> None:
-    """Verify the label is a non-empty string without whitespace."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -142,8 +122,6 @@ def test_footnote_rejects_a_label_that_is_not_usable(subtests, label) -> None:
 
 @pytest.mark.parametrize("role", ["definition", "reference", None, 1, True])
 def test_footnote_rejects_a_role_of_the_wrong_type(subtests, role) -> None:
-    """Verify `role` has to be a FootnoteRole."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -159,8 +137,6 @@ def test_footnote_rejects_a_role_of_the_wrong_type(subtests, role) -> None:
 
 @pytest.mark.parametrize("blocks", [("a",), ("a", "b"), (None,), ([],), ("",)])
 def test_footnote_rejects_blocks_for_a_reference(subtests, blocks) -> None:
-    """Verify a reference is only the marker (even an empty argument counts)."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -174,8 +150,6 @@ def test_footnote_rejects_blocks_for_a_reference(subtests, blocks) -> None:
 
 @pytest.mark.parametrize("blocks", [(), (None,), ([],), ((), [None])])
 def test_footnote_rejects_a_definition_without_blocks(subtests, blocks) -> None:
-    """Verify a note needs content."""
-
     assert_exception_function(
         subtests,
         _make,
@@ -188,8 +162,6 @@ def test_footnote_rejects_a_definition_without_blocks(subtests, blocks) -> None:
 
 @pytest.mark.parametrize("value", [42, 3.14, True, {"a": 1}])
 def test_footnote_rejects_content_that_is_not_content(subtests, value) -> None:
-    """Verify a value that is no content raises the not-markdown card."""
-
     assert_exception_function(
         subtests,
         _make,

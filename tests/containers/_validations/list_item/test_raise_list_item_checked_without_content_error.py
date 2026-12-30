@@ -1,3 +1,4 @@
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.containers._validations.list_item import (
@@ -6,8 +7,6 @@ from simplibs.markdown.containers._validations.list_item import (
 
 
 def test_raise_list_item_checked_without_content_error_contract(subtests) -> None:
-    """Verify raise_list_item_checked_without_content_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_list_item_checked_without_content_error,
@@ -24,6 +23,6 @@ def test_raise_list_item_checked_without_content_error_contract(subtests) -> Non
             "Start the item with a string or a Paragraph.",
             "Leave `checked` out for an item without a checkbox.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

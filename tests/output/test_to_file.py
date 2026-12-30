@@ -39,8 +39,6 @@ def _fake_write_text(monkeypatch, result="written.md") -> list:
     ["# raw", "# raw\n", "", "no newline added", "*not* escaped # at all"],
 )
 def test_to_file_a_string_is_written_as_it_is(monkeypatch, text) -> None:
-    """Verify a string already is Markdown: not rendered, escaped or given a newline."""
-
     calls = _fake_write_text(monkeypatch)
 
     to_file(text, "x.md")
@@ -58,8 +56,6 @@ def test_to_file_a_string_is_written_as_it_is(monkeypatch, text) -> None:
     ],
 )
 def test_to_file_a_node_is_rendered_first(monkeypatch, node, text) -> None:
-    """Verify a node is written as a finished document, ending with a newline."""
-
     calls = _fake_write_text(monkeypatch)
 
     to_file(node, "x.md")
@@ -68,8 +64,6 @@ def test_to_file_a_node_is_rendered_first(monkeypatch, node, text) -> None:
 
 
 def test_to_file_a_document_keeps_its_settings(monkeypatch) -> None:
-    """Verify `gap` and `final_newline` of a document are respected."""
-
     calls = _fake_write_text(monkeypatch)
 
     to_file(Document("a", "b", gap=0, final_newline=False), "x.md")
@@ -78,8 +72,6 @@ def test_to_file_a_document_keeps_its_settings(monkeypatch) -> None:
 
 
 def test_to_file_a_markdown_text_is_written_as_finished(monkeypatch) -> None:
-    """Verify a finished text is not rendered again."""
-
     calls = _fake_write_text(monkeypatch)
     finished = MarkdownText(Document("a", "b"))
 
@@ -97,8 +89,6 @@ def test_to_file_a_markdown_text_is_written_as_finished(monkeypatch) -> None:
     ["text", Paragraph("a"), MarkdownText(Paragraph("a"))],
 )
 def test_to_file_returns_what_write_text_returns(monkeypatch, source) -> None:
-    """Verify the normalized path comes back as it is, whatever the source was."""
-
     sentinel = object()
     _fake_write_text(monkeypatch, result=sentinel)
 
@@ -110,8 +100,6 @@ def test_to_file_returns_what_write_text_returns(monkeypatch, source) -> None:
     ["text", Paragraph("a"), MarkdownText(Paragraph("a"))],
 )
 def test_to_file_passes_overwrite_and_options_on(monkeypatch, source) -> None:
-    """Verify `overwrite` and any extra option reach `write_text` for every kind of source."""
-
     calls = _fake_write_text(monkeypatch)
 
     to_file(source, "x.md", overwrite=False, encoding="utf-8", newline="\n")
@@ -124,8 +112,6 @@ def test_to_file_passes_overwrite_and_options_on(monkeypatch, source) -> None:
     ["text", Paragraph("a"), MarkdownText(Paragraph("a"))],
 )
 def test_to_file_passes_a_path_object_unchanged(monkeypatch, source) -> None:
-    """Verify the path is not converted before `write_text` gets it."""
-
     calls = _fake_write_text(monkeypatch)
     path = Path("out") / "notes.md"
 
@@ -135,8 +121,6 @@ def test_to_file_passes_a_path_object_unchanged(monkeypatch, source) -> None:
 
 
 def test_to_file_options_are_keyword_only() -> None:
-    """Verify `overwrite` cannot be given by position."""
-
     with pytest.raises(TypeError):
         to_file("text", "x.md", False)
 
@@ -147,8 +131,6 @@ def test_to_file_options_are_keyword_only() -> None:
 
 @pytest.mark.parametrize("source", [42, 3.14, None, True, ["a"], {"a": 1}, b"bytes"])
 def test_to_file_rejects_a_source_that_is_not_text_or_a_node(subtests, source) -> None:
-    """Verify the card of `MarkdownText` is raised (a string is the only plain value allowed)."""
-
     assert_exception_function(
         subtests,
         to_file,
@@ -163,12 +145,11 @@ def test_to_file_rejects_a_source_that_is_not_text_or_a_node(subtests, source) -
 
 
 def test_to_file_writes_nothing_for_a_wrong_source(monkeypatch) -> None:
-    """Verify the check comes before any writing."""
-
     calls = _fake_write_text(monkeypatch)
 
-    with pytest.raises(ParamError):
+    with pytest.raises(ParamError) as caught:
         to_file(42, "x.md")
+    assert caught.value.error_name == "MARKDOWN_PARAM_INVALID_TYPE"
 
     assert calls == []
 
@@ -187,8 +168,6 @@ def test_to_file_writes_nothing_for_a_wrong_source(monkeypatch) -> None:
     ],
 )
 def test_to_file_writes_a_real_file(tmp_path, source, expected) -> None:
-    """Verify the file holds the text, for every kind of source."""
-
     target = tmp_path / "notes.md"
 
     written = to_file(source, target)
@@ -199,8 +178,6 @@ def test_to_file_writes_a_real_file(tmp_path, source, expected) -> None:
 
 @pytest.mark.parametrize("source", ["new", Paragraph("new"), MarkdownText(Paragraph("new"))])
 def test_to_file_replaces_an_existing_file_by_default(tmp_path, source) -> None:
-    """Verify `overwrite=True` is the default."""
-
     target = tmp_path / "notes.md"
     target.write_text("old", encoding="utf-8")
 
@@ -211,8 +188,6 @@ def test_to_file_replaces_an_existing_file_by_default(tmp_path, source) -> None:
 
 @pytest.mark.parametrize("source", ["new", Paragraph("new"), MarkdownText(Paragraph("new"))])
 def test_to_file_can_refuse_to_replace(tmp_path, source) -> None:
-    """Verify `overwrite=False` fails and leaves the old file alone."""
-
     target = tmp_path / "notes.md"
     target.write_text("old", encoding="utf-8")
 

@@ -7,8 +7,6 @@ from simplibs.markdown.blocks.LinkDefinition import LinkDefinition
 
 
 def test_link_definition_is_a_block_node() -> None:
-    """Verify the class and the level."""
-
     node = LinkDefinition("docs", "https://x.com")
 
     assert isinstance(node, Markdown)
@@ -16,8 +14,6 @@ def test_link_definition_is_a_block_node() -> None:
 
 
 def test_link_definition_stores_its_parameters() -> None:
-    """Verify the attributes."""
-
     node = LinkDefinition("docs", "https://x.com", "Title")
 
     assert node.label == "docs"
@@ -43,8 +39,6 @@ def test_link_definition_stores_its_parameters() -> None:
     ],
 )
 def test_link_definition_line(arguments, expected) -> None:
-    """Verify the one line of the definition."""
-
     node = LinkDefinition(*arguments)
 
     assert node.to_lines() == (expected,)
@@ -63,8 +57,6 @@ def test_link_definition_line(arguments, expected) -> None:
     ],
 )
 def test_link_definition_label_is_normalized(label, stored) -> None:
-    """Verify the label is stored and written with its whitespace collapsed."""
-
     node = LinkDefinition(label, "u")
 
     assert node.label == stored
@@ -72,15 +64,11 @@ def test_link_definition_label_is_normalized(label, stored) -> None:
 
 
 def test_link_definition_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(LinkDefinition("a", "u"), "__dict__")
 
 
 @pytest.mark.parametrize("label", [42, None, 3.14, True, ["a"]])
 def test_link_definition_rejects_a_label_that_is_not_a_string(subtests, label) -> None:
-    """Verify the label has to be a string."""
-
     assert_exception_function(
         subtests,
         LinkDefinition,
@@ -96,8 +84,6 @@ def test_link_definition_rejects_a_label_that_is_not_a_string(subtests, label) -
 
 @pytest.mark.parametrize("dest", [42, 3.14, True, ["u"], b"u"])
 def test_link_definition_rejects_a_destination_that_is_not_a_string(subtests, dest) -> None:
-    """Verify the destination has to be a string (None is an empty destination, below)."""
-
     assert_exception_function(
         subtests,
         LinkDefinition,
@@ -113,8 +99,6 @@ def test_link_definition_rejects_a_destination_that_is_not_a_string(subtests, de
 
 @pytest.mark.parametrize("title", [42, 3.14, True, ["t"], b"t"])
 def test_link_definition_rejects_a_title_that_is_not_a_string(subtests, title) -> None:
-    """Verify the title has to be a string or None."""
-
     assert_exception_function(
         subtests,
         LinkDefinition,
@@ -130,8 +114,6 @@ def test_link_definition_rejects_a_title_that_is_not_a_string(subtests, title) -
 
 @pytest.mark.parametrize("label", ["", " ", "   ", "\t", "\n", " \n\t "])
 def test_link_definition_rejects_an_empty_label(subtests, label) -> None:
-    """Verify the label is judged after its whitespace is collapsed."""
-
     assert_exception_function(
         subtests,
         LinkDefinition,
@@ -144,8 +126,6 @@ def test_link_definition_rejects_an_empty_label(subtests, label) -> None:
 
 @pytest.mark.parametrize("dest", [None, ""])
 def test_link_definition_rejects_an_empty_destination(subtests, dest) -> None:
-    """Verify a definition points somewhere."""
-
     assert_exception_function(
         subtests,
         LinkDefinition,

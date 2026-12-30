@@ -14,14 +14,10 @@ TILDE = EmphasisMarker.TILDE
 
 
 def test_emphasis_is_an_inline_node() -> None:
-    """Verify the class."""
-
     assert isinstance(Emphasis("x"), InlineMarkdown)
 
 
-def test_emphasis_defaults() -> None:
-    """Verify the kind is EM and the marker follows from the kind."""
-
+def test_verify_the_kind_is_em_and_the_marker_follows_from_the_kind() -> None:
     node = Emphasis("x")
 
     assert node.kind is EmphasisKind.EM
@@ -30,8 +26,6 @@ def test_emphasis_defaults() -> None:
 
 
 def test_emphasis_stores_an_inline_node_as_inner() -> None:
-    """Verify a string becomes a Text, a node is kept."""
-
     assert isinstance(Emphasis("x").inner, Text)
 
     inner = InlineCode("c")
@@ -56,8 +50,6 @@ def test_emphasis_stores_an_inline_node_as_inner() -> None:
     ],
 )
 def test_emphasis_wraps_the_content_in_the_marker(kind, marker, expected) -> None:
-    """Verify the marker is repeated as often as the kind needs."""
-
     assert Emphasis("x", kind, marker).to_inline() == expected
 
 
@@ -73,14 +65,10 @@ def test_emphasis_wraps_the_content_in_the_marker(kind, marker, expected) -> Non
     ],
 )
 def test_emphasis_moves_edge_whitespace_outside_the_markers(inner, expected) -> None:
-    """Verify `** text **` is never written, because it is no emphasis in CommonMark."""
-
     assert Emphasis(inner).to_inline() == expected
 
 
 def test_emphasis_edge_whitespace_with_a_strong_kind() -> None:
-    """Verify the same for a repeated marker."""
-
     assert Emphasis("  text  ", EmphasisKind.STRONG).to_inline() == "  **text**  "
 
 
@@ -94,14 +82,10 @@ def test_emphasis_edge_whitespace_with_a_strong_kind() -> None:
     ],
 )
 def test_emphasis_inner_content(inner, expected) -> None:
-    """Verify strings, nodes and lists as the content."""
-
     assert Emphasis(inner).to_inline() == expected
 
 
 def test_emphasis_to_text_and_str() -> None:
-    """Verify the inline text is the text."""
-
     node = Emphasis("x", EmphasisKind.STRONG)
 
     assert node.to_text() == "**x**"
@@ -110,15 +94,11 @@ def test_emphasis_to_text_and_str() -> None:
 
 
 def test_emphasis_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(Emphasis("x"), "__dict__")
 
 
 @pytest.mark.parametrize("kind", ["em", None, 1, "EM", True])
 def test_emphasis_rejects_a_kind_of_the_wrong_type(subtests, kind) -> None:
-    """Verify `kind` has to be an EmphasisKind."""
-
     assert_exception_function(
         subtests,
         Emphasis,
@@ -134,8 +114,6 @@ def test_emphasis_rejects_a_kind_of_the_wrong_type(subtests, kind) -> None:
 
 @pytest.mark.parametrize("marker", ["*", "_", 1, True, ASTERISK.value])
 def test_emphasis_rejects_a_marker_of_the_wrong_type(subtests, marker) -> None:
-    """Verify `marker` has to be an EmphasisMarker."""
-
     assert_exception_function(
         subtests,
         Emphasis,
@@ -160,8 +138,6 @@ def test_emphasis_rejects_a_marker_of_the_wrong_type(subtests, marker) -> None:
     ],
 )
 def test_emphasis_rejects_a_marker_that_does_not_fit_the_kind(subtests, kind, marker) -> None:
-    """Verify only strike-through is written with a tilde."""
-
     assert_exception_function(
         subtests,
         Emphasis,
@@ -184,8 +160,6 @@ def test_emphasis_rejects_a_marker_that_does_not_fit_the_kind(subtests, kind, ma
     ],
 )
 def test_emphasis_rejects_content_with_nothing_to_emphasize(subtests, inner, rendered) -> None:
-    """Verify empty or blank content raises the empty-inner card."""
-
     assert_exception_function(
         subtests,
         Emphasis,
@@ -198,8 +172,6 @@ def test_emphasis_rejects_content_with_nothing_to_emphasize(subtests, inner, ren
 
 
 def test_emphasis_rejects_a_block_as_content(subtests) -> None:
-    """Verify a block node cannot be emphasized."""
-
     block = Paragraph("a")
 
     assert_exception_function(
@@ -215,8 +187,6 @@ def test_emphasis_rejects_a_block_as_content(subtests) -> None:
 
 @pytest.mark.parametrize("value", [42, None, 3.14, {"a": 1}])
 def test_emphasis_rejects_content_that_is_not_content(subtests, value) -> None:
-    """Verify a value that is no content raises the not-markdown card."""
-
     assert_exception_function(
         subtests,
         Emphasis,
@@ -229,8 +199,6 @@ def test_emphasis_rejects_content_that_is_not_content(subtests, value) -> None:
 
 
 def test_emphasis_checks_the_kind_before_the_content(subtests) -> None:
-    """Verify a wrong kind is reported even when the content is wrong as well."""
-
     assert_exception_function(
         subtests,
         Emphasis,

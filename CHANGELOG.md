@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.0] - 2026-12-30
+
+### Added
+
+* `SimplibsMarkdownError`, exported from the root and carried by every error card of the library
+* Type annotations of the public parameters, `py.typed` and the `Typing :: Typed` classifier
+
+### Changed
+
+* An autolink without a scheme that is not an e-mail address raises `ParamError`
+* `__all__` is defined only in the root and in `presets`; a star import from another sub-package
+  is no longer limited to a fixed list
+* The pages in `docs/` are renamed after their folders (`README_BLOCKS.md`, `README_INLINE.md` and so on)
+* Dependencies: `simplibs-exception>=1.5.1`, `simplibs-file>=1.0.0`
+* A tight list becomes loose whenever the blocks of an item would merge without a blank line
+* A string on the line of a block HTML tag is escaped as HTML; Markdown formatting is refused in
+  `summary`, `p`, headings, `pre`, `script`, `style` and `textarea`
+* Inputs that could not be written correctly now raise `ParamError` (link destinations and titles,
+  autolinks, footnote labels, math, code block info, non-`bool` switches)
+
+### Fixed
+
+* A carriage return no longer bypasses escaping or quote prefixes
+* `!` before a link no longer turns it into an image
+* A line of text can no longer turn into a table delimiter
+* `Frontmatter` keeps large and small floats as numbers and escapes control characters
+* A comment containing `--!>` is refused
+* Return annotation of `BULLET_LIST`
+
+---
+
 ## [0.1.0] - 2026-10-21
 
 ### ✨ Added

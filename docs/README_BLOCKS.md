@@ -5,9 +5,9 @@ a rule, a footnote, a YAML header, a raw HTML element, a link definition, an exp
 blank line. A block is a node that occupies lines of its own; it is separated from its
 neighbours by a blank line, which the containers add — a block never writes it itself.
 
-All of them extend [`Markdown`](README_MARKDOWN_CLASS.md) directly and implement
+All of them extend [`Markdown`](README_BASE_CLASS.md) directly and implement
 `to_lines()`. Several unify a whole syntax family the same way `Emphasis` does in
-[`inline`](README_MARKDOWN_INLINE.md): `Heading` covers three styles, `CodeBlock` two
+[`inline`](README_INLINE.md): `Heading` covers three styles, `CodeBlock` two
 kinds of fence plus the indented form, `Html` a block, an inline tag and a comment — each
 as one class plus a small enum.
 
@@ -21,7 +21,7 @@ class Paragraph(Markdown):
 ## A note on block slots — what `*blocks` accepts
 
 Where a node holds other blocks (`Footnote(label, *blocks)`, `Html(tag, content)`, and
-every container in [`containers`](README_MARKDOWN_CONTAINERS.md)) the same gate decides
+every container in [`containers`](README_CONTAINERS.md)) the same gate decides
 what is allowed, `flatten_blocks`:
 
 | You pass …                       | You get …                                        |
@@ -37,7 +37,7 @@ what is allowed, `flatten_blocks`:
 
 ## A note on two nodes whose level depends on a parameter
 
-[`node_level`](README_MARKDOWN_CLASS.md#node_level) is a fixed class attribute for every
+[`node_level`](README_BASE_CLASS.md#node_level) is a fixed class attribute for every
 node in this package — except two. `Footnote` and `Html` can stand either *inside a line*
 or *as a block*, depending on one parameter, so for them `node_level` is a read-only
 **property**:
@@ -74,7 +74,7 @@ One or more lines of inline content. **Every argument is one line.**
 
 **Parameters:**
 * `*lines` (*str | InlineMarkdown | list*): Each argument is one line — a string, an inline
-  node or a list of them (see [inline slots](README_MARKDOWN_INLINE.md#a-note-on-strings--what-an-inline-slot-accepts)).
+  node or a list of them (see [inline slots](README_INLINE.md#a-note-on-strings--what-an-inline-slot-accepts)).
   Inline nodes are joined **within** a line with `+`.
 * `break_style` (*LineBreakStyle | None*, keyword-only, default `None`): When given, every
   line but the last ends with a hard break of this style. Without it the renderer joins the
@@ -184,19 +184,21 @@ if self.style is HeadingStyle.SETEXT:
     underline = ("=" if self.level == 1 else "-") * max(3, len(text))
     return (text, underline)
 
-if text.endswith("#") and not text.endswith("\\#"):
+# a last "#" that would be read as a closing mark is escaped
+if re.search(r"(?:^|[ \t])#+$", text):
     text = text[:-1] + "\\#"
 hashes = "#" * self.level
 
 if not text:
     return (hashes,)
+
 if self.style is HeadingStyle.ATX_CLOSED:
     return (f"{hashes} {text} {hashes}",)
 return (f"{hashes} {text}",)
 ```
 
 > 💡 `level` is the **heading** level (`#` vs `###`). It has nothing to do with
-> [`node_level`](README_MARKDOWN_CLASS.md#node_level), which only says whether a node is a block.
+> [`node_level`](README_BASE_CLASS.md#node_level), which only says whether a node is a block.
 
 [▲ Back to top](#-table-of-contents)
 
@@ -345,7 +347,7 @@ def to_lines(self) -> tuple[str, ...]:
 ### `LinkDefinition`
 
 The target of reference links: `[label]: destination "title"`. It is invisible in the rendered
-document; a [`Link`](README_MARKDOWN_INLINE.md#link) of kind `REFERENCE`, `COLLAPSED` or
+document; a [`Link`](README_INLINE.md#link) of kind `REFERENCE`, `COLLAPSED` or
 `SHORTCUT` finds it by its label.
 
 **Parameters:**
@@ -383,7 +385,7 @@ definitions, so a list of them reads the way people write it.
 **Under the hood:**
 ```python
 def to_lines(self) -> tuple[str, ...]:
-    label = self.label.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+    label = escape_label(self.label)
     title = f" {escape_link_title(self.title)}" if self.title else ""
     return (f"[{label}]: {escape_link_destination(self.dest)}{title}",)
 ```
@@ -518,7 +520,8 @@ def __init__(self, data: dict) -> None:
     if not isinstance(data, dict):
         raise_param_invalid_type_error("data", data, dict)
 
-    lines = ("---", *yaml_lines(data), "---")
+    body = yaml_lines(data) if data else ()
+    lines = ("---", *body, "---")
     self.data = data
     self.lines = lines
 
@@ -555,6 +558,10 @@ cannot break the tag.
 **Raises:**
 * `ParamError` (`MARKDOWN_PARAM_INVALID_TYPE`): `mode` is not an `HtmlMode`, `attrs` not a
   dictionary, or the content of a comment not a string.
+* `ParamError` (`MARKDOWN_HTML_MARKDOWN_IN_TEXT_TAG`): Markdown formatting inside `<summary>`,
+  `<p>`, a heading, `<pre>`, `<textarea>`, `<script>` or `<style>`.
+* `ParamError` (`MARKDOWN_HTML_RAW_TEXT_TERMINATOR`): `script` or `style` content containing
+  its own closing tag.
 * `ParamError` (`MARKDOWN_HTML_INVALID_TAG`): a missing or invalid tag name.
 * `ParamError` (`MARKDOWN_HTML_INVALID_ATTRIBUTE`): an attribute name outside the HTML
   specification (a space, a quote or `=` can never get through).
@@ -630,7 +637,7 @@ def to_lines(self) -> tuple[str, ...]:
         return (opening + closing,)
 
     if not isinstance(self.content, tuple):
-        return (f"{opening}{self.content.to_text()}{closing}",)
+        return tuple(f"{opening}{self.content.to_text()}{closing}".split("\n"))
 
     body = separate_blocks(self.content, gap=1)
     return (opening, "", *body, "", closing)
@@ -641,3 +648,15 @@ def to_lines(self) -> tuple[str, ...]:
 ---
 
 [⬅️ Back to main README](../README.md#-blocks--nodes-that-are-lines-of-their-own)
+
+---
+
+## Input checks
+
+* Every line ending (`\r\n`, `\r`) is turned into `\n`.
+* `MARKDOWN_CODE_BLOCK_INFO_MULTILINE`: a line break in the `info` of a `CodeBlock`.
+* `MARKDOWN_FOOTNOTE_LABEL_HAS_BRACKET`: `[` or `]` in a footnote label.
+* `MARKDOWN_LINK_DESTINATION_MULTILINE`, `MARKDOWN_LINK_TITLE_BLANK_LINE`: a `LinkDefinition`
+  that would end early.
+* The switches `indented`, `tight`, `ordered` and `final_newline` accept only `bool`.
+* A string on the line of a block HTML tag is escaped as HTML, not as Markdown.

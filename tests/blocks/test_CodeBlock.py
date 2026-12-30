@@ -11,8 +11,6 @@ TILDE = FenceChar.TILDE
 
 
 def test_code_block_is_a_block_node() -> None:
-    """Verify the class and the level."""
-
     node = CodeBlock("x")
 
     assert isinstance(node, Markdown)
@@ -20,8 +18,6 @@ def test_code_block_is_a_block_node() -> None:
 
 
 def test_code_block_defaults() -> None:
-    """Verify a backtick fence without an info string."""
-
     node = CodeBlock("x")
 
     assert node.info is None
@@ -47,8 +43,6 @@ def test_code_block_defaults() -> None:
     ],
 )
 def test_code_block_fenced(code, expected) -> None:
-    """Verify the fence around the code lines."""
-
     assert CodeBlock(code).to_lines() == expected
 
 
@@ -62,8 +56,6 @@ def test_code_block_fenced(code, expected) -> None:
     ],
 )
 def test_code_block_info_string(info, expected_info, first_line) -> None:
-    """Verify the info string is stripped and written after the opening fence."""
-
     node = CodeBlock("x", info)
 
     assert node.info == expected_info
@@ -87,8 +79,6 @@ def test_code_block_info_string(info, expected_info, first_line) -> None:
     ],
 )
 def test_code_block_fence_fits_the_code(code, fence, expected) -> None:
-    """Verify the code can never close its own fence."""
-
     lines = CodeBlock(code, fence=fence).to_lines()
 
     assert lines[0] == expected
@@ -96,8 +86,6 @@ def test_code_block_fence_fits_the_code(code, fence, expected) -> None:
 
 
 def test_code_block_tilde_fence_may_have_a_backtick_in_the_info() -> None:
-    """Verify the backtick rule applies to backtick fences only."""
-
     assert CodeBlock("x", "a`b", TILDE).to_lines() == ("~~~a`b", "x", "~~~")
 
 
@@ -115,8 +103,6 @@ def test_code_block_tilde_fence_may_have_a_backtick_in_the_info() -> None:
     ],
 )
 def test_code_block_indented(code, expected) -> None:
-    """Verify four spaces before every non-empty line, and no fence."""
-
     node = CodeBlock(code, indented=True)
 
     assert node.indented is True
@@ -124,8 +110,6 @@ def test_code_block_indented(code, expected) -> None:
 
 
 def test_code_block_to_text_and_str() -> None:
-    """Verify the rendered text."""
-
     node = CodeBlock("a\nb", "py")
 
     assert node.to_text() == "```py\na\nb\n```"
@@ -133,15 +117,11 @@ def test_code_block_to_text_and_str() -> None:
 
 
 def test_code_block_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(CodeBlock("x"), "__dict__")
 
 
 @pytest.mark.parametrize("code", [42, None, 3.14, True, ["a"], b"x"])
 def test_code_block_rejects_code_that_is_not_a_string(subtests, code) -> None:
-    """Verify the code has to be a string."""
-
     assert_exception_function(
         subtests,
         CodeBlock,
@@ -157,8 +137,6 @@ def test_code_block_rejects_code_that_is_not_a_string(subtests, code) -> None:
 
 @pytest.mark.parametrize("fence", ["`", "~", None, 1, True])
 def test_code_block_rejects_a_fence_of_the_wrong_type(subtests, fence) -> None:
-    """Verify `fence` has to be a FenceChar."""
-
     assert_exception_function(
         subtests,
         CodeBlock,
@@ -174,8 +152,6 @@ def test_code_block_rejects_a_fence_of_the_wrong_type(subtests, fence) -> None:
 
 @pytest.mark.parametrize("info", [42, 3.14, True, ["py"], b"py"])
 def test_code_block_rejects_an_info_that_is_not_a_string(subtests, info) -> None:
-    """Verify the info string has to be a string or None."""
-
     assert_exception_function(
         subtests,
         CodeBlock,
@@ -191,8 +167,6 @@ def test_code_block_rejects_an_info_that_is_not_a_string(subtests, info) -> None
 
 @pytest.mark.parametrize("info", ["python", "js", "a b"])
 def test_code_block_rejects_an_info_for_an_indented_block(subtests, info) -> None:
-    """Verify an indented block has no fence to carry an info string."""
-
     assert_exception_function(
         subtests,
         CodeBlock,
@@ -206,8 +180,6 @@ def test_code_block_rejects_an_info_for_an_indented_block(subtests, info) -> Non
 
 @pytest.mark.parametrize("info", ["py`thon", "`", "a ` b"])
 def test_code_block_rejects_a_backtick_in_the_info_of_a_backtick_fence(subtests, info) -> None:
-    """Verify a backtick would end the opening fence."""
-
     assert_exception_function(
         subtests,
         CodeBlock,
@@ -220,6 +192,4 @@ def test_code_block_rejects_a_backtick_in_the_info_of_a_backtick_fence(subtests,
 
 
 def test_code_block_an_empty_info_is_fine_for_an_indented_block() -> None:
-    """Verify an empty info string is no info string."""
-
     assert CodeBlock("x", "", indented=True).to_lines() == ("    x",)

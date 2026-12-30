@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_list_item_checked_without_content_error() -> NoReturn:
@@ -18,7 +20,7 @@ def raise_list_item_checked_without_content_error() -> NoReturn:
             "Start the item with a string or a Paragraph.",
             "Leave `checked` out for an item without a checkbox.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

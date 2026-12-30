@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline._validations.entity import (
@@ -25,8 +26,6 @@ _TYPE_PROBLEM = "The code point is not an integer."
 def test_raise_entity_codepoint_out_of_range_error_contract(
     subtests, codepoint, problem, exception
 ) -> None:
-    """Verify raise_entity_codepoint_out_of_range_error chooses the right problem and exception."""
-
     assert_exception_function(
         subtests,
         raise_entity_codepoint_out_of_range_error,
@@ -41,6 +40,6 @@ def test_raise_entity_codepoint_out_of_range_error_contract(
             "Pass the code point as an integer, e.g. 169 or 0xA9.",
             "Use `name=` when the character has an HTML name.",
         ),
-        exception=exception,
+        exception=(SimplibsMarkdownError, exception),
         verbose=False,
     )

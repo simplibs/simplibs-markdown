@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_link_definition_empty_label_error() -> NoReturn:
@@ -15,7 +17,7 @@ def raise_link_definition_empty_label_error() -> NoReturn:
         ),
         expected="A label with at least one visible character.",
         how_to_fix="Pass the label that the reference links use.",
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

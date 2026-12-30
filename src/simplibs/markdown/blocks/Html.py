@@ -1,14 +1,29 @@
 # Outers
 from ..base_class import Markdown
 from ..base_class.enums import NodeLevel
-from .._common.helpers import separate_blocks
+from .._common.helpers import (
+    flatten_blocks,
+    normalize_newlines,
+    separate_blocks,
+)
 from .._common.validations import raise_param_invalid_type_error
 # Inners
-from ._helpers import ATTR_NAME, TAG_NAME, VOID_TAGS, build_html_open_tag, store_html_content
+from ._helpers import (
+    ATTR_NAME,
+    RAW_TAGS,
+    TAG_NAME,
+    TEXT_ONLY_TAGS,
+    VOID_TAGS,
+    build_html_open_tag,
+    render_raw_html,
+    store_html_content,
+)
 from ._validations.html import (
     raise_html_comment_terminator_error,
     raise_html_invalid_attribute_error,
     raise_html_invalid_tag_error,
+    raise_html_markdown_in_text_tag_error,
+    raise_html_raw_text_terminator_error,
     raise_html_void_tag_with_content_error,
 )
 from .enums import HtmlMode
@@ -33,7 +48,7 @@ class Html(Markdown):
     def __init__(
         self,
         tag: str | None = None,
-        content=None,
+        content: "str | Markdown | list | tuple | None" = None,
         attrs: dict | None = None,
         mode: HtmlMode = HtmlMode.BLOCK,
     ) -> None:
@@ -51,7 +66,8 @@ class Html(Markdown):
             text = "" if content is None else content
             if not isinstance(text, str):
                 raise_param_invalid_type_error("content", content, str)
-            if "-->" in text or text.startswith((">", "->")):
+            text = normalize_newlines(text)
+            if "-->" in text or "--!>" in text or text.startswith((">", "->")):
                 raise_html_comment_terminator_error(text)
             tag = None
             stored = text
@@ -67,6 +83,20 @@ class Html(Markdown):
                 if not isinstance(name, str) or not ATTR_NAME.fullmatch(name):
                     raise_html_invalid_attribute_error(name)
             stored = store_html_content(content, mode)
+
+            # 1.4 On the line of a raw tag Markdown is not read
+            if mode is HtmlMode.BLOCK and tag in RAW_TAGS and stored is not None:
+                if tag in ("script", "style"):
+                    if isinstance(stored, tuple) or not isinstance(content, str):
+                        raise_html_markdown_in_text_tag_error(tag)
+                    if f"</{tag}" in stored.value.lower():
+                        raise_html_raw_text_terminator_error(stored.value)
+                elif isinstance(stored, tuple) or render_raw_html(stored) is None:
+                    if tag in TEXT_ONLY_TAGS:
+                        raise_html_markdown_in_text_tag_error(tag)
+                    # Other tags can hold Markdown between blank lines
+                    if not isinstance(stored, tuple):
+                        stored = flatten_blocks(stored)
 
         # 2. Assignment
         self.tag = tag
@@ -100,7 +130,17 @@ class Html(Markdown):
 
         # 4. Inline content stays on the line of the tag
         if not isinstance(self.content, tuple):
-            return (f"{opening}{self.content.to_text()}{closing}",)
+            if self.mode is not HtmlMode.BLOCK or self.tag not in RAW_TAGS:
+                return tuple(f"{opening}{self.content.to_text()}{closing}".split("\n"))
+
+            verbatim = self.tag in ("script", "style")
+            inner = self.content.value if verbatim else render_raw_html(self.content)
+            lines = f"{opening}{inner}{closing}".split("\n")
+
+            # 4.1 A blank line would end the HTML block, except in the tags that run to their end tag
+            if self.tag not in ("pre", "script", "style", "textarea"):
+                lines = [line for line in lines if line.strip()]
+            return tuple(lines)
 
         # 5. Blocks go between the tags, with blank lines so Markdown inside is read
         body = separate_blocks(self.content, gap=1)

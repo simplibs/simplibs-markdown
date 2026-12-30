@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown._common.validations import raise_no_blocks_error
@@ -6,8 +7,6 @@ from simplibs.markdown._common.validations import raise_no_blocks_error
 
 @pytest.mark.parametrize("owner", ["Quote", "Document", "Footnote"])
 def test_raise_no_blocks_error_contract(subtests, owner) -> None:
-    """Verify raise_no_blocks_error names the container in a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_no_blocks_error,
@@ -21,6 +20,6 @@ def test_raise_no_blocks_error_contract(subtests, owner) -> None:
             f"Pass the content of the {owner} as arguments.",
             "Do not create the container when there is nothing to put in it.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

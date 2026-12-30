@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_html_comment_terminator_error(
@@ -25,7 +27,7 @@ def raise_html_comment_terminator_error(
             "Remove or rephrase the closing sequence.",
             "Put a space before a leading '>'.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

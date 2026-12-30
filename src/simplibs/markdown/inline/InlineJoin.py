@@ -1,6 +1,9 @@
 # Outers
+from ..base_class import Markdown
 from ..base_class import InlineMarkdown
 from .._common.helpers import as_inline
+# Inners
+from .Text import Text
 
 
 class InlineJoin(InlineMarkdown):
@@ -16,7 +19,7 @@ class InlineJoin(InlineMarkdown):
 
     __slots__ = ("parts",)
 
-    def __init__(self, *parts) -> None:
+    def __init__(self, *parts: "str | Markdown | list | tuple") -> None:
 
         # 1. Turn every part into an inline node; a nested join gives its own parts
         flat = []
@@ -30,7 +33,26 @@ class InlineJoin(InlineMarkdown):
     def to_inline(self) -> str:
 
         # 1. The parts are written without any separator
-        return "".join(part.to_text() for part in self.parts)
+        written = ""
+        previous = None
+        for part in self.parts:
+            text = part.to_text()
+            if not text:
+                continue
+
+            # 1.1 A "!" of plain text in front of a link would turn the link into an image
+            if (
+                written.endswith("!")
+                and text.startswith("[")
+                and isinstance(previous, Text) and previous.escape
+                and not isinstance(part, Text)
+            ):
+                written = written[:-1] + "\\!"
+
+            written += text
+            previous = part
+
+        return written
 
 
 _DESIGN_NOTES = """

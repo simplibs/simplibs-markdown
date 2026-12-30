@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "simplibs-markdown"
-version = "0.1.0"
+version = "1.0.0"
 description = "Markdown built from nodes: a tree of named, validated Python objects that writes escaped, well-formed Markdown — headings, lists, tables, code, links, alerts and more — with structured errors instead of malformed text."
 readme = "README.md"
 license = "MIT"
@@ -26,19 +26,21 @@ keywords = [
     "developer-tools",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
+    "Typing :: Typed",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Software Development :: Documentation",
     "Topic :: Text Processing :: Markup :: Markdown",
 ]
 dependencies = [
-    "simplibs-exception>=1.1.4",
-    "simplibs-file>=0.1.0",
+    "simplibs-exception>=1.5.1",
+    "simplibs-file>=1.0.0",
 ]
 
 [[project.authors]]
@@ -69,7 +71,11 @@ source = ["simplibs.markdown"]
 
 [tool.coverage.report]
 show_missing = true
+fail_under = 100
 skip_empty = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"simplibs.markdown" = ["py.typed"]

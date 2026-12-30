@@ -9,8 +9,6 @@ from simplibs.markdown.presets.spacing import EMPTY_LINE
 
 
 def test_empty_line_builds_a_blank_line() -> None:
-    """Verify the kind of node, the default count and the level."""
-
     node = EMPTY_LINE()
 
     assert isinstance(node, BlankLine)
@@ -20,8 +18,6 @@ def test_empty_line_builds_a_blank_line() -> None:
 
 @pytest.mark.parametrize("count", [1, 2, 3, 10])
 def test_empty_line_gives_that_many_empty_lines(count) -> None:
-    """Verify one empty line per count."""
-
     assert EMPTY_LINE(count).to_lines() == ("",) * count
 
 
@@ -35,8 +31,6 @@ def test_empty_line_gives_that_many_empty_lines(count) -> None:
     ],
 )
 def test_empty_line_counts_the_separator_between_blocks(count, expected) -> None:
-    """Verify `EMPTY_LINE(1)` changes nothing and a larger count is the total."""
-
     result = H1("A") + EMPTY_LINE(count) + "text"
 
     assert isinstance(result, Document)
@@ -45,8 +39,6 @@ def test_empty_line_counts_the_separator_between_blocks(count, expected) -> None
 
 @pytest.mark.parametrize("count", [0, -1, "1", 1.5, None, True, False])
 def test_empty_line_rejects_a_count_that_is_not_a_positive_integer(subtests, count) -> None:
-    """Verify the count is an integer of at least one (a bool is not)."""
-
     assert_exception_function(
         subtests,
         EMPTY_LINE,

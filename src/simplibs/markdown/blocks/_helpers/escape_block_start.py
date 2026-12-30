@@ -14,16 +14,21 @@ def escape_block_start(line: str) -> str:
         it stays text.
     """
 
-    # 1. A line that starts no block stays as it is
+    # 1. A delimiter row such as "|---|:-:|" would turn the line above into a table
+    if ("|" in line or ":" in line) and re.fullmatch(r"[|:\- \t]+", line) and "-" in line:
+        dash = line.index("-")
+        return line[:dash] + "\\" + line[dash:]
+
+    # 2. A line that starts no block stays as it is
     if not BLOCK_START.match(line):
         return line
 
-    # 2. A number is escaped at its delimiter: "2024. y" -> "2024\. y"
+    # 3. A number is escaped at its delimiter: "2024. y" -> "2024\. y"
     number = re.match(r"\d{1,9}(?=[.)])", line)
     if number:
         return line[: number.end()] + "\\" + line[number.end():]
 
-    # 3. Everything else is escaped at its first character: "# x" -> "\# x"
+    # 4. Everything else is escaped at its first character: "# x" -> "\# x"
     return "\\" + line
 
 

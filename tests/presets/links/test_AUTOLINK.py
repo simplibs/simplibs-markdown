@@ -9,8 +9,6 @@ from simplibs.markdown.presets.links import AUTOLINK
 
 
 def test_autolink_builds_a_link_of_this_kind() -> None:
-    """Verify the kind of node, the kind, that it is no image, and the level."""
-
     node = AUTOLINK("https://example.com")
 
     assert isinstance(node, Link)
@@ -22,8 +20,6 @@ def test_autolink_builds_a_link_of_this_kind() -> None:
 
 
 def test_autolink_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert AUTOLINK("https://example.com").to_text() == "<https://example.com>"
 
 
@@ -35,15 +31,11 @@ def test_autolink_example_from_the_docstring() -> None:
         ("mailto:me@example.com", "<mailto:me@example.com>"),
     ],
 )
-def test_autolink_url(url, expected) -> None:
-    """Verify the address is written as it is."""
-
+def test_verify_the_address_is_written_as_it_is(url, expected) -> None:
     assert AUTOLINK(url).to_text() == expected
 
 
 def test_autolink_stands_inside_a_line() -> None:
-    """Verify it can be added to text, like any inline node."""
-
     result = "See " + AUTOLINK("https://example.com") + "."
 
     assert isinstance(result, InlineJoin)
@@ -52,8 +44,6 @@ def test_autolink_stands_inside_a_line() -> None:
 
 @pytest.mark.parametrize("url", ["", None])
 def test_autolink_rejects_an_empty_url(subtests, url) -> None:
-    """Verify there has to be an address."""
-
     assert_exception_function(
         subtests,
         AUTOLINK,
@@ -67,8 +57,6 @@ def test_autolink_rejects_an_empty_url(subtests, url) -> None:
 
 @pytest.mark.parametrize("url", [42, 3.14, True, ["u"], b"u"])
 def test_autolink_rejects_a_url_that_is_not_a_string(subtests, url) -> None:
-    """Verify the address has to be a string."""
-
     assert_exception_function(
         subtests,
         AUTOLINK,

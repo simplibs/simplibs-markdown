@@ -8,8 +8,6 @@ from simplibs.markdown.presets.code import TOPOJSON
 
 
 def test_topojson_builds_a_fenced_code_block_with_this_info() -> None:
-    """Verify the kind of node, the info string and the level."""
-
     node = TOPOJSON("x")
 
     assert isinstance(node, CodeBlock)
@@ -20,8 +18,6 @@ def test_topojson_builds_a_fenced_code_block_with_this_info() -> None:
 
 
 def test_topojson_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert TOPOJSON('{"type": "Topology", "objects": {}}').to_lines() == ("```topojson", '{"type": "Topology", "objects": {}}', "```")
 
 
@@ -41,23 +37,17 @@ def test_topojson_example_from_the_docstring() -> None:
         ("a\n```\nb", ("````topojson", "a", "```", "b", "````")),
     ],
 )
-def test_topojson_lines(code, expected) -> None:
-    """Verify the fence, the info string and the code lines."""
-
+def test_verify_the_fence_the_info_string_and_the_code_lines(code, expected) -> None:
     assert TOPOJSON(code).to_lines() == expected
 
 
 def test_topojson_has_no_parameter_for_the_info_string() -> None:
-    """Verify the info string is fixed by the preset."""
-
     with pytest.raises(TypeError):
         TOPOJSON("x", "other")
 
 
 @pytest.mark.parametrize("code", [42, 3.14, None, True, ["a"], b"bytes"])
 def test_topojson_rejects_code_that_is_not_a_string(subtests, code) -> None:
-    """Verify the code block below refuses it."""
-
     assert_exception_function(
         subtests,
         TOPOJSON,

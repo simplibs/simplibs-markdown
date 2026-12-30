@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_table_row_width_mismatch_error(
@@ -27,7 +29,7 @@ def raise_table_row_width_mismatch_error(
             "Add the missing cells, or remove the extra ones.",
             "Use an empty string for a cell with no content.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

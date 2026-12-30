@@ -30,7 +30,7 @@ class Table(Markdown):
 
     node_level = NodeLevel.BLOCK
 
-    def __init__(self, head, rows=(), align=None) -> None:
+    def __init__(self, head: "list | tuple", rows: "list | tuple" = (), align: "TableAlign | list | tuple | None" = None) -> None:
 
         # 1. Validation
         # 1.1 The header sets the number of columns

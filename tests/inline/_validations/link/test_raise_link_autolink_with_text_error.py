@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline.enums import LinkKind
@@ -9,8 +10,6 @@ from simplibs.markdown.inline._validations.link import (
 
 @pytest.mark.parametrize("kind", [LinkKind.AUTOLINK, LinkKind.BARE])
 def test_raise_link_autolink_with_text_error_contract(subtests, kind) -> None:
-    """Verify raise_link_autolink_with_text_error names the link kind."""
-
     assert_exception_function(
         subtests,
         raise_link_autolink_with_text_error,
@@ -27,6 +26,6 @@ def test_raise_link_autolink_with_text_error_contract(subtests, kind) -> None:
             "Remove `text`.",
             "Use LinkKind.INLINE when the link needs its own text.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

@@ -30,8 +30,6 @@ from simplibs.markdown.inline._helpers import choose_code_delimiter
     ],
 )
 def test_choose_code_delimiter(code, expected) -> None:
-    """Verify the delimiter and the padding for each shape of code."""
-
     assert choose_code_delimiter(code) == expected
 
 
@@ -51,8 +49,6 @@ def _read_back(delimiter: str, body: str) -> str:
     ],
 )
 def test_choose_code_delimiter_round_trip(code) -> None:
-    """Verify the span reads back as the original code."""
-
     delimiter, body = choose_code_delimiter(code)
 
     assert _read_back(delimiter, body) == code
@@ -60,8 +56,6 @@ def test_choose_code_delimiter_round_trip(code) -> None:
 
 @pytest.mark.parametrize("code", ["a`b", "a``b", "`a", "a`", "`", "``", "`` ` ``", "a`b``c"])
 def test_choose_code_delimiter_is_safe(code) -> None:
-    """Verify the delimiter is a run of backticks that no run inside the body can match."""
-
     delimiter, body = choose_code_delimiter(code)
 
     assert set(delimiter) == {"`"}

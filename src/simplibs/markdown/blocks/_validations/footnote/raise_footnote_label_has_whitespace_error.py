@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_footnote_label_has_whitespace_error(
@@ -30,7 +32,7 @@ def raise_footnote_label_has_whitespace_error(
             "Use a short label such as '1' or 'source'.",
             "Replace spaces with '-' or '_'.",
         ),
-        exception=ValueError if is_text else TypeError,
+        exception=(SimplibsMarkdownError, ValueError if is_text else TypeError),
     )
 
 

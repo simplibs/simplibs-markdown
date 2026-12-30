@@ -18,15 +18,11 @@ from simplibs.markdown._common.helpers import normalize_label
         ("\t\n", ""),
     ],
 )
-def test_normalize_label(label, expected) -> None:
-    """Verify every run of whitespace becomes one space and the ends are trimmed."""
-
+def test_verify_every_run_of_whitespace_becomes_one_space_and_the_ends_are_trimmed(label, expected) -> None:
     assert normalize_label(label) == expected
 
 
 @pytest.mark.parametrize("label", ["Foo   Bar", "  a\tb  ", "", "x"])
 def test_normalize_label_is_idempotent(label) -> None:
-    """Verify a normalized label does not change when it is normalized again."""
-
     once = normalize_label(label)
     assert normalize_label(once) == once

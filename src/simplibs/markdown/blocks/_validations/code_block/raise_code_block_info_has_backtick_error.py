@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_code_block_info_has_backtick_error(
@@ -25,7 +27,7 @@ def raise_code_block_info_has_backtick_error(
             "Remove the backtick from the info string.",
             "Use FenceChar.TILDE for the fence.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

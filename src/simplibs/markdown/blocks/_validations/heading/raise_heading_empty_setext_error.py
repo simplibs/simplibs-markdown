@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_heading_empty_setext_error() -> NoReturn:
@@ -18,7 +20,7 @@ def raise_heading_empty_setext_error() -> NoReturn:
             "Pass the heading text.",
             "Use ThematicBreak when a line is all you need.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

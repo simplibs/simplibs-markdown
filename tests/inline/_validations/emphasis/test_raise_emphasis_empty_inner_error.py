@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline._validations.emphasis import (
@@ -8,8 +9,6 @@ from simplibs.markdown.inline._validations.emphasis import (
 
 @pytest.mark.parametrize("inner_text", ["", "   ", "\t"])
 def test_raise_emphasis_empty_inner_error_contract(subtests, inner_text) -> None:
-    """Verify raise_emphasis_empty_inner_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_emphasis_empty_inner_error,
@@ -27,6 +26,6 @@ def test_raise_emphasis_empty_inner_error_contract(subtests, inner_text) -> None
             "Pass the text to emphasize.",
             "Leave the emphasis out when there is nothing to emphasize.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

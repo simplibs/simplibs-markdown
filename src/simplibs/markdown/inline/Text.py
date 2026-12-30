@@ -1,6 +1,7 @@
 # Outers
 from ..base_class import InlineMarkdown
 from .._common.validations import raise_param_invalid_type_error
+from .._common.helpers import normalize_newlines
 # Inners
 from ._helpers import escape_text
 
@@ -24,8 +25,11 @@ class Text(InlineMarkdown):
         if not isinstance(value, str):
             raise_param_invalid_type_error("value", value, str)
 
+        if not isinstance(escape, bool):
+            raise_param_invalid_type_error("escape", escape, bool)
+
         # 2. Assignment
-        self.value = value
+        self.value = normalize_newlines(value)
         self.escape = escape
 
     def to_inline(self) -> str:

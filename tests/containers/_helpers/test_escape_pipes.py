@@ -27,9 +27,7 @@ from simplibs.markdown.containers._helpers import escape_pipes
         (r"a|b\|c|d", r"a\|b\|c\|d"),
     ],
 )
-def test_escape_pipes(text, expected) -> None:
-    """Verify a pipe is escaped exactly when an even number of backslashes stands before it."""
-
+def test_verify_a_pipe_is_escaped_exactly_when_an_even_number_of_backslashes_stands_before_it(text, expected) -> None:
     assert escape_pipes(text) == expected
 
 
@@ -38,8 +36,6 @@ def test_escape_pipes(text, expected) -> None:
     ["a|b", r"a\|b", r"a\\|b", r"a\\\|b", "||", r"|\|\\|", ""],
 )
 def test_escape_pipes_is_idempotent(text) -> None:
-    """Verify escaping twice gives the same result as escaping once."""
-
     once = escape_pipes(text)
 
     assert escape_pipes(once) == once
@@ -50,8 +46,6 @@ def test_escape_pipes_is_idempotent(text) -> None:
     ["a|b", r"a\|b", r"a\\|b", r"a\\\|b", r"a\\\\|b", "||", r"|\|\\|", "x"],
 )
 def test_escape_pipes_leaves_no_bare_pipe(text) -> None:
-    """Verify every pipe in the result has an odd number of backslashes before it."""
-
     result = escape_pipes(text)
 
     backslashes = 0

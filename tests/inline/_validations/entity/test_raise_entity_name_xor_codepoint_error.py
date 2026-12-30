@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.inline._validations.entity import (
@@ -17,8 +18,6 @@ from simplibs.markdown.inline._validations.entity import (
 def test_raise_entity_name_xor_codepoint_error_contract(
     subtests, name, codepoint, mistake
 ) -> None:
-    """Verify raise_entity_name_xor_codepoint_error says which of the two mistakes it was."""
-
     assert_exception_function(
         subtests,
         raise_entity_name_xor_codepoint_error,
@@ -33,6 +32,6 @@ def test_raise_entity_name_xor_codepoint_error_contract(
             mistake,
         ),
         how_to_fix="Pass only one of them.",
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

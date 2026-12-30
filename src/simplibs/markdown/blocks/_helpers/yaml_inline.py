@@ -1,7 +1,8 @@
-import json
 from typing import Any
 # Outers
 from .._validations.frontmatter import raise_frontmatter_not_serializable_error
+# Inners
+from .yaml_string import yaml_string
 
 
 def yaml_inline(value: Any) -> str:
@@ -28,15 +29,17 @@ def yaml_inline(value: Any) -> str:
 
     # 2. Numbers; NaN and infinity have no YAML form here
     if isinstance(value, int):
-        return str(value)
+        return int.__repr__(value)
     if isinstance(value, float):
         if value != value or value in (float("inf"), float("-inf")):
             raise_frontmatter_not_serializable_error(value)
-        return repr(value)
+        # YAML 1.1 reads "1e+20" as a string; it needs a dot
+        number = float.__repr__(value)
+        return number.replace("e", ".0e") if "e" in number and "." not in number else number
 
     # 3. Strings are always quoted, so `"yes"` never turns into a boolean
     if isinstance(value, str):
-        return json.dumps(value, ensure_ascii=False)
+        return yaml_string(value)
 
     # 4. Empty collections stay on the line of their key
     if isinstance(value, dict) and not value:

@@ -4,6 +4,7 @@ from ..base_class.enums import NodeLevel
 from ..blocks import Paragraph
 from .._common.helpers import flatten_blocks, prefix_lines, separate_blocks
 # Inners
+from ._helpers import needs_blank_between
 from ._validations.list_item import raise_list_item_checked_without_content_error
 
 
@@ -22,7 +23,7 @@ class ListItem(Markdown):
 
     node_level = NodeLevel.BLOCK
 
-    def __init__(self, *blocks, checked: bool | None = None) -> None:
+    def __init__(self, *blocks: "str | Markdown | list | tuple | None", checked: bool | None = None) -> None:
 
         # 1. Validation: the checkbox is written in front of the first line of text
         flat = flatten_blocks(*blocks)
@@ -35,11 +36,11 @@ class ListItem(Markdown):
 
     @property
     def needs_loose(self) -> bool:
-        """Whether two paragraphs follow each other, which only a loose list can write."""
+        """Whether two blocks of the item would change their meaning without a blank line."""
 
         # 1. Look at every pair of neighbouring blocks
         pairs = zip(self.blocks, self.blocks[1:])
-        return any(isinstance(first, Paragraph) and isinstance(second, Paragraph) for first, second in pairs)
+        return any(needs_blank_between(first, second) for first, second in pairs)
 
     def content_lines(self, loose: bool) -> tuple[str, ...]:
         """Write the content of the item without its marker.
@@ -83,7 +84,8 @@ marker and whether the items are tight or loose; the item writes its own
 content (`content_lines`).
 
 ## Loose Lists
-Two paragraphs inside one item cannot be written tightly. `needs_loose` tells
+Some neighbouring blocks (two paragraphs, a quote and the text after it) cannot be
+written tightly. `needs_loose` tells
 the list so, and the whole list is written loose.
 
 ## Alone

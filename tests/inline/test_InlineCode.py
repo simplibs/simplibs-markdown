@@ -6,8 +6,6 @@ from simplibs.markdown.inline.InlineCode import InlineCode
 
 
 def test_inline_code_is_an_inline_node() -> None:
-    """Verify the class."""
-
     assert isinstance(InlineCode("x"), InlineMarkdown)
 
 
@@ -33,8 +31,6 @@ def test_inline_code_is_an_inline_node() -> None:
     ],
 )
 def test_inline_code_writes_the_fitting_delimiter(text, expected) -> None:
-    """Verify any content can be code, and nothing needs escaping inside it."""
-
     assert InlineCode(text).to_inline() == expected
 
 
@@ -48,8 +44,6 @@ def test_inline_code_writes_the_fitting_delimiter(text, expected) -> None:
     ],
 )
 def test_inline_code_turns_line_breaks_into_spaces(text, stored) -> None:
-    """Verify a code span stays on one line."""
-
     node = InlineCode(text)
 
     assert node.text == stored
@@ -57,14 +51,10 @@ def test_inline_code_turns_line_breaks_into_spaces(text, stored) -> None:
 
 
 def test_inline_code_stores_its_text() -> None:
-    """Verify the attribute."""
-
     assert InlineCode("x").text == "x"
 
 
 def test_inline_code_to_text_and_str() -> None:
-    """Verify the inline text is the text."""
-
     node = InlineCode("x")
 
     assert node.to_text() == "`x`"
@@ -73,15 +63,11 @@ def test_inline_code_to_text_and_str() -> None:
 
 
 def test_inline_code_has_no_instance_dict() -> None:
-    """Verify slots are in force."""
-
     assert not hasattr(InlineCode("x"), "__dict__")
 
 
 @pytest.mark.parametrize("text", [42, 3.14, None, True, ["a"], b"bytes"])
 def test_inline_code_rejects_a_text_that_is_not_a_string(subtests, text) -> None:
-    """Verify only a string can be code."""
-
     assert_exception_function(
         subtests,
         InlineCode,
@@ -97,8 +83,6 @@ def test_inline_code_rejects_a_text_that_is_not_a_string(subtests, text) -> None
 
 @pytest.mark.parametrize("text", ["", " ", "   ", "\t", "\n", " \n\t "])
 def test_inline_code_rejects_a_text_with_nothing_visible(subtests, text) -> None:
-    """Verify empty or blank text raises the empty card, with the text as it was given."""
-
     assert_exception_function(
         subtests,
         InlineCode,

@@ -13,8 +13,6 @@ EXPECTED = {
 
 
 def test_emphasis_repeat_is_read_only() -> None:
-    """Verify the table is a read-only mapping."""
-
     assert isinstance(EMPHASIS_REPEAT, MappingProxyType)
 
     with pytest.raises(TypeError):
@@ -22,21 +20,15 @@ def test_emphasis_repeat_is_read_only() -> None:
 
 
 def test_emphasis_repeat_content() -> None:
-    """Verify the repeat count of every kind."""
-
     assert dict(EMPHASIS_REPEAT) == EXPECTED
 
 
 def test_emphasis_repeat_covers_every_kind() -> None:
-    """Verify no EmphasisKind is missing (a new kind must get an entry)."""
-
     assert set(EMPHASIS_REPEAT) == set(EmphasisKind)
 
 
 @pytest.mark.parametrize("kind", list(EmphasisKind))
 def test_emphasis_repeat_counts_are_positive_integers(kind) -> None:
-    """Verify every count is a whole number of at least one."""
-
     count = EMPHASIS_REPEAT[kind]
 
     assert isinstance(count, int)

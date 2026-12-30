@@ -8,8 +8,6 @@ from simplibs.markdown.presets.references import COLOR_CHIP
 
 
 def test_color_chip_builds_an_inline_code() -> None:
-    """Verify the kind of node and the level."""
-
     node = COLOR_CHIP("#0969DA")
 
     assert isinstance(node, InlineCode)
@@ -18,8 +16,6 @@ def test_color_chip_builds_an_inline_code() -> None:
 
 
 def test_color_chip_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert COLOR_CHIP("#0969DA").to_text() == "`#0969DA`"
 
 
@@ -35,14 +31,10 @@ def test_color_chip_example_from_the_docstring() -> None:
     ],
 )
 def test_color_chip_text(color, expected) -> None:
-    """Verify the color is written between backticks, as it is."""
-
     assert COLOR_CHIP(color).to_text() == expected
 
 
 def test_color_chip_stands_inside_a_line() -> None:
-    """Verify it can be added to text, like any inline node."""
-
     result = "Blue is " + COLOR_CHIP("#0969DA") + "."
 
     assert isinstance(result, InlineJoin)
@@ -51,8 +43,6 @@ def test_color_chip_stands_inside_a_line() -> None:
 
 @pytest.mark.parametrize("color", ["", "   ", "\t"])
 def test_color_chip_rejects_an_empty_color(subtests, color) -> None:
-    """Verify there has to be something to show."""
-
     assert_exception_function(
         subtests,
         COLOR_CHIP,
@@ -66,8 +56,6 @@ def test_color_chip_rejects_an_empty_color(subtests, color) -> None:
 
 @pytest.mark.parametrize("color", [42, 3.14, None, True, ["#fff"]])
 def test_color_chip_rejects_a_color_that_is_not_a_string(subtests, color) -> None:
-    """Verify the color has to be a string."""
-
     assert_exception_function(
         subtests,
         COLOR_CHIP,

@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.link_definition import (
@@ -8,8 +9,6 @@ from simplibs.markdown.blocks._validations.link_definition import (
 
 @pytest.mark.parametrize("dest", [None, ""])
 def test_raise_link_definition_empty_destination_error_contract(subtests, dest) -> None:
-    """Verify raise_link_definition_empty_destination_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_link_definition_empty_destination_error,
@@ -24,6 +23,6 @@ def test_raise_link_definition_empty_destination_error_contract(subtests, dest) 
             "Pass the target as `dest`.",
             "Leave the definition out when there is no target.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

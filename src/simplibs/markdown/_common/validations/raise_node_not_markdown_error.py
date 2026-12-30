@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ...exceptions import SimplibsMarkdownError
 
 
 def raise_node_not_markdown_error(
@@ -22,7 +24,7 @@ def raise_node_not_markdown_error(
             "Pass a string, or build the node with the matching class.",
             "Convert other values with str() first.",
         ),
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
     )
 
 

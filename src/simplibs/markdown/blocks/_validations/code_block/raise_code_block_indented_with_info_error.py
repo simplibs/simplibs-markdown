@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_code_block_indented_with_info_error(
@@ -25,7 +27,7 @@ def raise_code_block_indented_with_info_error(
             "Remove `info`.",
             "Use a fenced block (`indented=False`) to name the language.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

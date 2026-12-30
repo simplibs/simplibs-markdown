@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.footnote import (
@@ -8,8 +9,6 @@ from simplibs.markdown.blocks._validations.footnote import (
 
 @pytest.mark.parametrize("label", ["1", "note", "source-2"])
 def test_raise_footnote_reference_with_blocks_error_contract(subtests, label) -> None:
-    """Verify raise_footnote_reference_with_blocks_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_footnote_reference_with_blocks_error,
@@ -27,6 +26,6 @@ def test_raise_footnote_reference_with_blocks_error_contract(subtests, label) ->
             "Remove the blocks from the reference.",
             "Create a second Footnote with FootnoteRole.DEFINITION for the content.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

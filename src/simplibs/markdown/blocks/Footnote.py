@@ -2,9 +2,13 @@
 from ..base_class import Markdown
 from ..base_class.enums import NodeLevel
 from .._common.helpers import flatten_blocks, prefix_lines, separate_blocks
-from .._common.validations import raise_no_blocks_error, raise_param_invalid_type_error
+from .._common.validations import (
+    raise_no_blocks_error,
+    raise_param_invalid_type_error,
+)
 # Inners
 from ._validations.footnote import (
+    raise_footnote_label_has_bracket_error,
     raise_footnote_label_has_whitespace_error,
     raise_footnote_reference_with_blocks_error,
 )
@@ -30,7 +34,7 @@ class Footnote(Markdown):
     def __init__(
         self,
         label: str,
-        *blocks,
+        *blocks: "str | Markdown | list | tuple | None",
         role: FootnoteRole = FootnoteRole.DEFINITION,
     ) -> None:
 
@@ -38,6 +42,9 @@ class Footnote(Markdown):
         # 1.1 The label is a non-empty string without whitespace
         if not isinstance(label, str) or not label or any(char.isspace() for char in label):
             raise_footnote_label_has_whitespace_error(label)
+
+        if "[" in label or "]" in label:
+            raise_footnote_label_has_bracket_error(label)
 
         # 1.2 The role, and what each role may hold
         if not isinstance(role, FootnoteRole):

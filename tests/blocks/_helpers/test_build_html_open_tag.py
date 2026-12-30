@@ -32,8 +32,6 @@ from simplibs.markdown.blocks._helpers import build_html_open_tag
     ],
 )
 def test_build_html_open_tag(tag, attrs, expected) -> None:
-    """Verify the tag, the order of the attributes and the flag rules."""
-
     assert build_html_open_tag(tag, attrs) == expected
 
 
@@ -49,15 +47,11 @@ def test_build_html_open_tag(tag, attrs, expected) -> None:
     ],
 )
 def test_build_html_open_tag_escapes_the_value(value, escaped) -> None:
-    """Verify a value cannot end the attribute or the tag."""
-
     assert build_html_open_tag("a", {"title": value}) == f'<a title="{escaped}">'
 
 
 @pytest.mark.parametrize("attrs", [{}, {"id": "x"}, {"open": True}, {"title": 'a"b'}])
 def test_build_html_open_tag_is_one_tag(attrs) -> None:
-    """Verify the result starts with '<', ends with '>' and has no '>' inside."""
-
     result = build_html_open_tag("a", attrs)
 
     assert result.startswith("<a")

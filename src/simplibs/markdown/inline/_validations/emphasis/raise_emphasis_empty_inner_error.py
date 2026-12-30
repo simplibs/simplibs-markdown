@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_emphasis_empty_inner_error(
@@ -25,7 +27,7 @@ def raise_emphasis_empty_inner_error(
             "Pass the text to emphasize.",
             "Leave the emphasis out when there is nothing to emphasize.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

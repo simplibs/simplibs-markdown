@@ -1,8 +1,13 @@
+import re
 # Outers
+from .._common.helpers import normalize_newlines
 from ..base_class import InlineMarkdown
 from .._common.validations import raise_param_invalid_type_error
 # Inners
-from ._validations.math import raise_math_empty_expression_error
+from ._validations.math import (
+    raise_math_delimiter_in_expression_error,
+    raise_math_empty_expression_error,
+)
 
 
 class Math(InlineMarkdown):
@@ -26,8 +31,15 @@ class Math(InlineMarkdown):
         if not expr.strip():
             raise_math_empty_expression_error(expr)
 
+        if not isinstance(display, bool):
+            raise_param_invalid_type_error("display", display, bool)
+        expr = normalize_newlines(expr).strip()
+        # A dollar after an even number of backslashes is not escaped
+        if re.search(r"(?<!\\)(?:\\\\)*\$|\n[ \t]*\n", expr):
+            raise_math_delimiter_in_expression_error(expr)
+
         # 2. Assignment
-        self.expr = expr.strip()
+        self.expr = expr
         self.display = display
 
     def to_inline(self) -> str:

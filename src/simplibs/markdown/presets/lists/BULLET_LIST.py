@@ -8,7 +8,7 @@ def BULLET_LIST(
     *items: str | Markdown | ListItem,
     marker: ListMarker = ListMarker.DASH,
     tight: bool = True,
-) -> list:
+) -> List:
     """Build a bullet list.
 
     Init Params:

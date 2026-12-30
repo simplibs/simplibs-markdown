@@ -9,8 +9,6 @@ from simplibs.markdown.presets.references import ISSUE_REF
 
 
 def test_issue_ref_builds_a_issue_reference() -> None:
-    """Verify the kind of node, the kind and the level."""
-
     node = ISSUE_REF(12)
 
     assert isinstance(node, Reference)
@@ -19,8 +17,6 @@ def test_issue_ref_builds_a_issue_reference() -> None:
 
 
 def test_issue_ref_example_from_the_docstring() -> None:
-    """Verify the sentence the docstring promises."""
-
     result = "Fixes " + ISSUE_REF(12) + "."
 
     assert isinstance(result, InlineJoin)
@@ -37,8 +33,6 @@ def test_issue_ref_example_from_the_docstring() -> None:
     ],
 )
 def test_issue_ref_text(value, expected) -> None:
-    """Verify the mark of this kind of reference, and that nothing is escaped."""
-
     node = ISSUE_REF(value)
 
     assert node.to_text() == expected
@@ -57,8 +51,6 @@ def test_issue_ref_text(value, expected) -> None:
     ],
 )
 def test_issue_ref_rejects_a_value_of_the_wrong_shape(subtests, value) -> None:
-    """Verify the shape is checked."""
-
     assert_exception_function(
         subtests,
         ISSUE_REF,
@@ -72,8 +64,6 @@ def test_issue_ref_rejects_a_value_of_the_wrong_shape(subtests, value) -> None:
 
 @pytest.mark.parametrize("value", [None, True, False, 1.5, [], {"a": 1}])
 def test_issue_ref_rejects_a_value_that_is_neither_a_string_nor_an_integer(subtests, value) -> None:
-    """Verify the type is checked before the shape."""
-
     assert_exception_function(
         subtests,
         ISSUE_REF,

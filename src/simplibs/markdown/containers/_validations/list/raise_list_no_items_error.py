@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_list_no_items_error() -> NoReturn:
@@ -15,7 +17,7 @@ def raise_list_no_items_error() -> NoReturn:
             "Pass the items as arguments.",
             "Do not create the list when there is nothing to list.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

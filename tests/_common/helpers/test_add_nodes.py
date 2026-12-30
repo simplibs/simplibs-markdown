@@ -17,8 +17,6 @@ def _texts(blocks) -> list[str]:
 # ----------------------------------------------------------------------
 
 def test_add_nodes_two_inline_nodes_make_an_inline_join() -> None:
-    """Verify two inline nodes become one InlineJoin."""
-
     result = add_nodes(Text("a"), Text("b"))
 
     assert isinstance(result, InlineJoin)
@@ -27,8 +25,6 @@ def test_add_nodes_two_inline_nodes_make_an_inline_join() -> None:
 
 
 def test_add_nodes_a_join_is_extended_not_nested() -> None:
-    """Verify a join on one side gives its parts, so the result stays flat."""
-
     result = add_nodes(InlineJoin("a", "b"), Text("c"))
 
     assert isinstance(result, InlineJoin)
@@ -37,8 +33,6 @@ def test_add_nodes_a_join_is_extended_not_nested() -> None:
 
 
 def test_add_nodes_string_left_of_an_inline_node_becomes_escaped_text() -> None:
-    """Verify a string next to an inline node takes its level and is escaped."""
-
     result = add_nodes("a*", Text("b"))
 
     assert isinstance(result, InlineJoin)
@@ -47,8 +41,6 @@ def test_add_nodes_string_left_of_an_inline_node_becomes_escaped_text() -> None:
 
 
 def test_add_nodes_string_right_of_an_inline_node_becomes_escaped_text() -> None:
-    """Verify the same rule when the string stands on the right."""
-
     result = add_nodes(Text("a"), "b*")
 
     assert isinstance(result, InlineJoin)
@@ -60,8 +52,6 @@ def test_add_nodes_string_right_of_an_inline_node_becomes_escaped_text() -> None
 # ----------------------------------------------------------------------
 
 def test_add_nodes_two_blocks_make_a_document() -> None:
-    """Verify two blocks become a Document that holds them as they are."""
-
     first, second = Paragraph("a"), Paragraph("b")
 
     result = add_nodes(first, second)
@@ -73,8 +63,6 @@ def test_add_nodes_two_blocks_make_a_document() -> None:
 
 
 def test_add_nodes_inline_and_block_make_a_document() -> None:
-    """Verify an inline node next to a block is wrapped into a paragraph."""
-
     result = add_nodes(Text("a"), Paragraph("b"))
 
     assert isinstance(result, Document)
@@ -83,8 +71,6 @@ def test_add_nodes_inline_and_block_make_a_document() -> None:
 
 
 def test_add_nodes_string_left_of_a_block_becomes_a_paragraph() -> None:
-    """Verify a string next to a block becomes a Paragraph on the left."""
-
     result = add_nodes("a", Paragraph("b"))
 
     assert isinstance(result, Document)
@@ -93,8 +79,6 @@ def test_add_nodes_string_left_of_a_block_becomes_a_paragraph() -> None:
 
 
 def test_add_nodes_string_right_of_a_block_becomes_a_paragraph() -> None:
-    """Verify a string next to a block becomes a Paragraph on the right."""
-
     result = add_nodes(Paragraph("a"), "b")
 
     assert isinstance(result, Document)
@@ -102,8 +86,6 @@ def test_add_nodes_string_right_of_a_block_becomes_a_paragraph() -> None:
 
 
 def test_add_nodes_a_document_is_extended_not_nested() -> None:
-    """Verify a Document on one side brings its blocks, so documents never nest."""
-
     result = add_nodes(Document("a", "b"), Paragraph("c"))
 
     assert isinstance(result, Document)
@@ -127,8 +109,6 @@ def test_add_nodes_a_document_is_extended_not_nested() -> None:
     ],
 )
 def test_add_nodes_returns_not_implemented(left, right) -> None:
-    """Verify an operand that is neither a node nor a string is handed back to Python."""
-
     assert add_nodes(left, right) is NotImplemented
 
 
@@ -137,8 +117,6 @@ def test_add_nodes_returns_not_implemented(left, right) -> None:
 # ----------------------------------------------------------------------
 
 def test_plus_operator_inline_with_strings_on_both_sides() -> None:
-    """Verify `"a" + node + "b"` is one line."""
-
     result = "a " + Text("b") + " c"
 
     assert isinstance(result, InlineJoin)
@@ -146,8 +124,6 @@ def test_plus_operator_inline_with_strings_on_both_sides() -> None:
 
 
 def test_plus_operator_blocks_make_a_document() -> None:
-    """Verify `block + block` and `string + block` build a document."""
-
     result = "a" + Paragraph("b") + Paragraph("c")
 
     assert isinstance(result, Document)
@@ -155,8 +131,6 @@ def test_plus_operator_blocks_make_a_document() -> None:
 
 
 def test_plus_operator_raises_type_error_for_a_foreign_operand() -> None:
-    """Verify Python raises its own TypeError after `NotImplemented`."""
-
     with pytest.raises(TypeError):
         Text("a") + 5
 

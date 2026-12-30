@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.containers.enums import ListMarker
@@ -22,8 +23,6 @@ from simplibs.markdown.containers._validations.list import (
 def test_raise_list_marker_ordered_mismatch_error_contract(
     subtests, ordered, marker, list_kind
 ) -> None:
-    """Verify raise_list_marker_ordered_mismatch_error names the marker and the list kind."""
-
     assert_exception_function(
         subtests,
         raise_list_marker_ordered_mismatch_error,
@@ -38,6 +37,6 @@ def test_raise_list_marker_ordered_mismatch_error_contract(
             "Leave `marker` out to get the default for this list.",
             "Or pick a marker that fits the kind of list.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

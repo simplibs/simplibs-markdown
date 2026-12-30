@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.thematic_break import (
@@ -8,8 +9,6 @@ from simplibs.markdown.blocks._validations.thematic_break import (
 
 @pytest.mark.parametrize("char", ["-", "#", 1, None])
 def test_raise_thematic_break_invalid_char_error_contract(subtests, char) -> None:
-    """Verify raise_thematic_break_invalid_char_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_thematic_break_invalid_char_error,
@@ -24,6 +23,6 @@ def test_raise_thematic_break_invalid_char_error_contract(subtests, char) -> Non
             "Pass one of the `BreakChar` members.",
             "Leave `char` out to get the dash.",
         ),
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
         verbose=False,
     )

@@ -1,5 +1,7 @@
 from typing import Any, NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ...exceptions import SimplibsMarkdownError
 
 
 def raise_block_in_inline_error(
@@ -22,7 +24,7 @@ def raise_block_in_inline_error(
             "Put the block into a Document or a container such as Quote or List.",
             "Use an inline element in this place instead.",
         ),
-        exception=TypeError,
+        exception=(SimplibsMarkdownError, TypeError),
     )
 
 

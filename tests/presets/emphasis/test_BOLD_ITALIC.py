@@ -10,8 +10,6 @@ from simplibs.markdown.presets.emphasis import BOLD_ITALIC
 
 
 def test_bold_italic_builds_an_emphasis_of_this_kind() -> None:
-    """Verify the kind of node, the kind, the default marker and the level."""
-
     node = BOLD_ITALIC("x")
 
     assert isinstance(node, Emphasis)
@@ -21,14 +19,10 @@ def test_bold_italic_builds_an_emphasis_of_this_kind() -> None:
 
 
 def test_bold_italic_writes_the_marker_around_the_text() -> None:
-    """Verify the default form."""
-
     assert BOLD_ITALIC("x").to_text() == "***x***"
 
 
 def test_bold_italic_example_from_the_docstring() -> None:
-    """Verify the sentence the docstring promises."""
-
     result = "Read " + BOLD_ITALIC("this") + " first."
 
     assert isinstance(result, InlineJoin)
@@ -36,8 +30,6 @@ def test_bold_italic_example_from_the_docstring() -> None:
 
 
 def test_bold_italic_underscore_marker() -> None:
-    """Verify the other marker."""
-
     node = BOLD_ITALIC("x", EmphasisMarker.UNDERSCORE)
 
     assert node.marker is EmphasisMarker.UNDERSCORE
@@ -45,14 +37,10 @@ def test_bold_italic_underscore_marker() -> None:
 
 
 def test_bold_italic_marker_may_be_given_by_name() -> None:
-    """Verify the second parameter can be a keyword."""
-
     assert BOLD_ITALIC("x", marker=EmphasisMarker.UNDERSCORE).to_text() == "___x___"
 
 
 def test_bold_italic_rejects_a_tilde_marker(subtests) -> None:
-    """Verify only strike-through is written with a tilde."""
-
     assert_exception_function(
         subtests,
         BOLD_ITALIC,
@@ -66,8 +54,6 @@ def test_bold_italic_rejects_a_tilde_marker(subtests) -> None:
 
 @pytest.mark.parametrize("marker", ["*", "_", 1, True])
 def test_bold_italic_rejects_a_marker_of_the_wrong_type(subtests, marker) -> None:
-    """Verify the marker has to be an EmphasisMarker."""
-
     assert_exception_function(
         subtests,
         BOLD_ITALIC,
@@ -91,15 +77,11 @@ def test_bold_italic_rejects_a_marker_of_the_wrong_type(subtests, marker) -> Non
     ],
 )
 def test_bold_italic_content(inner, expected) -> None:
-    """Verify strings, nodes, lists and the whitespace rule."""
-
     assert BOLD_ITALIC(inner).to_text() == expected
 
 
 @pytest.mark.parametrize("inner", ["", "   ", "\t"])
 def test_bold_italic_rejects_an_empty_content(subtests, inner) -> None:
-    """Verify there has to be something to emphasize."""
-
     assert_exception_function(
         subtests,
         BOLD_ITALIC,

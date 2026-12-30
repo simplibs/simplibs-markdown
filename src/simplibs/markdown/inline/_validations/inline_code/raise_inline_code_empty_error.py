@@ -1,5 +1,7 @@
 from typing import NoReturn
 from simplibs.exception import ParamError
+# Outers
+from ....exceptions import SimplibsMarkdownError
 
 
 def raise_inline_code_empty_error(
@@ -22,7 +24,7 @@ def raise_inline_code_empty_error(
             "Pass the code to show.",
             "Leave the element out when there is nothing to show.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
     )
 
 

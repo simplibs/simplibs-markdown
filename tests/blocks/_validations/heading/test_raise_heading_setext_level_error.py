@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.heading import raise_heading_setext_level_error
@@ -6,8 +7,6 @@ from simplibs.markdown.blocks._validations.heading import raise_heading_setext_l
 
 @pytest.mark.parametrize("level", [3, 4, 6, 0])
 def test_raise_heading_setext_level_error_contract(subtests, level) -> None:
-    """Verify raise_heading_setext_level_error produces a well-formed ParamError card."""
-
     assert_exception_function(
         subtests,
         raise_heading_setext_level_error,
@@ -25,6 +24,6 @@ def test_raise_heading_setext_level_error_contract(subtests, level) -> None:
             "Use HeadingStyle.ATX for levels 3 to 6.",
             "Lower the level to 1 or 2.",
         ),
-        exception=ValueError,
+        exception=(SimplibsMarkdownError, ValueError),
         verbose=False,
     )

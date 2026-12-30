@@ -60,28 +60,20 @@ def _build(name: str):
 # ----------------------------------------------------------------------
 
 def test_presets_all_is_the_complete_list() -> None:
-    """Verify `__all__` holds exactly the presets of the families (a new preset must be added here)."""
-
     assert set(presets.__all__) == ALL_NAMES
 
 
 def test_presets_all_has_no_duplicates() -> None:
-    """Verify every name stands once."""
-
     assert len(presets.__all__) == len(set(presets.__all__))
 
 
 @pytest.mark.parametrize("name", sorted(ALL_NAMES))
 def test_presets_every_name_can_be_imported_from_the_package(name) -> None:
-    """Verify the names in `__all__` exist."""
-
     assert hasattr(presets, name)
 
 
 @pytest.mark.parametrize("family, names", sorted(FAMILIES.items()))
 def test_presets_a_family_exports_its_presets(family, names) -> None:
-    """Verify each sub-package holds its presets and nothing else public."""
-
     module = importlib.import_module(f"simplibs.markdown.presets.{family}")
     public = {name for name in dir(module) if not name.startswith("_")}
 
@@ -90,8 +82,6 @@ def test_presets_a_family_exports_its_presets(family, names) -> None:
 
 @pytest.mark.parametrize("name", sorted(ALL_NAMES))
 def test_presets_names_are_in_capitals(name) -> None:
-    """Verify the naming convention: a preset is written like a constant."""
-
     assert name.isupper()
 
 
@@ -101,8 +91,6 @@ def test_presets_names_are_in_capitals(name) -> None:
 
 @pytest.mark.parametrize("name", sorted(ALL_NAMES - INSTANCES))
 def test_presets_a_function_is_documented_and_annotated(name) -> None:
-    """Verify the convention: a summary line and the sections `Init Params`, `Markdown`, `Example`."""
-
     function = getattr(presets, name)
     doc = inspect.getdoc(function)
 
@@ -116,8 +104,6 @@ def test_presets_a_function_is_documented_and_annotated(name) -> None:
 
 @pytest.mark.parametrize("name", sorted(ALL_NAMES - INSTANCES))
 def test_presets_a_function_lives_in_a_module_of_its_own_name(name) -> None:
-    """Verify the file is named after the preset."""
-
     function = getattr(presets, name)
 
     assert function.__name__ == name
@@ -126,8 +112,6 @@ def test_presets_a_function_lives_in_a_module_of_its_own_name(name) -> None:
 
 @pytest.mark.parametrize("name", sorted(INSTANCES))
 def test_presets_an_instance_is_a_node_and_not_callable(name) -> None:
-    """Verify the ready instances are nodes used without parentheses."""
-
     preset = getattr(presets, name)
 
     assert isinstance(preset, Markdown)
@@ -135,15 +119,11 @@ def test_presets_an_instance_is_a_node_and_not_callable(name) -> None:
 
 
 def test_presets_minimal_calls_cover_every_function() -> None:
-    """Verify this file knows how to call every preset (a new preset needs an entry)."""
-
     assert set(MINIMAL_CALLS) == ALL_NAMES - INSTANCES
 
 
 @pytest.mark.parametrize("name", sorted(ALL_NAMES))
 def test_presets_every_preset_gives_a_markdown_node(name) -> None:
-    """Verify a valid call returns a node that writes some text."""
-
     node = _build(name)
 
     assert isinstance(node, Markdown)
@@ -156,8 +136,6 @@ def test_presets_every_preset_gives_a_markdown_node(name) -> None:
 
 @pytest.mark.parametrize("name", sorted(INLINE_NAMES))
 def test_presets_inline_presets_stay_on_the_line(name) -> None:
-    """Verify an inline preset next to a string gives one line of inline content."""
-
     node = _build(name)
 
     assert node.node_level is NodeLevel.INLINE
@@ -167,8 +145,6 @@ def test_presets_inline_presets_stay_on_the_line(name) -> None:
 
 @pytest.mark.parametrize("name", sorted(BLOCK_NAMES))
 def test_presets_block_presets_make_a_document(name) -> None:
-    """Verify a block preset next to a string gives a document."""
-
     node = _build(name)
 
     assert node.node_level is NodeLevel.BLOCK

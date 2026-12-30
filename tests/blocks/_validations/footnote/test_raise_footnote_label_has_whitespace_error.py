@@ -1,4 +1,5 @@
 import pytest
+from simplibs.markdown import SimplibsMarkdownError
 from simplibs.exception.testing import assert_exception_function
 from simplibs.exception import ParamError
 from simplibs.markdown.blocks._validations.footnote import (
@@ -22,8 +23,6 @@ from simplibs.markdown.blocks._validations.footnote import (
 def test_raise_footnote_label_has_whitespace_error_contract(
     subtests, label, problem, exception
 ) -> None:
-    """Verify raise_footnote_label_has_whitespace_error chooses the right problem and exception."""
-
     assert_exception_function(
         subtests,
         raise_footnote_label_has_whitespace_error,
@@ -38,6 +37,6 @@ def test_raise_footnote_label_has_whitespace_error_contract(
             "Use a short label such as '1' or 'source'.",
             "Replace spaces with '-' or '_'.",
         ),
-        exception=exception,
+        exception=(SimplibsMarkdownError, exception),
         verbose=False,
     )

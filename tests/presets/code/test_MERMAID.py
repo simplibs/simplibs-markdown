@@ -8,8 +8,6 @@ from simplibs.markdown.presets.code import MERMAID
 
 
 def test_mermaid_builds_a_fenced_code_block_with_this_info() -> None:
-    """Verify the kind of node, the info string and the level."""
-
     node = MERMAID("x")
 
     assert isinstance(node, CodeBlock)
@@ -20,8 +18,6 @@ def test_mermaid_builds_a_fenced_code_block_with_this_info() -> None:
 
 
 def test_mermaid_example_from_the_docstring() -> None:
-    """Verify the text the docstring promises."""
-
     assert MERMAID("graph TD; A-->B").to_lines() == ("```mermaid", "graph TD; A-->B", "```")
 
 
@@ -41,23 +37,17 @@ def test_mermaid_example_from_the_docstring() -> None:
         ("a\n```\nb", ("````mermaid", "a", "```", "b", "````")),
     ],
 )
-def test_mermaid_lines(code, expected) -> None:
-    """Verify the fence, the info string and the code lines."""
-
+def test_verify_the_fence_the_info_string_and_the_code_lines(code, expected) -> None:
     assert MERMAID(code).to_lines() == expected
 
 
 def test_mermaid_has_no_parameter_for_the_info_string() -> None:
-    """Verify the info string is fixed by the preset."""
-
     with pytest.raises(TypeError):
         MERMAID("x", "other")
 
 
 @pytest.mark.parametrize("code", [42, 3.14, None, True, ["a"], b"bytes"])
 def test_mermaid_rejects_code_that_is_not_a_string(subtests, code) -> None:
-    """Verify the code block below refuses it."""
-
     assert_exception_function(
         subtests,
         MERMAID,
